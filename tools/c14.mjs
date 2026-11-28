@@ -23,8 +23,11 @@
 //   "edge ±250" — the site's first or last date (median) lies within 250 cal
 //                 years of the map date: the owner decides
 // Gaps inside a site's sequence are NOT detected — read the dates.
-// Known errors of the base (c14-data/base-errata.tsv, item С-11) are flagged
-// "⚠ ошибка базы" at the date and counted at the site line.
+// Known errors of the base and wrong base coordinates are read from the date
+// inventory (corrections/source-dates.tsv, column «В базе», item С-14):
+// «ошибка базы: …» is flagged "⚠ ошибка базы" at the date and counted at the
+// site line; «место неточно: …» is shown at the site line. Each date shows the
+// reference the base gives for it («ссылка базы»).
 // Sites with dates imported from CARD (Canada) are flagged "CARD: ..." — their
 // coordinates are regional points without attribution (item С-12).
 // =============================================================================
@@ -137,10 +140,24 @@ function calibrate(age, err, curve) {
 
 // ---------- data ----------
 const rows = parseCSV(gunzipSync(readFileSync(join(DIR, 'p3k14c.csv.gz'))).toString('utf8'));
-// Known errors of the base, checked against sources (item С-11): lab number -> note. See c14-data/README.md.
+// Register of the base's errors — in the date inventory, column «В базе» (item С-14):
+// parts separated by " · ", each starting with «= база», «нет», «ошибка базы:»,
+// «расхождение с базой:» or «место неточно:». Lab number -> { err, place }.
 const normLab = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
-const ERRATA = new Map(readFileSync(join(DIR, 'base-errata.tsv'), 'utf8').split('\n').slice(1)
-  .map(l => l.replace(/\r$/, '').split('\t')).filter(f => f.length >= 4 && f[0]).map(f => [normLab(f[0]), f[3]]));
+const ERRATA = new Map(), PLACE = new Map();
+{
+  const inv = readFileSync(join(DIR, '..', '..', 'corrections', 'source-dates.tsv'), 'utf8').replace(/^\uFEFF/, '').split('\n')
+    .map(l => l.replace(/\r$/, '').split('\t'));
+  const h = inv.shift(), iLab = h.indexOf('Лаб. номер'), iB = h.indexOf('В базе');
+  for (const f of inv) {
+    const lab = normLab(f[iLab] || ''); if (!lab || !f[iB]) continue;
+    for (const part of f[iB].split(' · ')) {
+      if (part.startsWith('ошибка базы:') && !ERRATA.has(lab)) ERRATA.set(lab, part.slice(12).trim());
+      if (part.startsWith('место неточно:') && !PLACE.has(lab)) PLACE.set(lab, part.slice(14).trim());
+    }
+  }
+}
+const shortRef = r => r.length > 70 ? r.slice(0, 68).trimEnd() + '…' : r;
 const H = rows.shift(); const col = Object.fromEntries(H.map((h, i) => [h, i]));
 const toRad = d => d * Math.PI / 180;
 function km(lat1, lon1, lat2, lon2) {
@@ -173,7 +190,8 @@ for (const r of rows) {
   if (!sites.has(key)) sites.set(key, { name: r[col.SiteName] || '?', lat, lon, country: r[col.Country], dates: [], refs: new Set() });
   const s = sites.get(key);
   if (r[col.Source] === 'CARD') s.card = true;   // item С-12: CARD points are regional
-  s.dates.push({ lab: r[col.LabID], age, err, mat: r[col.Material] || r[col.Taxa] || '', period: r[col.Period], ...c });
+  const ref = r[col.Reference] && r[col.Reference] !== 'NA' ? r[col.Reference] : '';
+  s.dates.push({ lab: r[col.LabID], age, err, mat: r[col.Material] || r[col.Taxa] || '', period: r[col.Period], ref, src: r[col.Source], ...c });
   if (r[col.Reference] && r[col.Reference] !== 'NA') s.refs.add(r[col.Reference]);
   else if (r[col.Source]) s.refs.add('[' + r[col.Source] + ']');
 }
@@ -215,13 +233,15 @@ console.log(`Стоянок: ${list.length} (на дату: ${list.filter(s => s
 for (const s of list) {
   const edge = s.edges.length ? ` · **окно ±250: ${s.edges.join(', ')}**` : '';
   const nErr = s.dates.filter(d => ERRATA.has(normLab(d.lab))).length;
-  const errMark = nErr ? ` · ⚠ ошибки базы — дат: ${nErr} (tools/c14-data/base-errata.tsv)` : '';
-  console.log(`## ${s.name} (${s.country}) — ${s.lat.toFixed(3)}, ${s.lon.toFixed(3)} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}`);
+  const errMark = nErr ? ` · ⚠ ошибки базы — дат: ${nErr} (опись)` : '';
+  const pl = s.dates.map(d => PLACE.get(normLab(d.lab))).find(Boolean);
+  const placeMark = pl ? ` · место неточно: ${pl}` : '';
+  console.log(`## ${s.name} (${s.country}) — ${s.lat.toFixed(3)}, ${s.lon.toFixed(3)} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${placeMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}`);
   if (opt.brief) continue;
   const ds = s.dates.filter(d => opt.all || (d.old >= T - WINDOW && d.young <= T + WINDOW)).sort((a, b) => b.median - a.median);
   for (const d of ds) {
     const r = d.ranges.slice().reverse().map(([y, o]) => `${fmt(o)}–${fmt(y)}`).join(', ');
-    console.log(`- ${d.lab}: ${fmt(d.age)} ± ${d.err} ¹⁴C → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${marine(d.mat) ? ' · ⚠ морской/раковина — резервуарный эффект не учтён' : ''}${ERRATA.has(normLab(d.lab)) ? ' · ⚠ ошибка базы: ' + ERRATA.get(normLab(d.lab)) : ''}`);
+    console.log(`- ${d.lab}: ${fmt(d.age)} ± ${d.err} ¹⁴C → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${marine(d.mat) ? ' · ⚠ морской/раковина — резервуарный эффект не учтён' : ''}${ERRATA.has(normLab(d.lab)) ? ' · ⚠ ошибка базы: ' + ERRATA.get(normLab(d.lab)) : ''} · ссылка базы: ${d.ref ? shortRef(d.ref) : 'нет [' + d.src + ']'}`);
   }
   const hidden = s.dates.length - ds.length;
   if (hidden > 0) console.log(`- (ещё ${hidden} дат вне окна; --all — показать)`);

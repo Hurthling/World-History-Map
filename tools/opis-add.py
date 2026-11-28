@@ -9,6 +9,9 @@
 #                  (order free; extra columns ignored):
 #                    Источник, Стоянка, Дата, Лаб. номер, Культура, Оценка, Учтено
 #                  optional: Район, Материал, Кривая (N / S / нет), В базе
+#                  («В базе» may carry a verdict made by Claude by the rule of
+#                  item С-14: «ошибка базы: …» replaces the automatic
+#                  «расхождение с базой», «место неточно: …» is added to it)
 #     <stamp>      text for the column «Записано», e.g. "25.11 (чат 7)"
 #     --dry        print what would be written, write nothing
 #     --force      write even if rows with this stamp are already in the inventory
@@ -18,12 +21,17 @@
 #     «В базе» = «= база»; district, material and the curve come from the base
 #     (unless given), calibration and map windows by tools/c14.mjs;
 #   - the number is in p3k14c, but the age or error differ: a full row —
-#     «В базе» = «расхождение с базой: база A ± E (site; reference)», calibrated
-#     as in the source; the row is listed at the end — put it into the chat
-#     write-up (into the item, if it bears on one);
+#     «В базе» = «расхождение с базой: база A ± E (site; reference) [ссылка
+#     базы — …]», calibrated as in the source. The hint compares the base's
+#     reference with our source (first author and year): «та же, что наш
+#     источник» / «другая» / «нет». The script never writes «ошибка базы» by
+#     itself: that is Claude's call by the rule (corrections/README.md, item
+#     С-14), given in the input column «В базе». The row is listed at the end —
+#     put it into the chat write-up (into the item, if it bears on one);
 #   - the number is not in p3k14c: as before — «В базе» = «нет».
-#   - the number is in tools/c14-data/base-errata.tsv (known base error, item С-11):
-#     «⚠ ошибка базы: …» is added to «В базе» and listed at the end.
+#   - the number already has «ошибка базы» or «место неточно» in the inventory
+#     (the register of the base's errors, item С-14): the same note is added
+#     and listed at the end.
 # Rows without a lab number are written as given (Claude checks by hand only
 # the dates that decide an item). Curve: «Кривая» if given (нет = do not
 # calibrate: marine shell etc.), else SHCal20 south of the equator (base
@@ -50,11 +58,16 @@ for r in csv.DictReader(gzip.open(os.path.join(ROOT, 'tools/c14-data/p3k14c.csv.
     except ValueError:
         pass
 
-# Known errors of the base (item С-11, tools/c14-data/base-errata.tsv): lab number -> note
-ERRATA = {}
-for l in open(os.path.join(ROOT, 'tools/c14-data/base-errata.tsv'), encoding='utf-8').read().splitlines()[1:]:
-    f = l.split('\t')
-    if len(f) >= 4 and f[0]: ERRATA[norm(f[0])] = f[3]
+KINDS = ('= база', 'нет', 'ошибка базы:', 'расхождение с базой:', 'место неточно:')
+def parts(cell):
+    return [p for p in (cell or '').split(' · ') if p]
+
+def ref_hint(src, ref):
+    # Is the base's reference our source? First author's surname and year.
+    if not ref or ref.strip() in ('', 'NA'): return 'ссылки в базе нет'
+    m = re.match(r'\s*([A-Za-zÀ-ž\'\-]+)', src); y = re.search(r'(1[89]\d\d|20\d\d)', src)
+    if m and y and m.group(1).lower() in ref.lower() and y.group(1) in ref: return 'ссылка базы — та же, что наш источник'
+    return 'ссылка базы — другая'
 
 def age_err(text):
     m = re.search(r'(\d[\d\s  ]*)\s*±\s*(\d+)', text)
@@ -74,6 +87,14 @@ def calibrate(age, err, south):
 inv_text = open(INV, encoding='utf-8-sig').read()
 header = inv_text.split('\n')[0].rstrip('\r').split('\t')
 H = {h: i for i, h in enumerate(header)}
+# Register of the base's errors (item С-14) — the inventory itself: lab number -> notes
+KNOWN = collections.defaultdict(dict)
+for l in inv_text.split('\n')[1:]:
+    f = l.rstrip('\r').split('\t')
+    if len(f) <= H['В базе'] or not f[H['Лаб. номер']].strip(): continue
+    for p in parts(f[H['В базе']]):
+        for k in ('ошибка базы:', 'место неточно:'):
+            if p.startswith(k): KNOWN[norm(f[H['Лаб. номер']])].setdefault(k, p)
 stamps = {l.rstrip('\r').split('\t')[H['Записано']] for l in inv_text.split('\n')[1:] if l.count('\t') >= H['Записано']}
 if STAMP in stamps and not FORCE:
     sys.exit(f'rows with the stamp "{STAMP}" are already in the inventory (use --force to add more)')
@@ -104,17 +125,26 @@ for x in rows_in:
                 row[H['Район']] = ', '.join(v for v in (b['prov'], b['country']) if v) + f' ({b["lat"]:.2f} / {b["lon"]:.2f})'
             if not row[H['Материал']]: row[H['Материал']] = b['mat']
         else:
-            row[H['В базе']] = 'расхождение с базой: база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3])
+            row[H['В базе']] = 'расхождение с базой: база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
             stat['discrepancy'] += 1
             diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — {row[H["В базе"]]}')
     if ae and curve not in ('НЕТ', 'NO'):
         s = {'S': True, 'N': False}.get(curve, south if south is not None else False)
         row[H['Калиброванная, до н. э.']], row[H['Медиана']], row[H['Окна карт']] = calibrate(*ae, s)
-    if g('Лаб. номер') and norm(g('Лаб. номер')) in ERRATA:
-        note = ERRATA[norm(g('Лаб. номер'))]
-        row[H['В базе']] = (row[H['В базе']] + ' · ' if row[H['В базе']] else '') + '⚠ ошибка базы: ' + note
-        stat['known base error'] += 1
-        diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: ⚠ ошибка базы (base-errata.tsv) — {note}')
+    # Claude's verdict by the rule (input column «В базе»), then the register in the inventory
+    given = [p for p in parts(g('В базе')) if p.startswith(('ошибка базы:', 'место неточно:'))]
+    have = parts(row[H['В базе']])
+    if g('Лаб. номер') and hits:
+        known = KNOWN.get(norm(g('Лаб. номер')), {})
+        for k in ('ошибка базы:', 'место неточно:'):
+            if k in known and not any(p.startswith(k) for p in given):
+                given.append(known[k]); stat['known: ' + k.rstrip(':')] += 1
+                diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: уже в описи — {known[k]}')
+    if any(p.startswith('ошибка базы:') for p in given):
+        have = [p for p in have if not p.startswith(('расхождение с базой:', '= база'))]
+    for p in given:
+        if p not in have: have.append(p)
+    if given: row[H['В базе']] = ' · '.join(sorted(have, key=lambda p: next((i for i, k in enumerate(KINDS) if p.startswith(k)), 9)))
     out.append(row)
 
 for k, v in sorted(stat.items()): print(f'{k}: {v}')
