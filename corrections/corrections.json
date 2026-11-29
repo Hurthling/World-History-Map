@@ -6933,12 +6933,12 @@
   },
   {
     "id": "m6-san-dieguito",
-    "why": "Map 6000*, North America package, item 6-6 (29.10): La Jolla — area of the Millingstone Horizon group. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to rule m5-la-jolla (item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026), applied 27.11.2026).",
+    "why": "Map 6000*, North America package, item 6-6 (29.10): La Jolla — area of the Millingstone Horizon group. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to rule m5-la-jolla (item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026), applied 27.11.2026). Item 6-417 (a): inland part north of ~33.45N moved to the new Graven Knoll I zone; map 8000 San Dieguito keeps the old outline.",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m8-san-dieguito",
+    "shape": "la-jolla-6000",
     "properties": {
       "NAME": "Millingstone Horizon",
       "NOTE": "la-jolla-6000",
@@ -6949,7 +6949,7 @@
   },
   {
     "id": "m5-la-jolla",
-    "why": "Map 5000, item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026): extended south to San Quintin Bay (PASE-13 Beta-87470 6610 +- 80).",
+    "why": "Map 5000, item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026): extended south to San Quintin Bay (PASE-13 Beta-87470 6610 +- 80). Item 5000bc-101 (a): inland part north of ~33.45N (Riverside) moved to the new Graven Knoll I zone.",
     "years": [
       -5000
     ],
@@ -9899,12 +9899,12 @@
   },
   {
     "id": "m6-foothill-wyoming",
-    "why": "Map 6000*, North America package, item 6-11, 6-27, 6-28 (a) (29.10): one zone of the Early Plains Archaic; item 6-37 (30.10): northern edge and southern block by dated finds + 50 km.",
+    "why": "Map 6000*, North America package, item 6-11, 6-27, 6-28 (a) (29.10): one zone of the Early Plains Archaic; item 6-37 (30.10): northern edge and southern block by dated finds + 50 km. Item 6-421 (a) (owner 29.11.2026): Wyoming Basin polygon (Great Divide phase, item 6-421) cut out of the zone.",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-plains-archaic",
+    "shape": "plains-archaic-6000",
     "properties": {
       "NAME": "Early Plains Archaic",
       "NOTE": "plains-archaic-6000",
@@ -10123,12 +10123,12 @@
   },
   {
     "id": "m5-old-cordilleran",
-    "why": "Map 5000, item 5000bc-85 (a) (owner 25-26.11, applied 27.11.2026): Cascade phase to 5500 BP (Lucas 1994 in Davis 1995); outline extended (file shared with 6000, item 6-413); card for 5000.",
+    "why": "Map 5000, item 5000bc-85 (a) (owner 25-26.11, applied 27.11.2026): Cascade phase to 5500 BP (Lucas 1994 in Davis 1995); outline extended (file shared with 6000, item 6-413); card for 5000. Item 5000bc-95 (b) (owner 28.11.2026): closed the ~14 km gap with Nesikep (band split at 50.05N); separate outline file from map 6000.",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-old-cordilleran",
+    "shape": "old-cordilleran-5000",
     "properties": {
       "NAME": "Old Cordilleran tradition (Cascade phase)",
       "NOTE": "old-cordilleran-5000",
@@ -10138,7 +10138,7 @@
   },
   {
     "id": "m5-nesikep",
-    "why": "Map 5000, item 5000bc-86 (a) (owner 25-26.11, applied 27.11.2026): Nesikep tradition 7000-4400 BP (Copp 2006); Monte Creek SFU-38 5920 +- 130.",
+    "why": "Map 5000, item 5000bc-86 (a) (owner 25-26.11, applied 27.11.2026): Nesikep tradition 7000-4400 BP (Copp 2006); Monte Creek SFU-38 5920 +- 130. Item 5000bc-95 (b) (owner 28.11.2026): closed the gap with Old Cordilleran (northern half of the same band).",
     "years": [
       -5000
     ],
@@ -10152,6 +10152,154 @@
         "https://princetonbcmuseum.com/wp-content/uploads/2025/01/Similkameen_archaeology_1993_2004.pdf",
         "https://www.nature.com/articles/s41597-022-01118-7"
       ]
+    }
+  },
+  {
+    "id": "m5-great-basin",
+    "why": "Map 5000, item 5000bc-97 (a) (owner 28.11.2026): Early Archaic of the Great Basin (Hockett, Spidell 2022; Goebel et al. 2021), ~8300-4800 cal BP (~6350-2850 BC); item 5000bc-98 (b): + Washington County, SW Utah rectangle (Talbot, Richins 2002 and others, dates ~6080-6070 BP).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "great-basin-5000",
+    "properties": {
+      "NAME": "Early Archaic of the Great Basin and Mojave Desert",
+      "NOTE": "great-basin-archaic-5000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Danger_Cave | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Early Archaic of the Great Basin and Mojave Desert",
+      "AREA": "Great Basin (Northern Side-notched)"
+    }
+  },
+  {
+    "id": "m5-mojave",
+    "why": "Map 5000, item 5000bc-99 (a) (owner 28.11.2026): Pinto complex continues to ~3000 BC (Sutton et al. 2007, table 15.3-15.4); same outline as map 6000.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "mojave",
+    "properties": {
+      "NAME": "Early Archaic of the Great Basin and Mojave Desert",
+      "GROUP": "Early Archaic of the Great Basin and Mojave Desert",
+      "AREA": "Mojave Desert (Pinto complex)",
+      "NOTE": "mojave-pinto-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-greven-knoll",
+    "why": "Map 5000, item 5000bc-101 (a) (owner 28.11.2026): Graven Knoll I pattern of the Encinitas tradition, interior valleys north of San Diego County (Sutton, Gardner 2008): hull of Graven Knoll/Simpson, San Sevaine, Lakeview, Diamond Valley, Elsinore Lake + 15 km, clipped north of 33.45N; takes the inland part of La Jolla north of 33.45N.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "greven-knoll-1",
+    "properties": {
+      "NAME": "Graven Knoll I pattern (Encinitas tradition)",
+      "NOTE": "greven-knoll-1-5000",
+      "SOURCES": "https://www.californiaprehistory.com/assets/documents/2.ReconceptualizingtheEncinitasTradition_000.pdf",
+      "GROUP": "Millingstone Horizon"
+    }
+  },
+  {
+    "id": "m6-greven-knoll",
+    "why": "Map 6000, item 6-417 (a) (owner 28.11.2026): same outline as item 5000bc-101 (RIV-5786 Diamond Valley burial ~8128 cal BP; San Sevaine CA-SBR-6815 ~8000-7000 BP).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "greven-knoll-1",
+    "properties": {
+      "NAME": "Graven Knoll I pattern (Encinitas tradition)",
+      "NOTE": "greven-knoll-1-6000",
+      "SOURCES": "https://www.californiaprehistory.com/assets/documents/2.ReconceptualizingtheEncinitasTradition_000.pdf",
+      "GROUP": "Millingstone Horizon"
+    }
+  },
+  {
+    "id": "m5-oshara",
+    "why": "Map 5000, item 5000bc-102 (a) (owner 28.11.2026): the map date falls in the Bajada phase (~5650-3950 BC), not Jay (MacNeish 1993, p. 326: GX-0375 6060+-180 on the date); item 5000bc-103 (a): + rectangle 35.5..36.2 x -107.4..-106.8 (Arroyo Cuervo, upper Rio Puerco - the type area of the tradition, 20-35 km beyond the old edge).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "oshara-5000",
+    "properties": {
+      "NAME": "Early Archaic of the Colorado Plateau (Oshara tradition, Bajada phase)",
+      "NOTE": "oshara-5000",
+      "SOURCES": "Irwin-Williams 1973, The Oshara Tradition: Origins of Anasazi Culture (ENMU Contributions in Anthropology 5(1)) | https://apps.dtic.mil/sti/citations/ADA277994 | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Early Archaic of the Colorado Plateau"
+    }
+  },
+  {
+    "id": "m5-s-arizona",
+    "why": "Map 5000, item 5000bc-105 (b) (owner 28.11.2026): Phoenix shell only (AZ T:11:94 Blue Point terrace pithouses ~5210-4720 cal BC; Tempe AZ U:9:309) - Tucson dropped after the model answer rejected its only date (Beta-14541, \"rejected\" in Waters et al.).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "s-arizona-early-archaic-5000",
+    "properties": {
+      "NAME": "Early Archaic of southern Arizona",
+      "NOTE": "s-arizona-early-archaic-5000",
+      "SOURCES": "WestLand 2024, City of Phoenix Updated General Historic Properties Treatment Plan"
+    }
+  },
+  {
+    "id": "m6-s-arizona",
+    "why": "Map 6000, items 6-418 (b) and 6-420 (a) (owner 28.11.2026): Phoenix shell (as on 5000, Falcon Landing AZ T:7:419 Aeon-1397 7060+-20) + Whitewater Draw / upper San Pedro shell (FF:6:8 layer G1/H, A-3235/3236/3234, ~5830-5670 BC; Waters 1986, p. 63), ~200 km apart, not merged.",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "s-arizona-early-archaic-6000",
+    "properties": {
+      "NAME": "Early Archaic of southern Arizona",
+      "NOTE": "s-arizona-early-archaic-6000",
+      "SOURCES": "WestLand 2024, City of Phoenix Updated General Historic Properties Treatment Plan | https://open.uapress.arizona.edu (Waters 1986)"
+    }
+  },
+  {
+    "id": "m5-chihuahua",
+    "why": "Map 5000, item 5000bc-106 (a) (owner 28.11.2026): Gardner Spring - Keystone phases (MacNeish 1993: ~6000+-500 - 2600+-200 BC; dense base around El Paso, Eddy and Dona Ana counties); item 5000bc-111 (a) (owner 29.11.2026) and its circle 2 (owner 29.11.2026): extended east to the Texas border (Lee County finds ICA-16C/10112 etc., Railey, Whitehead 2018; Cedar Lake LA 138517/101481).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "chihuahua-archaic",
+    "properties": {
+      "NAME": "Chihuahuan Archaic tradition (Gardner Spring – Keystone phases)",
+      "NOTE": "chihuahua-archaic-5000",
+      "SOURCES": "https://apps.dtic.mil/sti/citations/ADA277994 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-hornada",
+    "why": "Map 6000, item 6-419 (a) (owner 28.11.2026): same outline as item 5000bc-106 at the time of decision (with the Cedar Lake extension, without the later Lee County additions of item 5000bc-111 which apply to map 5000 only); Fresnal layer H (ISGS-812, ISGS-845) on the date by the edge.",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "hornada-6000",
+    "properties": {
+      "NAME": "Chihuahuan Archaic tradition (Gardner Spring phase)",
+      "NOTE": "hornada-6000",
+      "SOURCES": "https://apps.dtic.mil/sti/citations/ADA277994"
+    }
+  },
+  {
+    "id": "m5-texas",
+    "why": "Map 5000, item 5000bc-112 (a) (owner 29.11.2026): carried from map 6000 outline + Phantom Lake Spring (Beta-56164 6230+-70, Seebach 2011) + 50 km; 31 base dates on the date across the zone.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "texas-5000",
+    "properties": {
+      "NAME": "Archaic of Texas and northeastern Mexico",
+      "NOTE": "texas-archaic-5000",
+      "SOURCES": "https://www.texasbeyondhistory.net/trans-p/prehistory/images/earlyarchaic.html | https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Texas (Edwards Plateau, South Texas, Trans-Pecos)"
     }
   },
   {
@@ -10382,10 +10530,9 @@
   },
   {
     "id": "m6-oshara",
-    "why": "Map 6000*, North America package, item 6-10, 6-25 (29.10). Item 3-260 (applied 02.11): GROUP \"Early Archaic of the Colorado Plateau\" — one colour with the zone of map 8000. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-10, 6-25 (29.10). Item 3-260 (applied 02.11): GROUP \"Early Archaic of the Colorado Plateau\" — one colour with the zone of map 8000. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to rule m5-oshara (Bajada phase, item 5000bc-102), applied 29.11.2026.",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-oshara",
@@ -10472,17 +10619,129 @@
   },
   {
     "id": "m6-coahuila",
-    "why": "Map 6000*, North America package, item 6-16 (a) (29.10). Item 6-60 (b) (applied 02.11): area of the group \"Archaic of Texas and northeastern Mexico\".",
+    "why": "Map 6000*, North America package, item 6-16 (a) (29.10). Item 6-60 (b) (applied 02.11): area of the group \"Archaic of Texas and northeastern Mexico\". Item 6-422 (a) (owner 29.11.2026): replaced the outline (old one used a wrong Wikipedia coordinate for Cueva Espantosa, ~50 km north of the real basin) by a hull around the actual Cuatro Cienegas basin sites (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); card unchanged.",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-coahuila",
+    "shape": "coahuila-cuatro-cienegas",
     "properties": {
       "NAME": "Archaic of Texas and northeastern Mexico",
       "NOTE": "coahuila-6000",
       "SOURCES": "https://en.wikipedia.org/wiki/Frightful_Cave",
       "AREA": "Coahuila (Frightful Cave)"
+    }
+  },
+  {
+    "id": "m5-coahuila",
+    "why": "Map 5000, item 5000bc-113 (a) (owner 29.11.2026): Coahuila complex of the Cuatro Cienegas basin, ~8000-5000 cal BP (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); same new outline as map 6000.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "coahuila-cuatro-cienegas",
+    "properties": {
+      "NAME": "Coahuila (Coahuila complex, Cuatro Ciénegas)",
+      "NOTE": "coahuila-5000",
+      "SOURCES": "Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)"
+    }
+  },
+  {
+    "id": "m5-tamaulipas",
+    "why": "Map 5000, item 5000bc-114 (a) (owner 29.11.2026): map date is the turn of phases - Nogales begins in the Sierra de Tamaulipas, Infiernillo ends in the Sierra Madre (Hanselka 2011, table 1.2, 5.1); same outline as map 6000.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-tamaulipas",
+    "properties": {
+      "NAME": "Tamaulipas sierras (Nogales phase, end of Infiernillo)",
+      "NOTE": "tamaulipas-5000",
+      "SOURCES": "Hanselka 2011, Prehistoric Plant Procurement, Food Production, and Land Use in Southwestern Tamaulipas, Mexico (PhD, Washington University)"
+    }
+  },
+  {
+    "id": "m5-chantuto-a",
+    "why": "Map 5000, item 5000bc-115 (a, circle 2) (owner 29.11.2026): Chantuto A phase, known from one shell mound - Cerro de las Conchas, ~5500-3550 BC (Voorhies, Kennett, Jones, Wake 2002, A Middle Archaic Archaeological Site on the West Coast of Mexico (Latin American Antiquity 13), table 1: 20 dates, earliest on charcoal, B-23168/B-45300/B-120563 on the date); position corrected to 15.10N -92.60W by fig. 1 (~27 km from the first estimate).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "chantuto-a",
+    "properties": {
+      "NAME": "Chantuto A phase (Cerro de las Conchas)",
+      "NOTE": "chantuto-a-5000",
+      "SOURCES": "Voorhies, Kennett, Jones, Wake 2002, A Middle Archaic Archaeological Site on the West Coast of Mexico (Latin American Antiquity 13)"
+    }
+  },
+  {
+    "id": "m5-panama",
+    "why": "Map 5000, item 5000bc-117 (a) (owner 29.11.2026): map date falls in the late preceramic period by Cooke and Raneres periodization (Dickau et al. 2007, table 1: Cueva de los Ladrones CL-82b 6860+-90); same outline as map 6000 (m8-panama).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "panama-paleoindian",
+    "properties": {
+      "NAME": "Late preceramic of central Panama",
+      "NOTE": "panama-late-preceramic-5000",
+      "SOURCES": "Dickau, Ranere, Cooke 2007, Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama (PNAS 104)"
+    }
+  },
+  {
+    "id": "m5-talamanca",
+    "why": "Map 5000, item 5000bc-118 (a) (owner 29.11.2026): Talamanca phase of Chiriqui, ~8000-5200 cal BP (Dickau et al. 2007 after Ranere); Casita de Piedra, Trapiche, Hornito (Dickau et al. 2013).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "talamanca-chiriqui",
+    "properties": {
+      "NAME": "Talamanca phase (Chiriquí)",
+      "NOTE": "talamanca-chiriqui-5000",
+      "SOURCES": "Dickau, Ranere, Cooke 2007, Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama (PNAS 104)"
+    }
+  },
+  {
+    "id": "m5-plains-archaic",
+    "why": "Map 5000, item 5000bc-108 (a) (owner 29.11.2026): Early Plains Archaic (Logan Creek - Mummy Cave complex), ~6300-4100 BC (Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1)); carried from map 6000 outline + 3 edge extensions (north to Edmonton/lower Saskatchewan, Manitoba to Whitemouth Falls, Kansas to William Young, rule 6-37: find + 50 km) minus the Wyoming Basin polygon (item 5000bc-109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "plains-archaic-5000",
+    "properties": {
+      "NAME": "Early Plains Archaic (Logan Creek – Mummy Cave complex)",
+      "NOTE": "plains-archaic-5000",
+      "SOURCES": "Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1) | https://ara-arch.org (Hofman et al. 1989) | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-wyoming-basin",
+    "why": "Map 5000, item 5000bc-109 (a) (owner 29.11.2026): Early Archaic of the Wyoming Basin, Opal phase (Argonne 2007: ~6500-4300 BP = Opal, on the date); its own adaptation to the basins, not an edge of the Plains culture (Johnson, Pastor 2003; Metcalf 1987); cut out of the Plains Archaic zone.",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "wyoming-basin-opal",
+    "properties": {
+      "NAME": "Early Archaic of the Wyoming Basin (Opal phase)",
+      "NOTE": "wyoming-basin-opal-5000",
+      "SOURCES": "Class I Cultural Resource Overview 2007 (Argonne National Laboratory)"
+    }
+  },
+  {
+    "id": "m6-wyoming-basin",
+    "why": "Map 6000, item 6-421 (a) (owner 29.11.2026): Early Archaic of the Wyoming Basin, Great Divide phase (Argonne 2007: ~8500-6500 BP); same polygon as item 5000bc-109; cut out of the Plains Archaic zone on map 6000 too.",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "wyoming-basin-opal",
+    "properties": {
+      "NAME": "Early Archaic of the Wyoming Basin (Great Divide phase)",
+      "NOTE": "wyoming-basin-great-divide-6000",
+      "SOURCES": "Class I Cultural Resource Overview 2007 (Argonne National Laboratory)"
     }
   },
   {
