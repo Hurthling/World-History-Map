@@ -10634,30 +10634,32 @@
   },
   {
     "id": "m5-coahuila",
-    "why": "Map 5000, item 5000bc-113 (a) (owner 29.11.2026): Coahuila complex of the Cuatro Cienegas basin, ~8000-5000 cal BP (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); same new outline as map 6000.",
+    "why": "Map 5000, item 5000bc-113 (a) (owner 29.11.2026): Coahuila complex of the Cuatro Cienegas basin, ~8000-5000 cal BP (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); same new outline as map 6000. 5000bc-122 (a) (owner 29.11.2026, applied): restored to the \"Archaic of Texas and northeastern Mexico\" group (name was wrongly put in NAME instead of AREA when this item was first applied); own name moved to AREA, as on map 6000.",
     "years": [
       -5000
     ],
     "action": "add",
     "shape": "coahuila-cuatro-cienegas",
     "properties": {
-      "NAME": "Coahuila (Coahuila complex, Cuatro Ciénegas)",
+      "NAME": "Archaic of Texas and northeastern Mexico",
       "NOTE": "coahuila-5000",
-      "SOURCES": "Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)"
+      "SOURCES": "Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)",
+      "AREA": "Coahuila (Coahuila complex, Cuatro Ciénegas)"
     }
   },
   {
     "id": "m5-tamaulipas",
-    "why": "Map 5000, item 5000bc-114 (a) (owner 29.11.2026): map date is the turn of phases - Nogales begins in the Sierra de Tamaulipas, Infiernillo ends in the Sierra Madre (Hanselka 2011, table 1.2, 5.1); same outline as map 6000.",
+    "why": "Map 5000, item 5000bc-114 (a) (owner 29.11.2026): map date is the turn of phases - Nogales begins in the Sierra de Tamaulipas, Infiernillo ends in the Sierra Madre (Hanselka 2011, table 1.2, 5.1); same outline as map 6000. 5000bc-122 (a) (owner 29.11.2026, applied): restored to the \"Archaic of Texas and northeastern Mexico\" group (name was wrongly put in NAME instead of AREA when this item was first applied); own name moved to AREA, as on map 6000.",
     "years": [
       -5000
     ],
     "action": "add",
     "shape": "m6-tamaulipas",
     "properties": {
-      "NAME": "Tamaulipas sierras (Nogales phase, end of Infiernillo)",
+      "NAME": "Archaic of Texas and northeastern Mexico",
       "NOTE": "tamaulipas-5000",
-      "SOURCES": "Hanselka 2011, Prehistoric Plant Procurement, Food Production, and Land Use in Southwestern Tamaulipas, Mexico (PhD, Washington University)"
+      "SOURCES": "Hanselka 2011, Prehistoric Plant Procurement, Food Production, and Land Use in Southwestern Tamaulipas, Mexico (PhD, Washington University)",
+      "AREA": "Tamaulipas sierras (Nogales phase, end of Infiernillo)"
     }
   },
   {

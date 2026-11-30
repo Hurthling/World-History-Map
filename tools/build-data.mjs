@@ -42,6 +42,7 @@ import { buildHydro } from './hydro.mjs';
 import { buildOverlaps } from './overlaps.mjs';
 import { checkColors } from './check-colors.mjs';
 import { checkZones } from './check-zones.mjs';
+import { checkRegistryColors } from './check-registry-colors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'tools', '.cache', 'historical-basemaps');
@@ -249,6 +250,15 @@ async function buildBorders(coasts, land, riversExt) {
     if (reviewedYears.includes(year)) {
       const area = reviewedAreas[year] ? JSON.parse(fs.readFileSync(path.join(ROOT, 'data', reviewedAreas[year].file), 'utf8')) : null;
       for (const line of checkColors(topo, area)) console.log(`          colour ${line}`);
+      // С-16, part 3: zones of this (reviewed) map coloured by the hash of their name
+      // instead of corrections/colors.json — "Нет данных", ice and sea are not zones, skip them
+      const hashColoured = new Set();
+      for (const g of topo.objects.borders.geometries) {
+        const p = g.properties || {};
+        if (!p.NAME || p.KIND || p.SPECIES || p.COLOR != null) continue;
+        hashColoured.add(p.GROUP || p.NAME);
+      }
+      for (const key of hashColoured) console.log(`          hash colour: "${key}"`);
     }
   }
   for (const key of Object.keys(colors)) if (!usedColors.has(key)) console.warn(`  ! corrections/colors.json: "${key}" matches no zone`);
@@ -314,4 +324,9 @@ fs.writeFileSync(path.join(ROOT, 'data', 'index.json'), JSON.stringify(index, nu
 const registryWarnings = checkZones();
 for (const line of registryWarnings) console.warn(`  ! registry ${line}`);
 if (!registryWarnings.length) console.log('  registry: matches corrections.json');
+// С-16, part 2: one registry key should keep one colour across neighbouring reviewed maps,
+// unless the break is listed in corrections/colour-breaks.tsv (zone left/joined a group, recoloured by hand)
+const registryColourWarnings = checkRegistryColors(ROOT);
+for (const line of registryColourWarnings) console.warn(`  ! ${line}`);
+if (!registryColourWarnings.length) console.log('  registry colour: matches on every reviewed map');
 console.log(`\nDone: ${years.length} maps -> data/borders/, index -> data/index.json`);
