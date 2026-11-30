@@ -54,7 +54,15 @@ function slim(fc) {
   };
 }
 
-export async function buildHydro({ root, levels, basins = {}, outDataDir, coastDir }) {
+// only — a Set of years for a partial build (YEARS in build-data.mjs, С-18); null = every year.
+// In a partial build today's rivers and lakes (hydro.json) do not depend on the year: they are kept
+// as they are, and only the shelf extensions of the years being built are made.
+export async function buildHydro({ root, levels, basins = {}, outDataDir, coastDir, only = null }) {
+  const years = Object.keys(levels).map(Number).filter(y => !only || only.has(y));
+  if (only && !years.length) {
+    console.log('  rivers & lakes: partial build — data/hydro.json kept, no shelf extensions to build');
+    return {};
+  }
   const cacheDir = path.join(root, 'tools', '.cache', 'natural-earth');
   const rivers = slim(ensureFile(cacheDir, RIVERS));
   const lakes = slim(ensureFile(cacheDir, LAKES));
@@ -63,19 +71,22 @@ export async function buildHydro({ root, levels, basins = {}, outDataDir, coastD
   console.log(`  rivers & lakes: ${promoted.rivers} rivers and ${promoted.lakes} lakes shown earlier, so that no visible river ends in nothing`);
 
   // --- 1. Modern rivers and lakes -------------------------------------------
-  const outFile = path.join(outDataDir, 'hydro.json');
-  const out = await mapshaper.applyCommands(
-    '-i rivers.json name=rivers -simplify 40% keep-shapes ' +
-    '-i lakes.json name=lakes -simplify 40% keep-shapes ' +
-    '-o target=rivers,lakes format=topojson quantization=100000 hydro.json',
-    { 'rivers.json': rivers, 'lakes.json': lakes },
-  );
-  fs.writeFileSync(outFile, out['hydro.json']);
-  console.log(`  rivers & lakes: ${rivers.features.length} rivers, ${lakes.features.length} lakes → ${Math.round(fs.statSync(outFile).size / 1024)} KB`);
+  if (!only) {
+    const outFile = path.join(outDataDir, 'hydro.json');
+    const out = await mapshaper.applyCommands(
+      '-i rivers.json name=rivers -simplify 40% keep-shapes ' +
+      '-i lakes.json name=lakes -simplify 40% keep-shapes ' +
+      '-o target=rivers,lakes format=topojson quantization=100000 hydro.json',
+      { 'rivers.json': rivers, 'lakes.json': lakes },
+    );
+    fs.writeFileSync(outFile, out['hydro.json']);
+    console.log(`  rivers & lakes: ${rivers.features.length} rivers, ${lakes.features.length} lakes → ${Math.round(fs.statSync(outFile).size / 1024)} KB`);
+  } else {
+    console.log('  rivers & lakes: partial build — data/hydro.json kept');
+  }
 
   // --- 2. Extensions over the exposed shelf ----------------------------------
   const result = {};
-  const years = Object.keys(levels).map(Number);
   if (!years.length) return result;
   const ocean = oceanMask(grid);
   const atCoast = coastTest(root, 6);

@@ -234,9 +234,11 @@ async function lakesOnlyLand({ root, year, lakes, landGeoJson, outDir }) {
   return { file: `coast/land_${year}.json`, geojson: topojson.feature(topo, topo.objects.land), level: null };
 }
 
-export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins = {}, landGeoJson, outDir }) {
-  const years = Object.keys(levels).map(Number);
-  const lakeYears = Object.keys(lakes).map(Number).filter(y => !(String(y) in levels) && lakes[y].length);
+// only — a Set of years for a partial build (YEARS in build-data.mjs, С-18); null = every year
+export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins = {}, landGeoJson, outDir, only = null }) {
+  const wanted = (y) => !only || only.has(y);
+  const years = Object.keys(levels).map(Number).filter(wanted);
+  const lakeYears = Object.keys(lakes).map(Number).filter(y => wanted(y) && !(String(y) in levels) && lakes[y].length);
   if (!years.length && !lakeYears.length) return {};
   fs.mkdirSync(outDir, { recursive: true });
   const result = {};

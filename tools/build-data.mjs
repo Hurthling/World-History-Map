@@ -28,6 +28,13 @@
 // Options (environment variables):
 //   SOURCE_DIR   folder with world_*.geojson files (default: tools/.cache/...)
 //   SIMPLIFY     share of points to keep, e.g. "8%" (default below)
+//   YEARS        partial build (С-18, 30.11.2026): only these maps, e.g. YEARS=-5000,-6000.
+//                Their coast, shelf rivers, reviewed parts and borders are rebuilt; the files
+//                of other years in data/ stay as they are, and so do the shared files that do
+//                not depend on the year (data/land.json, data/hydro.json); the rows of other
+//                years in data/index.json are taken from the previous index.json. The registry
+//                checks run as always (every map); colour checks — for the maps being built.
+//                Without YEARS — the full build. Used by tools/build-local.sh.
 // =============================================================================
 
 import fs from 'node:fs';
@@ -58,6 +65,17 @@ const REVIEWED = path.join(ROOT, 'corrections', 'reviewed.json');
 const REGIONS_DIR = path.join(ROOT, 'corrections', 'regions');
 const COLORS = path.join(ROOT, 'corrections', 'colors.json');
 const SOURCE_REPO = 'https://github.com/aourednik/historical-basemaps.git';
+const INDEX = path.join(ROOT, 'data', 'index.json');
+
+// Partial build (YEARS, С-18): a Set of years, or null for the full build
+const ONLY = (() => {
+  const v = (process.env.YEARS || '').trim();
+  if (!v) return null;
+  const list = v.split(/[\s,]+/).filter(Boolean);
+  const bad = list.filter(x => !/^-?\d+$/.test(x));
+  if (bad.length) { console.error(`YEARS: not a year: ${bad.join(', ')}`); process.exit(1); }
+  return new Set(list.map(Number));
+})();
 
 // Properties kept from the source data (everything else is dropped).
 // NAME             — name of the country / region / culture
@@ -131,19 +149,24 @@ function modernLandFile(land) {
   return modernLandPath;
 }
 
-async function buildBorders(coasts, land, riversExt) {
-  fs.rmSync(OUT_DIR, { recursive: true, force: true });
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-
+// Every map the build makes: source files plus years without a source map
+// (reviewed.json → "noSource", e.g. map 6000: built from our zones only, starting from empty land)
+function allMaps() {
   const files = fs.readdirSync(SOURCE_DIR)
     .map(f => ({ file: f, year: yearFromFilename(f) }))
     .filter(x => x.year !== null);
-  // Years without a source map (reviewed.json → "noSource", e.g. map 6000):
-  // built from our zones only, starting from empty land
   for (const year of reviewed.noSource || []) {
     if (!files.some(x => x.year === year)) files.push({ file: null, year });
   }
-  files.sort((a, b) => a.year - b.year);
+  return files.sort((a, b) => a.year - b.year);
+}
+
+async function buildBorders(coasts, land, riversExt) {
+  if (!ONLY) fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  const all = allMaps();
+  const files = ONLY ? all.filter(x => ONLY.has(x.year)) : all;
 
   const rules = loadCorrections(CORRECTIONS);
   const colors = fs.existsSync(COLORS) ? JSON.parse(fs.readFileSync(COLORS, 'utf8')).colors || {} : {};
@@ -261,6 +284,24 @@ async function buildBorders(coasts, land, riversExt) {
       for (const key of hashColoured) console.log(`          hash colour: "${key}"`);
     }
   }
+  // Partial build: keys used on the maps not being built are read from their files in data/borders.
+  // A colour there that no longer matches colors.json means that map is stale: its year must be built too
+  if (ONLY) {
+    for (const { year } of all) {
+      if (ONLY.has(year)) continue;
+      const f = path.join(OUT_DIR, `world_${year}.json`);
+      if (!fs.existsSync(f)) continue;
+      const stale = new Set();
+      for (const g of JSON.parse(fs.readFileSync(f, 'utf8')).objects.borders.geometries) {
+        const p = g.properties || {};
+        if (p.COLOR == null) continue;
+        const key = p.GROUP || p.NAME;
+        usedColors.add(key);
+        if (colors[key] !== p.COLOR) stale.add(key);
+      }
+      for (const key of stale) console.warn(`  ! stale map ${year}: colour of "${key}" in colors.json changed — build ${year} too`);
+    }
+  }
   for (const key of Object.keys(colors)) if (!usedColors.has(key)) console.warn(`  ! corrections/colors.json: "${key}" matches no zone`);
   return years;
 }
@@ -272,6 +313,7 @@ async function buildReviewedAreas(regions, coasts, land) {
   const result = {};
   for (const [y, { shape, note }] of Object.entries(regions)) {
     const year = Number(y);
+    if (ONLY && !ONLY.has(year)) continue;
     const landFile = path.join(PATCHED_DIR, `_land_${year}.geojson`);
     fs.mkdirSync(PATCHED_DIR, { recursive: true });
     fs.writeFileSync(landFile, JSON.stringify(coasts[year]?.geojson || land));
@@ -307,19 +349,38 @@ const coastNotes = reviewed.coastNotes || {};   // one key or a list of keys (on
 const draftNotes = reviewed.draftNotes || {};
 const seaLevels = fs.existsSync(SEA_LEVELS) ? JSON.parse(fs.readFileSync(SEA_LEVELS, 'utf8')) : {};
 const levels = seaLevels.levels || {};
-fs.rmSync(COAST_DIR, { recursive: true, force: true });
-const coasts = await buildCoasts({ root: ROOT, levels, lakes: seaLevels.lakes, local: seaLevels.local, basins: seaLevels.basins, landGeoJson: land, outDir: COAST_DIR });
+let oldIndex = null;
+if (ONLY) {
+  // Partial build: every year asked for must be a map, and the previous index.json must exist
+  const known = new Set(allMaps().map(x => x.year));
+  const unknown = [...ONLY].filter(y => !known.has(y));
+  if (unknown.length) { console.error(`YEARS: no such map: ${unknown.join(', ')}`); process.exit(1); }
+  if (!fs.existsSync(INDEX)) { console.error('YEARS: no data/index.json from a previous build — run the full build'); process.exit(1); }
+  oldIndex = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+  console.log(`Partial build (YEARS): ${[...ONLY].sort((a, b) => a - b).join(', ')} — other maps and shared files kept`);
+  // Coast files of the years being built are made anew (one no longer needed must not stay behind)
+  if (fs.existsSync(COAST_DIR)) {
+    for (const f of fs.readdirSync(COAST_DIR)) {
+      const m = /^[a-z_]+_(-?\d+)\.json$/.exec(f);
+      if (m && ONLY.has(Number(m[1]))) fs.rmSync(path.join(COAST_DIR, f));
+    }
+  }
+} else {
+  fs.rmSync(COAST_DIR, { recursive: true, force: true });
+}
+const coasts = await buildCoasts({ root: ROOT, levels, lakes: seaLevels.lakes, local: seaLevels.local, basins: seaLevels.basins, landGeoJson: land, outDir: COAST_DIR, only: ONLY });
 const reviewedAreas = await buildReviewedAreas(reviewed.regions || {}, coasts, land);
-const riversExt = await buildHydro({ root: ROOT, levels, basins: seaLevels.basins, outDataDir: path.join(ROOT, 'data'), coastDir: COAST_DIR });
+const riversExt = await buildHydro({ root: ROOT, levels, basins: seaLevels.basins, outDataDir: path.join(ROOT, 'data'), coastDir: COAST_DIR, only: ONLY });
 const years = await buildBorders(coasts, land, riversExt);
-copyLand();
+if (!ONLY) copyLand();
 const index = {
   generated: new Date().toISOString().slice(0, 10),
   source: 'historical-basemaps by A. Ourednik (GPL-3.0)',
   simplify: SIMPLIFY,
-  years,
+  // Partial build: rows of other years — from the previous index.json
+  years: ONLY ? [...oldIndex.years.filter(e => !ONLY.has(e.year)), ...years].sort((a, b) => a.year - b.year) : years,
 };
-fs.writeFileSync(path.join(ROOT, 'data', 'index.json'), JSON.stringify(index, null, 2) + '\n');
+fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 // Zone registry (corrections/zones.tsv, zone-maps.tsv) against corrections.json — warnings only
 const registryWarnings = checkZones();
 for (const line of registryWarnings) console.warn(`  ! registry ${line}`);
@@ -329,4 +390,6 @@ if (!registryWarnings.length) console.log('  registry: matches corrections.json'
 const registryColourWarnings = checkRegistryColors(ROOT);
 for (const line of registryColourWarnings) console.warn(`  ! ${line}`);
 if (!registryColourWarnings.length) console.log('  registry colour: matches on every reviewed map');
-console.log(`\nDone: ${years.length} maps -> data/borders/, index -> data/index.json`);
+console.log(ONLY
+  ? `\nDone: ${years.length} of ${index.years.length} maps rebuilt (YEARS) -> data/borders/, index -> data/index.json`
+  : `\nDone: ${years.length} maps -> data/borders/, index -> data/index.json`);
