@@ -9884,13 +9884,41 @@
     }
   },
   {
-    "id": "m5-southern-new-england",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-southern-new-england) by the zone registry — same outline, name and colour; own card southern-new-england-5000 (the 6000* card speaks of 6000 BC).",
+    "id": "m5-early-archaic-east",
+    "why": "Map 5000, item 5000bc-127 (a) (owner 01-02.12.2026): Middle Archaic of the East (Harris et al. 2014: Pennsylvania Middle Archaic 6000-4000 BC; Eva, Cherry, Sanders 1, Dust Cave, Poplar Forest, Mansfield Bridge, East Bank, Beaver Lodge, Dover Downs, Conly): outline of map 6000 (m6-early-archaic-east) + east Texas (Henderson 41HE, Big Sandy Creek 41UR77, +50 km, 6-37) + south Ontario (Milton-Thomazi burial GX-5193G 5910 +- 165 and the Halstead hearth Beta-76120 6030 +- 60, +50 km and hulls) minus Florida (5000bc-128); Middle Atlantic in the same zone; item 5000bc-129 (a): lower Mississippi in the zone (Conly); item 5000bc-132 (a): Midwest (Illinois, Missouri, Indiana, Ohio, Kentucky, West Virginia, south Michigan) in the zone, outline as on 6000. New name, colour as on 6000 (rule 6-1). Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-southern-new-england",
+    "shape": "early-archaic-east-5000",
+    "properties": {
+      "NAME": "Middle Archaic of the East (Morrow Mountain, Stanly, Eva)",
+      "NOTE": "early-archaic-east-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-florida-middle-archaic",
+    "why": "Map 5000, item 5000bc-128 (a) (owner 01.12.2026): Middle Archaic of Florida (Faught, Waggoner 2012: no sites about 9000-8000 BP, a new population with stemmed points and pond burials: Windover, Bay West, Little Salt Spring; Hontoon Dead Creek, Live Oak Mound, Tick Island, Newnan's Lake, Mitchell River, Horr's Island, Vero); Florida south of the state-border line, cut out of the eastern zone (5000bc-127). Applied 02.12.2026 (stage 59).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "florida-middle-archaic-5000",
+    "properties": {
+      "NAME": "Middle Archaic of Florida (Mount Taylor, Newnan)",
+      "NOTE": "florida-middle-archaic-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-southern-new-england",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-southern-new-england) by the zone registry — same outline, name and colour; own card southern-new-england-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-130 (a) (owner 01.12.2026): Maritime provinces kept; gap in the Connecticut valley closed (50 km circle round Bagby/Hathaway 41.81;-72.73, minus the eastern zone). Item 5000bc-136 (a) (owner 02.12.2026): land pockets < 100 km2 along the eastern zone filled. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-southern-new-england",
     "properties": {
       "NAME": "Middle Archaic of southern New England (Neville, Stark)",
       "NOTE": "southern-new-england-5000",
@@ -10156,7 +10184,7 @@
   },
   {
     "id": "m5-great-basin",
-    "why": "Map 5000, item 5000bc-97 (a) (owner 28.11.2026): Early Archaic of the Great Basin (Hockett, Spidell 2022; Goebel et al. 2021), ~8300-4800 cal BP (~6350-2850 BC); item 5000bc-98 (b): + Washington County, SW Utah rectangle (Talbot, Richins 2002 and others, dates ~6080-6070 BP).",
+    "why": "Map 5000, item 5000bc-97 (a) (owner 28.11.2026): Early Archaic of the Great Basin (Hockett, Spidell 2022; Goebel et al. 2021), ~8300-4800 cal BP (~6350-2850 BC); item 5000bc-98 (b): + Washington County, SW Utah rectangle (Talbot, Richins 2002 and others, dates ~6080-6070 BP). Item 5000bc-137 (a) (owner 02.12.2026): overlap with Trans-Sierra split in the middle. Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
@@ -10172,12 +10200,12 @@
   },
   {
     "id": "m5-mojave",
-    "why": "Map 5000, item 5000bc-99 (a) (owner 28.11.2026): Pinto complex continues to ~3000 BC (Sutton et al. 2007, table 15.3-15.4); same outline as map 6000.",
+    "why": "Map 5000, item 5000bc-99 (a) (owner 28.11.2026): Pinto complex continues to ~3000 BC (Sutton et al. 2007, table 15.3-15.4); same outline as map 6000. Item 5000bc-137 (a) (owner 02.12.2026): own outline file mojave-5000; overlap with Graven Knoll I split in the middle. Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "mojave",
+    "shape": "mojave-5000",
     "properties": {
       "NAME": "Early Archaic of the Great Basin and Mojave Desert",
       "GROUP": "Early Archaic of the Great Basin and Mojave Desert",
@@ -10188,12 +10216,12 @@
   },
   {
     "id": "m5-greven-knoll",
-    "why": "Map 5000, item 5000bc-101 (a) (owner 28.11.2026): Graven Knoll I pattern of the Encinitas tradition, interior valleys north of San Diego County (Sutton, Gardner 2008): hull of Graven Knoll/Simpson, San Sevaine, Lakeview, Diamond Valley, Elsinore Lake + 15 km, clipped north of 33.45N; takes the inland part of La Jolla north of 33.45N.",
+    "why": "Map 5000, item 5000bc-101 (a) (owner 28.11.2026): Graven Knoll I pattern of the Encinitas tradition, interior valleys north of San Diego County (Sutton, Gardner 2008): hull of Graven Knoll/Simpson, San Sevaine, Lakeview, Diamond Valley, Elsinore Lake + 15 km, clipped north of 33.45N; takes the inland part of La Jolla north of 33.45N. Item 5000bc-137 (a) (owner 02.12.2026): own outline file greven-knoll-1-5000; overlap with Mojave split in the middle. Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "greven-knoll-1",
+    "shape": "greven-knoll-1-5000",
     "properties": {
       "NAME": "Graven Knoll I pattern (Encinitas tradition)",
       "NOTE": "greven-knoll-1-5000",
@@ -10304,7 +10332,7 @@
   },
   {
     "id": "m5-trans-sierra",
-    "why": "Map 5000, item 5000bc-88 (a) (owner 25-26.11, applied 27.11.2026): Trans-Sierra phase 7000-4000 BC (Hull 2007 after Moratto 1999), mostly typology; Mariposa County OS-92765 6130 +- 30.",
+    "why": "Map 5000, item 5000bc-88 (a) (owner 25-26.11, applied 27.11.2026): Trans-Sierra phase 7000-4000 BC (Hull 2007 after Moratto 1999), mostly typology; Mariposa County OS-92765 6130 +- 30. Item 5000bc-137 (a) (owner 02.12.2026): overlap with the Great Basin split in the middle (as 5000bc-88 said). Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
@@ -10547,11 +10575,24 @@
     "id": "m6-mountain-tradition",
     "why": "Map 6000*, North America package, item 6-25 (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-mountain-tradition",
+    "properties": {
+      "NAME": "Mountain Tradition (Southern Rocky Mountains)",
+      "NOTE": "mountain-tradition-6000",
+      "SOURCES": "https://archaeologycolorado.org/sites/default/files/Black%201991%20Archaic%20Continuity%20the%20Mountian%20Tradition.pdf | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-mountain-tradition",
+    "why": "Map 5000: carried from map 6000* (m6-mountain-tradition) by the zone registry. Item 5000bc-137 (a) (owner 02.12.2026): own outline file; overlap with the Plains Archaic split in the middle. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "mountain-tradition-5000",
     "properties": {
       "NAME": "Mountain Tradition (Southern Rocky Mountains)",
       "NOTE": "mountain-tradition-6000",
@@ -10604,17 +10645,62 @@
   },
   {
     "id": "m6-belle-isle",
-    "why": "Map 6000*, North America package, item 6-15 (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-15 (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 6-424 (a) (owner 30.11.2026): name 'Maritime Archaic' (group with the Labrador zone), area name unchanged; on 5000 — own rule m5-belle-isle (5000bc-125). Applied 02.12.2026 (stage 59).",
     "years": [
-      -6000,
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-belle-isle",
+    "properties": {
+      "NAME": "Maritime Archaic",
+      "NOTE": "belle-isle-6000",
+      "SOURCES": "https://en.wikipedia.org/wiki/L%27Anse_Amour | https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Early Maritime Archaic (Strait of Belle Isle)"
+    }
+  },
+  {
+    "id": "m5-belle-isle",
+    "why": "Map 5000, item 5000bc-125 (a) (owner 30.11.2026): group 'Maritime Archaic' with the Labrador zone (5000bc-124); own card belle-isle-5000 (Pintal, Boucher 1994, Ethnoscop 1992); outline as on 6000 (m6-belle-isle), western edge kept. Applied 02.12.2026 (stage 59).",
+    "years": [
       -5000
     ],
     "action": "add",
     "shape": "m6-belle-isle",
     "properties": {
-      "NAME": "Early Maritime Archaic (Strait of Belle Isle)",
-      "NOTE": "belle-isle-6000",
+      "NAME": "Maritime Archaic",
+      "AREA": "Early Maritime Archaic (Strait of Belle Isle)",
+      "NOTE": "belle-isle-5000",
       "SOURCES": "https://en.wikipedia.org/wiki/L%27Anse_Amour | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-naksak",
+    "why": "Map 6000, item 6-424 (a) (owner 30.11.2026): early Maritime Archaic of central and northern Labrador from Groswater Bay to South Aulatsivik (Nain), without Okak: Ballybrack-10 mound 2 7065 +- 70 BP, Aillik 6870 +- 180 BP (Hood 2008); 30 km buffer round the polyline of 5000bc-124 without its last point. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "naksak-6000",
+    "properties": {
+      "NAME": "Maritime Archaic",
+      "AREA": "Early Maritime Archaic of central and northern Labrador (Ballybrack, Aillik)",
+      "NOTE": "naksak-6000",
+      "SOURCES": "https://www.govinfo.gov/content/pkg/GOVPUB-SI3-PURL-gpo75405/pdf/GOVPUB-SI3-PURL-gpo75405.pdf | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-naksak",
+    "why": "Map 5000, item 5000bc-124 (a) (owner 30.11.2026): Naksak and Sandy Cove complexes, central and northern Labrador (Hood 2008: Nukasusutok-5 6040-6100 BP, Karl Oom Island-3, Koliktalik-1, Black Island Cove-1; Okak by the area of the complex, +-20 km); 30 km buffer round the coast polyline Groswater Bay - Okak Bay. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "naksak-5000",
+    "properties": {
+      "NAME": "Maritime Archaic",
+      "AREA": "Naksak and Sandy Cove complexes (central and northern Labrador)",
+      "NOTE": "naksak-5000",
+      "SOURCES": "https://www.govinfo.gov/content/pkg/GOVPUB-SI3-PURL-gpo75405/pdf/GOVPUB-SI3-PURL-gpo75405.pdf | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -10706,7 +10792,7 @@
   },
   {
     "id": "m5-plains-archaic",
-    "why": "Map 5000, item 5000bc-108 (a) (owner 29.11.2026): Early Plains Archaic (Logan Creek - Mummy Cave complex), ~6300-4100 BC (Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1)); carried from map 6000 outline + 3 edge extensions (north to Edmonton/lower Saskatchewan, Manitoba to Whitemouth Falls, Kansas to William Young, rule 6-37: find + 50 km) minus the Wyoming Basin polygon (item 5000bc-109).",
+    "why": "Map 5000, item 5000bc-108 (a) (owner 29.11.2026): Early Plains Archaic (Logan Creek - Mummy Cave complex), ~6300-4100 BC (Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1)); carried from map 6000 outline + 3 edge extensions (north to Edmonton/lower Saskatchewan, Manitoba to Whitemouth Falls, Kansas to William Young, rule 6-37: find + 50 km) minus the Wyoming Basin polygon (item 5000bc-109). Item 5000bc-134 (b) (owner 02.12.2026): eastern edge in Minnesota by the area of Buhta et al. 2017 (east of Minnesota to the Wisconsin border, except the north-east) + 50 km circle round Ripley Resort (Grant County, Wisconsin); Nye circle not added (bison); minus the outline of the eastern zone (127). Item 5000bc-136 (a): pockets < 100 km2 along 127 filled. Item 5000bc-137 (a): overlap with the Mountain Tradition split in the middle. Applied 02.12.2026 (stage 59).",
     "years": [
       -5000
     ],
@@ -10715,7 +10801,7 @@
     "properties": {
       "NAME": "Early Plains Archaic (Logan Creek – Mummy Cave complex)",
       "NOTE": "plains-archaic-5000",
-      "SOURCES": "Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1) | https://ara-arch.org (Hofman et al. 1989) | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1) | https://ara-arch.org (Hofman et al. 1989) | https://www.nature.com/articles/s41597-022-01118-7 | Buhta, Anfinson, Grimm, Hannus 2017, Minnesota's Archaic Tradition (Augustana University, Archeological Contract Series 292): https://mn.gov/admin/assets/MN%20Archaic%20Final-web_tcm36-334428.pdf"
     }
   },
   {
@@ -10909,6 +10995,34 @@
         "https://carleton.ca/rangifercentral/barrenlands-prehistory/ancestral-cultures/shield-archaic/",
         "https://www.nature.com/articles/s41597-022-01118-7"
       ]
+    }
+  },
+  {
+    "id": "m5-old-copper",
+    "why": "Map 5000, item 5000bc-133 (a) (owner 02.12.2026): Old Copper Complex (Pompeani et al. 2021: organic material in copper artifacts 8500-3580 cal BP, lead in lake sediments of Keweenaw and Isle Royale 9500-5000 cal BP, heyday 7000-5000 cal BP; South Fowl Lake 5940 +- 90 BP, Oconto AA-19678 6020 +- 60 BP): 50 km circles round South Fowl Lake, Isle Royale, Keweenaw, Lac Vieux Desert, Vilas, Florence and Oconto + convex hull. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "old-copper-5000",
+    "properties": {
+      "NAME": "Old Copper Complex",
+      "NOTE": "old-copper-5000",
+      "SOURCES": "https://doi.org/10.1017/RDC.2021.7"
+    }
+  },
+  {
+    "id": "m6-old-copper",
+    "why": "Map 6000, item 6-425 (a) (owner 02.12.2026): first copper tools (Pompeani et al. 2021: Pine River Beta-511973 7310 +- 30, Vilas WG613 7305 +- 60, Lac Vieux Desert Beta-511976 6900 +- 30); 50 km circles + convex hull; same group and colour as 5000bc-133. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "old-copper-6000",
+    "properties": {
+      "NAME": "Old Copper Complex",
+      "NOTE": "old-copper-6000",
+      "SOURCES": "https://doi.org/10.1017/RDC.2021.7"
     }
   },
   {
@@ -12611,6 +12725,20 @@
       "NAME": "Initial Neolithic of Kamchatka (Ushki, Anavgai)",
       "NOTE": "kamchatka-8000",
       "SOURCES": "https://journal.archaeology.nsc.ru/jour/article/download/892/698"
+    }
+  },
+  {
+    "id": "m8-belle-isle-earliest",
+    "why": "Map 8000, item 3-346 (a) (owner 30.11.2026): Pinware Hill (SI-2309 8850 +- 100) and Cowpath (SI-2606 8600 +- 325, Beta-28077 8740 +- 190), CARD; Pintal, Boucher 1994, 4.1.1: oldest sites of the north shore of the strait 9000-8000 BP; convex hull of Pinware Hill, Cowpath, L'Anse Amour, Brador - Blanc-Sablon + 30 km. Applied 02.12.2026 (stage 59).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "belle-isle-earliest-8000",
+    "properties": {
+      "NAME": "Earliest settlers of the Strait of Belle Isle (Pinware Hill, Cowpath)",
+      "NOTE": "belle-isle-earliest-8000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
