@@ -1319,51 +1319,35 @@
     }
   },
   {
-    "id": "m2e-murray-darling",
-    "why": "Map 2, item 62 (a).",
+    "id": "m2e-se-australia",
+    "why": "Map 10000, item 225 (owner 06.12.2026): the Murray-Darling Basin and south-east Queensland merged into one area of south-eastern Australia (rules m2e-murray-darling and m2e-se-queensland removed); convex hull of both outlines clipped to land. Applied 06.12.2026 (stage 61).",
     "years": [
       -10000
     ],
     "action": "add",
-    "shape": "murray-darling",
+    "shape": "se-australia-10000",
     "properties": {
       "NAME": "Foragers of Australia",
-      "NOTE": "murray-darling",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299",
+      "NOTE": "se-australia-10000",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Murray–Darling Basin"
-    }
-  },
-  {
-    "id": "m2e-se-queensland",
-    "why": "Map 2, item 62 (b).",
-    "years": [
-      -10000
-    ],
-    "action": "add",
-    "shape": "se-queensland",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "se-queensland",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of south-east Queensland"
+      "AREA": "Foragers of south-eastern Australia",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299"
     }
   },
   {
     "id": "m2e-einasleigh",
-    "why": "Map 2, item 62 (c). Item 195 (07.11): extended to Mickey Springs 34.",
+    "why": "Map 2, item 62 (c). Item 195 (07.11): extended to Mickey Springs 34. Item 226 (owner 06.12.2026): Laura merged into this area (rule m2e-laura removed); convex hull of einasleigh and laura clipped to land; new AREA and card einasleigh-10000. Applied 06.12.2026 (stage 61).",
     "years": [
       -10000
     ],
     "action": "add",
-    "shape": "einasleigh",
+    "shape": "einasleigh-laura-10000",
     "properties": {
       "NAME": "Foragers of Australia",
-      "NOTE": "einasleigh",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/",
+      "NOTE": "einasleigh-10000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://austhrutime.com/sandy_creek_shelter.htm",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Einasleigh Uplands and Gulf plains"
+      "AREA": "Foragers of the Einasleigh Uplands, Gulf plains and Laura (Cape York)"
     }
   },
   {
@@ -1508,22 +1492,6 @@
       "SOURCES": "https://pmc.ncbi.nlm.nih.gov/articles/PMC26825 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8899615",
       "GROUP": "Sahul — New Guinea",
       "AREA": "Foragers of New Ireland"
-    }
-  },
-  {
-    "id": "m2e-laura",
-    "why": "Map 2, item 63 (e), with a note.",
-    "years": [
-      -10000
-    ],
-    "action": "add",
-    "shape": "laura",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "laura",
-      "SOURCES": "https://austhrutime.com/sandy_creek_shelter.htm",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of Laura (Cape York)"
     }
   },
   {
@@ -1717,6 +1685,64 @@
     }
   },
   {
+    "id": "m2e-laili-baucau",
+    "why": "Map 10000, item 222 (a) (owner 06.12.2026): Bui Ceri Uato ANU-11877 12980-12505 (556 before), ANU-11878 11691-10686 (258 after); Uai Bobo 2, horizon II 12037-8764 (model of Shipton et al. 2023); third area of the Laili group; 30 km circle around (-8.52;126.45) minus laili. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "laili-baucau",
+    "properties": {
+      "NAME": "Foragers of Laili (Timor)",
+      "AREA": "Baucau plateau (Bui Ceri Uato, Uai Bobo)",
+      "GROUP": "Foragers of Laili (Timor)",
+      "NOTE": "laili-baucau-10000",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340 | https://doi.org/10.5522/04/22494682.v1"
+    }
+  },
+  {
+    "id": "m2e-alor",
+    "why": "Map 10000, item 223 (a) (owner 06.12.2026): Tron Bon Lei S-ANU-40124 12607-12044 (95 before), S-ANU-40125 11935-11407 (14 after; burial); Makpan ANU-52329, ANU-52326 (model of Shipton et al. 2023); the whole island (on the grid Alor and Pantar are one landmass - cut at the Pantar Strait). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "alor",
+    "properties": {
+      "NAME": "Foragers of Alor (Lesser Sundas)",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0267635 | https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "alor-10000"
+    }
+  },
+  {
+    "id": "m2e-rote",
+    "why": "Map 10000, item 227 (a) (owner 06.12.2026): Lua Meko ANU-11103 10030 +- 120 (shell) 12005-11407 and Pia Hudale ANU-11102 10440 +- 500 12912-11474 cover the date (Mahirta 2009, tab. 1); the whole island (on the grid Rote, Semau and Timor are one landmass - cut along 10.47 S). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "rote",
+    "properties": {
+      "NAME": "Foragers of Rote (Lesser Sundas)",
+      "NOTE": "rote-10000",
+      "SOURCES": "Mahirta 2009, IPPA Bulletin 29: 101–108"
+    }
+  },
+  {
+    "id": "m2e-liang-bua",
+    "why": "Map 10000, item 224 (a) (owner 06.12.2026): Liang Bua, layer 7 D-AMS-013410 10237 +- 37 12455-11768 covers the date; boundary 8Aa/7 11965 (model of Shipton et al. 2023); 35 km circle around Liang Bua (-8.5307;120.4436). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "liang-bua",
+    "properties": {
+      "NAME": "Foragers of Liang Bua (Flores)",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "liang-bua-10000"
+    }
+  },
+  {
     "id": "m2e-gebe",
     "why": "Map 2, item 67 (d).",
     "years": [
@@ -1730,6 +1756,20 @@
       "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/pawlik_and_piper_2018_the_philippines_from_c_14000_to_4000_cal_bp_in_regional_context_caj.pdf"
     },
     "clipToLand": false
+  },
+  {
+    "id": "m2e-obi",
+    "why": "Map 10000, item 221 (a) (owner 06.12.2026): Kelo 6, Obi - Wk-49416 10697 +- 34 (c. 680 before), Wk-49415 9609 +- 25 (c. 800 after); layer 3 12906-9186 cal BP in the model of Shipton et al. 2023; the whole island. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "obi",
+    "properties": {
+      "NAME": "Foragers of Obi (Moluccas)",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0236719 | https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "obi-10000"
+    }
   },
   {
     "id": "m2e-aru",
@@ -1759,6 +1799,20 @@
       "NAME": "Foragers of Palawan",
       "NOTE": "palawan",
       "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/pawlik_and_piper_2018_the_philippines_from_c_14000_to_4000_cal_bp_in_regional_context_caj.pdf"
+    }
+  },
+  {
+    "id": "m2e-musang",
+    "why": "Map 10000, item 220 (a) (owner 05.12.2026): Musang Cave, cultural level I (river-snail midden, flakes, wild pig): ISGS-496 11450 +- 170, ISGS-497 10750 +- 150 (before), GaK-7045 9670 +- 220 (after) - a fork (Thiel 1990, tab. 2); 35 km circle around Musang (17.70;121.83). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "penablanca",
+    "properties": {
+      "NAME": "Foragers of Musang Cave (Peñablanca, Luzon)",
+      "NOTE": "musang-10000",
+      "SOURCES": "http://hdl.handle.net/10125/16964"
     }
   },
   {
@@ -4999,12 +5053,12 @@
   },
   {
     "id": "m8-se-australia",
-    "why": "Map 8000, item 3-113: the Murray–Darling area of map 10 000 merged with Victoria, south-eastern South Australia and the Sydney Basin (sites on the date of the map without gaps). 07.11, item 3-295: extended to Cape Martin near Beachport (+ 40 km).",
+    "why": "Map 8000, item 3-113: the Murray–Darling area of map 10 000 merged with Victoria, south-eastern South Australia and the Sydney Basin (sites on the date of the map without gaps). 07.11, item 3-295: extended to Cape Martin near Beachport (+ 40 km). Item 3-355 (owner 06.12.2026): south-east Queensland merged into this area (rule m8-se-queensland removed); convex hull of m8-se-australia and se-queensland clipped to land; card se-australia-8000 extended. Applied 06.12.2026 (stage 61).",
     "years": [
       -8000
     ],
     "action": "add",
-    "shape": "m8-se-australia",
+    "shape": "se-australia-8000b",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "se-australia-8000",
@@ -5014,51 +5068,19 @@
     }
   },
   {
-    "id": "m8-se-queensland",
-    "why": "Map 8000, item 3-113: outline of map 10 000.",
-    "years": [
-      -8000
-    ],
-    "action": "add",
-    "shape": "se-queensland",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "se-queensland-8000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of south-east Queensland"
-    }
-  },
-  {
     "id": "m8-einasleigh",
-    "why": "Map 8000, item 3-113: outline of map 10 000 extended north-east to Nonda Rock and Chillagoe. 07.11, item 3-294: extended to Mickey Springs 34 (+ 40 km).",
+    "why": "Map 8000, item 3-113: outline of map 10 000 extended north-east to Nonda Rock and Chillagoe. 07.11, item 3-294: extended to Mickey Springs 34 (+ 40 km). Item 3-356 (owner 06.12.2026): Laura merged into this area (rule m8-laura removed); convex hull of m8-einasleigh and laura clipped to land; new AREA; card einasleigh-8000 extended. Applied 06.12.2026 (stage 61).",
     "years": [
       -8000
     ],
     "action": "add",
-    "shape": "m8-einasleigh",
+    "shape": "einasleigh-laura-8000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "einasleigh-8000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7 | https://austhrutime.com/sandy_creek_shelter.htm",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Einasleigh Uplands and Gulf plains"
-    }
-  },
-  {
-    "id": "m8-laura",
-    "why": "Map 8000, item 3-113: outline of map 10 000; dates on both sides of the map date (the \"fork\" rule), so no date note.",
-    "years": [
-      -8000
-    ],
-    "action": "add",
-    "shape": "laura",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "laura-8000",
-      "SOURCES": "https://austhrutime.com/sandy_creek_shelter.htm | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of Laura (Cape York)"
+      "AREA": "Foragers of the Einasleigh Uplands, Gulf plains and Laura (Cape York)"
     }
   },
   {
@@ -6117,34 +6139,34 @@
   },
   {
     "id": "m6-sumatra-ne",
-    "why": "Map 6000*, item 6-318 (a, 19.11): area of the Hoabinhian group, hull + 50 km.",
+    "why": "Map 6000*, item 6-318 (a, 19.11): area of the Hoabinhian group, hull + 50 km. Item 6-441 (owner 06.12.2026): Loyang Mendale merged into this area (rule m6-loyang-mendale removed); convex hull clipped to land; new AREA; own card sumatra-n-6000. Applied 06.12.2026 (stage 61).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-sumatra-ne",
+    "shape": "sumatra-n-6000",
     "properties": {
       "NAME": "Hoabinhian",
-      "AREA": "Northeast Sumatra (shell middens)",
+      "AREA": "Northern Sumatra (east-coast shell middens, Loyang Mendale)",
       "GROUP": "Hoabinhian",
-      "NOTE": "hoabinhian-6000",
-      "SOURCES": "https://doi.org/10.22459/TA56.2024 | https://doi.org/10.1093/oxfordhb/9780199355358.013.15"
+      "NOTE": "sumatra-n-6000",
+      "SOURCES": "https://doi.org/10.22459/TA56.2024 | https://doi.org/10.1093/oxfordhb/9780199355358.013.15 | https://doi.org/10.30883/jba.v34i1.15"
     }
   },
   {
     "id": "m5-sumatra-ne",
-    "why": "Map 5000, item 5000bc-153 (a) (owner 04.12.2026): Pangkalan shell mound (Aceh Tamiang), spits 8-10, 6080 +- 160 -> 7315-6561 cal BP (Wiradnyana 2010) — on the date; the dispute about the lower layer (Hoabinhian or earlier) — in the card; outline as on 6000. Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-153 (a) (owner 04.12.2026): Pangkalan shell mound (Aceh Tamiang), spits 8-10, 6080 +- 160 -> 7315-6561 cal BP (Wiradnyana 2010) — on the date; the dispute about the lower layer (Hoabinhian or earlier) — in the card; outline as on 6000. Applied 04.12.2026 (stage 60). Item 5000bc-180 (owner 06.12.2026): Loyang Mendale merged into this area (rule m5-loyang-mendale removed); convex hull clipped to land; new AREA; own card sumatra-n-5000. Applied 06.12.2026 (stage 61).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-sumatra-ne",
+    "shape": "sumatra-n-5000",
     "properties": {
       "NAME": "Hoabinhian",
-      "AREA": "Northeast Sumatra (shell middens)",
+      "AREA": "Northern Sumatra (east-coast shell middens, Loyang Mendale)",
       "GROUP": "Hoabinhian",
-      "NOTE": "sumatra-ne-5000",
-      "SOURCES": "https://doi.org/10.22459/TA56.2024 | https://repositori.kemendikdasmen.go.id/7120/1/Sangkhakala_Vol.%20XIII_No.%2026-2010.pdf"
+      "NOTE": "sumatra-n-5000",
+      "SOURCES": "https://doi.org/10.22459/TA56.2024 | https://repositori.kemendikdasmen.go.id/7120/1/Sangkhakala_Vol.%20XIII_No.%2026-2010.pdf | https://doi.org/10.30883/jba.v34i1.15"
     }
   },
   {
@@ -6177,38 +6199,6 @@
       "GROUP": "Hoabinhian",
       "NOTE": "nias-5000",
       "SOURCES": "https://doi.org/10.22459/TA56.2024 | https://doi.org/10.1016/j.crpv.2005.08.004"
-    }
-  },
-  {
-    "id": "m6-loyang-mendale",
-    "why": "Map 6000, item 6-430 (a) (owner 04.12.2026): Loyang Mendale rock shelter, hearth ash 7400 +- 140 -> 8445-7940 cal BP (Setiawan 2014, tab. 1); 35 km circle. Applied 04.12.2026 (stage 60).",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "m5-loyang-mendale",
-    "properties": {
-      "NAME": "Hoabinhian",
-      "AREA": "Central Aceh highlands (Loyang Mendale)",
-      "GROUP": "Hoabinhian",
-      "SOURCES": "https://doi.org/10.30883/jba.v34i1.15",
-      "NOTE": "loyang-mendale-6000"
-    }
-  },
-  {
-    "id": "m5-loyang-mendale",
-    "why": "Map 5000, item 5000bc-157 (a) (owner 04.12.2026): Hoabinhian layer of Loyang Mendale 8430 +- 80 ... 5040 +- 130 BP (Wiradnyana 2016; Setiawan 2014: 7400 +- 140, 5040 +- 130) — one layer across the date; 35 km circle. Applied 04.12.2026 (stage 60).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m5-loyang-mendale",
-    "properties": {
-      "NAME": "Hoabinhian",
-      "AREA": "Central Aceh highlands (Loyang Mendale)",
-      "GROUP": "Hoabinhian",
-      "SOURCES": "https://doi.org/10.30883/jba.v34i1.15",
-      "NOTE": "loyang-mendale-5000"
     }
   },
   {
@@ -6373,6 +6363,48 @@
     }
   },
   {
+    "id": "m5-batubuli",
+    "why": "Map 5000, item 5000bc-158 (a) (owner 05.12.2026): Gua Babi 6620 +- 110 7662-7274 (325 before), Gua Tengkorak (bone of a burial) 5880 +- 60 6830-6488 (120 after) - a fork (Kaharudin et al. 2020; Sugiyanto 2024, after Widianto, Handini 2003); 35 km circle around Batu Buli (-1.902056;115.635250). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-batubuli",
+    "properties": {
+      "NAME": "Foragers of Batu Buli (Meratus, South Borneo)",
+      "NOTE": "batubuli-5000",
+      "SOURCES": "https://doi.org/10.7152/jipa.v44i0.15659"
+    }
+  },
+  {
+    "id": "m6-walandawe",
+    "why": "Map 6000, items 6-434 (a), 6-443 (a) (owner 06.12.2026): Talimbue 7961 +- 39 (653 before), 6506 +- 38 (483 after) - a fork; Gua Tengkorak D-AMS-009675 7139 +- 35, 009676 7239 +- 36 - on the date (Bulbeck 2018, tab. A8.5); hull of 35 km circles around Mo'o hono and Gua Tengkorak I. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "walandawe-6000",
+    "properties": {
+      "NAME": "Foragers of Walandawe (Routa, Southeast Sulawesi)",
+      "SOURCES": "https://doi.org/10.22459/TA48.11.2018",
+      "NOTE": "walandawe-6000"
+    }
+  },
+  {
+    "id": "m5-walandawe",
+    "why": "Map 5000, item 5000bc-168 (a) (owner 06.12.2026): Talimbue 6127 +- 31 7156-6799 (median 6954 - on the date), 6506 +- 38 (330 before), 5973 +- 30 (70 after) (Bulbeck 2018, tab. A8.5); 35 km circle around Mo'o hono (-3.0278;121.7203). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "walandawe",
+    "properties": {
+      "NAME": "Foragers of Walandawe (Routa, Southeast Sulawesi)",
+      "SOURCES": "https://doi.org/10.22459/TA48.11.2018",
+      "NOTE": "walandawe-5000"
+    }
+  },
+  {
     "id": "m8-palawan",
     "why": "Map 8000, item 3-182 (accepted 27.10): same outline as map 10 000, no note on the date (fork at Ille).",
     "years": [
@@ -6384,6 +6416,90 @@
       "NAME": "Foragers of Palawan",
       "NOTE": "palawan-8000",
       "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/pawlik_and_piper_2018_the_philippines_from_c_14000_to_4000_cal_bp_in_regional_context_caj.pdf"
+    }
+  },
+  {
+    "id": "m8-penablanca",
+    "why": "Map 8000, item 3-350 (a) (owner 06.12.2026): Musang GaK-7046 9390 +- 280 11398-9772 covers the date; after - Laurente GaK-7256 7830 +- 170 (824 after) - a fork (both GaK); one flake industry without a break (Mijares 2005); outline as item 220. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "penablanca",
+    "properties": {
+      "NAME": "Foragers of the Peñablanca caves (Luzon)",
+      "NOTE": "penablanca-8000",
+      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93 | http://hdl.handle.net/10125/16964"
+    }
+  },
+  {
+    "id": "m6-palawan",
+    "why": "Map 6000, item 6-431 (a) (owner 05.12.2026): Duyong cave UCLA-288 7000 +- 250 8329-7428 covers the date; Pasimbahan-Magsanib 7590 +- 25 and Ille 8155/8315 before (Fox 1970; Ochoa 2019); outline palawan as on 10000 and 8000; revises 6-320. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "palawan",
+    "properties": {
+      "NAME": "Foragers of Palawan",
+      "NOTE": "palawan-6000",
+      "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/fox_1970_the_tabon_caves_-_archaeological_explorations_and_excavations_on_palawan_ocr.pdf"
+    }
+  },
+  {
+    "id": "m5-palawan",
+    "why": "Map 5000, item 5000bc-162 (a) (owner 05.12.2026): Duyong cave UCLA-288 7000 +- 250 (480 before) and UCLA-994 5680 +- 80 (300 after) - a fork in one cave (Fox 1970, ch. IV); Ille 5804 +- 38 after; outline palawan. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "palawan",
+    "properties": {
+      "NAME": "Foragers of Palawan",
+      "NOTE": "palawan-5000",
+      "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/fox_1970_the_tabon_caves_-_archaeological_explorations_and_excavations_on_palawan_ocr.pdf"
+    }
+  },
+  {
+    "id": "m6-penablanca",
+    "why": "Map 6000, item 6-433 (a) (owner 06.12.2026): Laurente GaK-7256 7830 +- 170 (277 before) - Dalan Serkot WK-14879 6214 +- 48 (696 after) - a fork (Mijares 2005, tab. 1); outline as item 220. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "penablanca",
+    "properties": {
+      "NAME": "Foragers of the Peñablanca caves (Luzon)",
+      "NOTE": "penablanca-6000",
+      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93"
+    }
+  },
+  {
+    "id": "m5-penablanca",
+    "why": "Map 5000, item 5000bc-166 (a) (owner 06.12.2026): Dalan Serkot WK-14879 6214 +- 48 (AMS, 35 years before; layer unbroken up to the pottery) and Callao GaK-10529 5840 +- 140 (covers); outline as item 220. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "penablanca",
+    "properties": {
+      "NAME": "Foragers of the Peñablanca caves (Luzon)",
+      "NOTE": "penablanca-5000",
+      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93"
+    }
+  },
+  {
+    "id": "m5-cagayan",
+    "why": "Map 5000, item 5000bc-161 (a) (owner 05.12.2026): Leodivico Capiña GX-24119 6085 +- 50 (median -4997 - on the date), Ulet NUTA2-7905 5830 +- 50, GX-24114 5260 +- 220 (Hung et al. 2022, tab. S1); hull of Leodivico Capiña, Miguel Supnet, Ulet and Gaerlan + 35 km. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-cagayan",
+    "properties": {
+      "NAME": "Preceramic shell-midden foragers of the lower Cagayan (Luzon)",
+      "NOTE": "cagayan-preceramic-5000",
+      "SOURCES": "https://doi.org/10.15184/aqy.2022.65"
     }
   },
   {
@@ -6416,6 +6532,20 @@
     "clipToLand": false
   },
   {
+    "id": "m8-obi",
+    "why": "Map 8000, item 3-351 (a) (owner 06.12.2026): Kelo 6 - Wk-49419 10406-10241 (292 before), Wk-49414 9483-9317 (466 after); boundary of layers 2b/3 9186 (Shipton et al. 2023); the whole island. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "obi",
+    "properties": {
+      "NAME": "Foragers of Obi (Moluccas)",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0236719 | https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "obi-8000"
+    }
+  },
+  {
     "id": "m8-laili",
     "why": "Map 8000, item 3-184 (accepted 27.10): same outline as map 10 000, new name (Hatu Saur), no note on the date. Item 3-313 (a, 19.11): first area of the group (second - Matja Kuru 2).",
     "years": [
@@ -6446,6 +6576,50 @@
       "GROUP": "Foragers of Laleia (Timor): Laili, Hatu Saur",
       "NOTE": "laili-8000",
       "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340"
+    }
+  },
+  {
+    "id": "m8-laili-baucau",
+    "why": "Map 8000, item 3-352 (a) (owner 06.12.2026): Bui Ceri Uato ANU-11879 11113-10115 (166 before), ANU-11740 9155-8587 (794 after); Uai Bobo 2, horizon III 10933-8376 (Shipton et al. 2023); third area of the Laleia group; 30 km circle around (-8.52;126.45) minus laili. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "laili-baucau",
+    "properties": {
+      "NAME": "Foragers of Laleia (Timor): Laili, Hatu Saur",
+      "AREA": "Baucau plateau (Bui Ceri Uato, Uai Bobo)",
+      "GROUP": "Foragers of Laleia (Timor): Laili, Hatu Saur",
+      "NOTE": "laili-baucau-8000",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340 | https://doi.org/10.5522/04/22494682.v1"
+    }
+  },
+  {
+    "id": "m8-alor",
+    "why": "Map 8000, item 3-353 (a) (owner 06.12.2026): Tron Bon Lei S-ANU-40118 10221-9909, S-ANU-40128 10169-9779 cover the date; Makpan ANU-52334 10223-9906 (Shipton et al. 2023); the whole island (cut at the Pantar Strait); closes candidate 3-25. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "alor",
+    "properties": {
+      "NAME": "Foragers of Alor (Lesser Sundas)",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0267635 | https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "alor-8000"
+    }
+  },
+  {
+    "id": "m8-liang-bua",
+    "why": "Map 8000, item 3-354 (a) (owner 06.12.2026): Liang Bua ANUA-19206 8810 +- 150 10240-9501 covers the date; D-AMS-013407 9686-9531 (263 after); 35 km circle. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "liang-bua",
+    "properties": {
+      "NAME": "Foragers of Liang Bua (Flores)",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "liang-bua-8000"
     }
   },
   {
@@ -8296,32 +8470,32 @@
   },
   {
     "id": "m6-se-australia",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-se-australia) with a new name or note. 07.11: own copy of the outline (the -8000 outline was extended by item 3-295). Item 6-151: extended to Moffats Swamp. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-se-australia (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-se-australia) with a new name or note. 07.11: own copy of the outline (the -8000 outline was extended by item 3-295). Item 6-151: extended to Moffats Swamp. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-se-australia (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60). Item 6-438 (owner 06.12.2026): south-east Queensland and the Paroo (Youlain Springs) merged into this area (rules m6-se-queensland, m6-youlain removed); convex hull clipped to land; own card se-australia-6000. Applied 06.12.2026 (stage 61).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-se-australia",
+    "shape": "se-australia-6000b",
     "properties": {
       "NAME": "Foragers of Australia",
-      "NOTE": "australia-6000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299 | https://www.nature.com/articles/s41597-022-01118-7",
+      "NOTE": "se-australia-6000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299 | https://www.nature.com/articles/s41597-022-01118-7 | https://museum.qld.gov.au/collections-and-research/memoirs/culture-1/mqm-c1-1-3-robins",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of south-eastern Australia"
     }
   },
   {
     "id": "m5-se-australia",
-    "why": "Map 5000, item 5000bc-150 (a) (owner 04.12.2026): outline extended down the Murray to Tartanga (L-271E 6030 +- 120; Tindale 1957) and Roonka Flat (Z-2002 5790 +- 135, Z-2001 5610 +- 120; Pate et al. 1998); item 5000bc-149 (a): Portion 162 not added; item 5000bc-152: card australia-5000. Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-150 (a) (owner 04.12.2026): outline extended down the Murray to Tartanga (L-271E 6030 +- 120; Tindale 1957) and Roonka Flat (Z-2002 5790 +- 135, Z-2001 5610 +- 120; Pate et al. 1998); item 5000bc-149 (a): Portion 162 not added; item 5000bc-152: card australia-5000. Applied 04.12.2026 (stage 60). Item 5000bc-177 (owner 06.12.2026): south-east Queensland and the Paroo (Youlain Springs) merged into this area (rules m5-se-queensland, m5-youlain removed); convex hull clipped to land; own card se-australia-5000. Applied 06.12.2026 (stage 61).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m5-se-australia",
+    "shape": "se-australia-5000b",
     "properties": {
       "NAME": "Foragers of Australia",
-      "NOTE": "australia-5000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299 | https://www.nature.com/articles/s41597-022-01118-7",
+      "NOTE": "se-australia-5000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299 | https://www.nature.com/articles/s41597-022-01118-7 | https://museum.qld.gov.au/collections-and-research/memoirs/culture-1/mqm-c1-1-3-robins",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of south-eastern Australia"
     }
@@ -8359,67 +8533,35 @@
     }
   },
   {
-    "id": "m6-se-queensland",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-se-queensland) with a new name or note. 07.11, item 6-151: own outline, extended to Wallen Wallen Creek. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-se-queensland (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "m6-se-queensland",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "australia-6000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of south-east Queensland"
-    }
-  },
-  {
-    "id": "m5-se-queensland",
-    "why": "Map 5000: carried from map 6000* (m6-se-queensland) by the zone registry (5000bc-7); item 5000bc-152 (accepted 04.12.2026): card australia-5000. Applied 04.12.2026 (stage 60).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-se-queensland",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "australia-5000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of south-east Queensland"
-    }
-  },
-  {
     "id": "m6-einasleigh",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-einasleigh) with a new name or note. 07.11: own copy of the outline (the -8000 outline was extended by item 3-294).",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-einasleigh) with a new name or note. 07.11: own copy of the outline (the -8000 outline was extended by item 3-294). Item 6-439 (owner 06.12.2026): Laura and Urumbal Pocket merged into this area (rules m6-laura, m6-urumbal removed); convex hull clipped to land; new AREA; own card einasleigh-6000. Applied 06.12.2026 (stage 61).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-einasleigh",
+    "shape": "einasleigh-laura-6000",
     "properties": {
       "NAME": "Foragers of Australia",
-      "NOTE": "australia-6000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "NOTE": "einasleigh-6000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7 | https://austhrutime.com/sandy_creek_shelter.htm",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Einasleigh Uplands and Gulf plains"
+      "AREA": "Foragers of the Einasleigh Uplands, Gulf plains and Laura (Cape York)"
     }
   },
   {
     "id": "m5-einasleigh",
-    "why": "Map 5000, item 5000bc-142 (a) (owner 04.12.2026): MP102 ANU-11895 6090 +- 100 -> 7165-6666 cal BP (Wallis et al. 2004); outline as on 6000; card australia-5000 (5000bc-152). Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-142 (a) (owner 04.12.2026): MP102 ANU-11895 6090 +- 100 -> 7165-6666 cal BP (Wallis et al. 2004); outline as on 6000; card australia-5000 (5000bc-152). Applied 04.12.2026 (stage 60). Item 5000bc-178 (owner 06.12.2026): Laura merged into this area (rule m5-laura removed); convex hull clipped to land; new AREA; card australia-5000. Applied 06.12.2026 (stage 61).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-einasleigh",
+    "shape": "einasleigh-laura-5000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
-      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7 | https://austhrutime.com/sandy_creek_shelter.htm",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Einasleigh Uplands and Gulf plains"
+      "AREA": "Foragers of the Einasleigh Uplands, Gulf plains and Laura (Cape York)"
     }
   },
   {
@@ -8436,38 +8578,6 @@
       "AREA": "Foragers of north-western Queensland (Mount Isa, Gulf hinterland)",
       "NOTE": "australia-5000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
-    }
-  },
-  {
-    "id": "m6-laura",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-laura) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-laura (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "laura",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "australia-6000",
-      "SOURCES": "https://austhrutime.com/sandy_creek_shelter.htm | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of Laura (Cape York)"
-    }
-  },
-  {
-    "id": "m5-laura",
-    "why": "Map 5000, item 5000bc-140 (a) (owner 04.12.2026): outline extended east to Platform Gallery (ANU-14 6120 +- 150 -> 7313-6565 cal BP; Polach et al. 1967); item 5000bc-152: card australia-5000. Applied 04.12.2026 (stage 60).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m5-laura",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "australia-5000",
-      "SOURCES": "https://austhrutime.com/sandy_creek_shelter.htm | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of Laura (Cape York)"
     }
   },
   {
@@ -8568,34 +8678,34 @@
   },
   {
     "id": "m6-pilbara",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-pilbara) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-pilbara (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-pilbara) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-pilbara (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60). Item 6-440 (owner 06.12.2026): Murujuga, Barrow Island and North West Cape (pieces of the north-west coast north of 23.5 S) merged into this area; convex hull clipped to land; new AREA; Shark Bay stays a separate area. Applied 06.12.2026 (stage 61).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "pilbara",
+    "shape": "pilbara-nw-6000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-6000",
       "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Pilbara"
+      "AREA": "Foragers of the Pilbara and the north-west coast (Murujuga, Barrow Island, North West Cape)"
     }
   },
   {
     "id": "m5-pilbara",
-    "why": "Map 5000: carried from map 6000* (m6-pilbara) by the zone registry (5000bc-7); item 5000bc-152 (accepted 04.12.2026): card australia-5000. Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000: carried from map 6000* (m6-pilbara) by the zone registry (5000bc-7); item 5000bc-152 (accepted 04.12.2026): card australia-5000. Applied 04.12.2026 (stage 60). Item 5000bc-179 (owner 06.12.2026): Murujuga, Barrow Island and North West Cape (pieces of the north-west coast north of 23.5 S) merged into this area; convex hull clipped to land; new AREA; Shark Bay stays a separate area. Applied 06.12.2026 (stage 61).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "pilbara",
+    "shape": "pilbara-nw-5000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
       "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Pilbara"
+      "AREA": "Foragers of the Pilbara and the north-west coast (Murujuga, Barrow Island, North West Cape)"
     }
   },
   {
@@ -8745,34 +8855,34 @@
   },
   {
     "id": "m6-nw-australia",
-    "why": "Map 6000*, item 6-147 (07.11): shell middens and rockshelters of the north-west coast, three pieces along the coast.",
+    "why": "Map 6000*, item 6-147 (07.11): shell middens and rockshelters of the north-west coast, three pieces along the coast. Item 6-440 (owner 06.12.2026): only Shark Bay stays in this area (the northern pieces merged with the Pilbara); new AREA. Applied 06.12.2026 (stage 61).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-nw-australia",
+    "shape": "shark-bay-6000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-6000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the north-west coast (Shark Bay, North West Cape, Barrow Island, Murujuga)"
+      "AREA": "Foragers of Shark Bay"
     }
   },
   {
     "id": "m5-nw-australia",
-    "why": "Map 5000, item 5000bc-146 (a) (owner 04.12.2026): Murujuga (Skew Valley, Watering Cove), Cape Range (Yardie Well, Coral Bay), Shark Bay (Silver Dollar) and Barrow Island (Boodie Cave, Veth et al. 2017: abandoned by c. 6800 cal BP) — on the date; outline as on 6000 with Barrow Island; card australia-5000 (5000bc-152). Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-146 (a) (owner 04.12.2026): Murujuga (Skew Valley, Watering Cove), Cape Range (Yardie Well, Coral Bay), Shark Bay (Silver Dollar) and Barrow Island (Boodie Cave, Veth et al. 2017: abandoned by c. 6800 cal BP) — on the date; outline as on 6000 with Barrow Island; card australia-5000 (5000bc-152). Applied 04.12.2026 (stage 60). Item 5000bc-179 (owner 06.12.2026): only Shark Bay stays in this area (the northern pieces merged with the Pilbara); new AREA. Applied 06.12.2026 (stage 61).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-nw-australia",
+    "shape": "shark-bay-6000",
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the north-west coast (Shark Bay, North West Cape, Barrow Island, Murujuga)"
+      "AREA": "Foragers of Shark Bay"
     }
   },
   {
@@ -8808,22 +8918,6 @@
     }
   },
   {
-    "id": "m6-urumbal",
-    "why": "Map 6000*, item 6-149 (07.11): Urumbal Pocket, Atherton Tableland.",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "m6-urumbal",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "urumbal-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Wet Tropics (Urumbal Pocket)"
-    }
-  },
-  {
     "id": "m6-nara-inlet",
     "why": "Map 6000*, item 6-150 (07.11): Nara Inlet 1, Hook Island.",
     "years": [
@@ -8853,38 +8947,6 @@
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of the Whitsunday coast (Nara Inlet)"
-    }
-  },
-  {
-    "id": "m6-youlain",
-    "why": "Map 6000*, item 6-151 (07.11): Youlain Springs; place from p3k14c (rounded). Item 6-163 (07.11): circle moved to the site (Robins 1998). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-youlain (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "m6-youlain",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "youlain-6000",
-      "SOURCES": "https://museum.qld.gov.au/collections-and-research/memoirs/culture-1/mqm-c1-1-3-robins | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Paroo (Youlain Springs)"
-    }
-  },
-  {
-    "id": "m5-youlain",
-    "why": "Map 5000: carried from map 6000* (m6-youlain) by the zone registry (5000bc-7); item 5000bc-152 (accepted 04.12.2026): own card youlain-5000 (charcoal c. 7200-6700 cal BP on the date of the map). Applied 04.12.2026 (stage 60).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-youlain",
-    "properties": {
-      "NAME": "Foragers of Australia",
-      "NOTE": "youlain-5000",
-      "SOURCES": "https://museum.qld.gov.au/collections-and-research/memoirs/culture-1/mqm-c1-1-3-robins | https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Sahul — Australia",
-      "AREA": "Foragers of the Paroo (Youlain Springs)"
     }
   },
   {
@@ -10258,18 +10320,101 @@
     }
   },
   {
-    "id": "m6-laili",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-laili) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "id": "m5-gebe",
+    "why": "Map 5000, item 5000bc-167 (a) (owner 06.12.2026): Golo phase 3 (densest middens, 8000-3000 BP), Wetef Wk 4621 6560 +- 70 (Bellwood 2019: 7239-6901 - covers), Um Kapat Papo ANU 9318 6670 +- 60 (c. 80 before) (Bellwood 2019; Shipton et al. 2023); outline gebe as on 6000. Applied 06.12.2026 (stage 61).",
     "years": [
-      -6000,
       -5000
     ],
     "action": "add",
-    "shape": "laili",
+    "shape": "gebe",
     "properties": {
-      "NAME": "Foragers of Laleia (Timor): Laili, Hatu Saur",
-      "NOTE": "laili-6000",
-      "SOURCES": "https://researchonline.jcu.edu.au/80667/ | https://nomadit.co.uk/conference/euraseaa15/p/3551"
+      "NAME": "Foragers of Gebe (Moluccas)",
+      "NOTE": "gebe-5000",
+      "SOURCES": "https://pages.upd.edu.ph/sites/default/files/pawlik/files/pawlik_and_piper_2018_the_philippines_from_c_14000_to_4000_cal_bp_in_regional_context_caj.pdf"
+    }
+  },
+  {
+    "id": "m6-timor-east",
+    "why": "Map 6000, item 6-435 (b) (owner 06.12.2026): one zone for eastern Timor instead of Laleia alone (rule m6-laili removed): Hatu Saur phase 2 c. 8800-6300; Lene Hara 8406-8026 (77 before) / 7388-7013 (561 after); BCU Mane Wk-19306 8518-8187 (238 before) / OZK501 7426-7010 (523 after); Lie Siri ANU-236 8372-7728 covers (Shipton et al. 2023); convex hull of laili, laili-mk2 and a 30 km circle around the Baucau plateau; colour as Laleia (rule 6-1). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "timor-east",
+    "properties": {
+      "NAME": "Foragers of eastern Timor (Laleia, Baucau, Lautem)",
+      "SOURCES": "https://researchonline.jcu.edu.au/80667/ | https://doi.org/10.1016/j.quascirev.2023.108340 | https://doi.org/10.5522/04/22494682.v1",
+      "NOTE": "timor-east-6000"
+    }
+  },
+  {
+    "id": "m5-timor-east",
+    "why": "Map 5000, item 5000bc-173 (b) (owner 06.12.2026): one zone for eastern Timor (rule m6-laili removed): Hatu Saur phase 2; Lene Hara F35 OZG-894 (260 before) / F30 ANU-12044 (260 after); Matja Kuru 1 phase 2 from 7479; BCU Mane Wk-19305 6033 +- 88 7157-6669 on the date (Shipton et al. 2023; Langley, O'Connor 2016); convex hull of laili, laili-mk2 and a 30 km circle around the Baucau plateau; colour as Laleia (rule 6-1). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "timor-east",
+    "properties": {
+      "NAME": "Foragers of eastern Timor (Laleia, Baucau, Lautem)",
+      "SOURCES": "https://researchonline.jcu.edu.au/80667/ | https://doi.org/10.1016/j.quascirev.2023.108340 | https://doi.org/10.5522/04/22494682.v1",
+      "NOTE": "timor-east-5000"
+    }
+  },
+  {
+    "id": "m6-alor",
+    "why": "Map 6000, item 6-436 (a) (owner 06.12.2026): Tron Bon Lei S-ANU-40121 7956-7794, S-ANU-40120 8040-7936 cover the date; Makpan ANU-56516 7945-7755 (Shipton et al. 2023); the whole island (cut at the Pantar Strait). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "alor",
+    "properties": {
+      "NAME": "Foragers of Alor (Lesser Sundas)",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0267635 | https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "alor-6000"
+    }
+  },
+  {
+    "id": "m5-rote",
+    "why": "Map 5000, item 5000bc-174 (a) (owner 06.12.2026): Lua Manggetek ANU-10913 7050 +- 80 (shell; 216 before, in the model 7748-6890 covers), Lua Meko ANU-10911 5590 +- 110 (290 after), start of Lua Meko phase 3 6858 (Mahirta 2003, by the model of Shipton et al. 2023); the whole island. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "rote",
+    "properties": {
+      "NAME": "Foragers of Rote (Lesser Sundas)",
+      "NOTE": "rote-5000",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340"
+    }
+  },
+  {
+    "id": "m6-liang-bua",
+    "why": "Map 6000, item 6-437 (a) (owner 06.12.2026): D-AMS-005952 8328-8037 (88 before); boundary 8Aa/8Ab 7174 (8170-6384) - the date inside 8Aa by the model (Shipton et al. 2023); 35 km circle. Applied 06.12.2026 (stage 61).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "liang-bua",
+    "properties": {
+      "NAME": "Foragers of Liang Bua (Flores)",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "liang-bua-6000"
+    }
+  },
+  {
+    "id": "m5-liang-bua",
+    "why": "Map 5000, item 5000bc-175 (a) (owner 06.12.2026): layer 8Ab by the model (8Aa/8Ab 7174, 8Ab/8B 5019); ANUA-19207 5620 +- 130 6728-6010 (220 after); D-AMS-005952 before (Sutikna et al. 2018, by the model of Shipton et al. 2023); 35 km circle around Liang Bua (-8.5307;120.4436). Applied 06.12.2026 (stage 61).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "liang-bua",
+    "properties": {
+      "NAME": "Foragers of Liang Bua (Flores)",
+      "SOURCES": "https://doi.org/10.1016/j.quascirev.2023.108340",
+      "NOTE": "liang-bua-5000"
     }
   },
   {
