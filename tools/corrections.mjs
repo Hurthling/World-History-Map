@@ -83,20 +83,28 @@ export function applyEdits(geojson, year, rules) {
 
 // Phase 2 — new zones: "add" rules. Run AFTER simplification of the source map,
 // so that small hand-drawn zones keep their shape.
-// `ctx.shapesDir` — folder with outline files; `ctx.land` — land GeoJSON of this year.
+// `ctx.shapesDir` — folder with outline files; `ctx.land` — land GeoJSON of this year;
+// `ctx.cache` (optional, tools/zone-cache.mjs) with `ctx.landKey` (hash of ctx.land) —
+// finished zones from the previous build are taken from there (С-19).
 // Returns { features, report }.
 export async function buildZones(year, rules, ctx) {
   const features = [];
   const report = [];
   for (const rule of rulesFor(rules, year)) {
     if (rule.action !== 'add') continue;
-    const shape = JSON.parse(fs.readFileSync(path.join(ctx.shapesDir, `${rule.shape}.geojson`), 'utf8'));
-    const shapeFc = shape.type === 'FeatureCollection' ? shape : { type: 'FeatureCollection', features: [shape.type === 'Feature' ? shape : { type: 'Feature', properties: {}, geometry: shape }] };
-    // All pieces of one zone become one outline: pieces that touch or overlap
-    // merge (no inner borders); separate pieces stay as parts of one shape
-    const merged = await mergePieces(shapeFc);
-    let zone = rule.clipToLand === false ? merged : await clipToLand(merged, ctx.land);
-    if (rule.simplify) zone = await simplifyZone(zone, rule.simplify);
+    const text = fs.readFileSync(path.join(ctx.shapesDir, `${rule.shape}.geojson`), 'utf8');
+    const key = ctx.cache ? ctx.cache.key([ctx.landKey, rule.clipToLand === false ? 'noclip' : 'clip', rule.simplify || '', text]) : null;
+    let zone = key ? ctx.cache.get(key) : null;
+    if (!zone) {
+      const shape = JSON.parse(text);
+      const shapeFc = shape.type === 'FeatureCollection' ? shape : { type: 'FeatureCollection', features: [shape.type === 'Feature' ? shape : { type: 'Feature', properties: {}, geometry: shape }] };
+      // All pieces of one zone become one outline: pieces that touch or overlap
+      // merge (no inner borders); separate pieces stay as parts of one shape
+      const merged = await mergePieces(shapeFc);
+      zone = rule.clipToLand === false ? merged : await clipToLand(merged, ctx.land);
+      if (rule.simplify) zone = await simplifyZone(zone, rule.simplify);
+      if (key) ctx.cache.set(key, zone);
+    }
     const props = { BORDERPRECISION: 1, SUBJECTO: rule.properties.NAME, PARTOF: rule.properties.NAME, ...rule.properties };
     const added = zone.features.filter(f => f.geometry);
     for (const f of added) features.push({ type: 'Feature', properties: { ...props }, geometry: f.geometry });

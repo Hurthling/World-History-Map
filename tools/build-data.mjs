@@ -35,6 +35,7 @@
 //                years in data/index.json are taken from the previous index.json. The registry
 //                checks run as always (every map); colour checks — for the maps being built.
 //                Without YEARS — the full build. Used by tools/build-local.sh.
+//   NO_ZONE_CACHE=1  do not use the cache of finished zones (tools/.cache/zone-clips, С-19)
 // =============================================================================
 
 import fs from 'node:fs';
@@ -50,6 +51,7 @@ import { buildOverlaps } from './overlaps.mjs';
 import { checkColors } from './check-colors.mjs';
 import { checkZones } from './check-zones.mjs';
 import { checkRegistryColors } from './check-registry-colors.mjs';
+import { openZoneCache, sha1 } from './zone-cache.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'tools', '.cache', 'historical-basemaps');
@@ -66,6 +68,9 @@ const REGIONS_DIR = path.join(ROOT, 'corrections', 'regions');
 const COLORS = path.join(ROOT, 'corrections', 'colors.json');
 const SOURCE_REPO = 'https://github.com/aourednik/historical-basemaps.git';
 const INDEX = path.join(ROOT, 'data', 'index.json');
+// Finished zones from the previous build (С-19, tools/zone-cache.mjs); NO_ZONE_CACHE=1 — without it
+const ZONE_CACHE_DIR = path.join(ROOT, 'tools', '.cache', 'zone-clips');
+const NO_ZONE_CACHE = /^(1|true|yes)$/i.test(process.env.NO_ZONE_CACHE || '');
 
 // Partial build (YEARS, С-18): a Set of years, or null for the full build
 const ONLY = (() => {
@@ -183,7 +188,14 @@ async function buildBorders(coasts, land, riversExt) {
       ? JSON.parse(fs.readFileSync(path.join(SOURCE_DIR, file), 'utf8'))
       : { type: 'FeatureCollection', features: [] };
     const report = applyEdits(raw, year, rules);
-    const zones = await buildZones(year, rules, { shapesDir: SHAPES_DIR, land: coasts[year]?.geojson || land });
+    const yearLand = coasts[year]?.geojson || land;
+    const cache = openZoneCache(ZONE_CACHE_DIR, year, NO_ZONE_CACHE);
+    // A build stopped from outside (tools/build-local.sh: time is up) keeps the zones made so far
+    const onStop = () => { cache.save(false); process.exit(143); };
+    process.once('SIGTERM', onStop);
+    const zones = await buildZones(year, rules, { shapesDir: SHAPES_DIR, land: yearLand, cache, landKey: sha1(JSON.stringify(yearLand)) });
+    process.removeListener('SIGTERM', onStop);
+    cache.save(true);
     report.push(...zones.report);
     // "Probability" maps (map 1): overlapping species / cultures become separate striped shapes
     if (probabilityYears.includes(year)) {
@@ -245,6 +257,7 @@ async function buildBorders(coasts, land, riversExt) {
     const kb = Math.round(fs.statSync(outPath).size / 1024);
     console.log(`${String(year).padStart(8)}  ${String(geoms.length).padStart(4)} shapes  ${String(kb).padStart(5)} KB`);
     for (const line of report) console.log(`          fix ${line}`);
+    if (cache.stats.hits + cache.stats.made) console.log(`          zone cache: ${cache.stats.hits} reused, ${cache.stats.made} made${NO_ZONE_CACHE ? ' (cache off)' : ''}`);
     const entry = { year, file: `borders/${outName}`, count: names.length };
     if (coasts[year]) {
       entry.land = coasts[year].file;
@@ -297,7 +310,9 @@ async function buildBorders(coasts, land, riversExt) {
         if (p.COLOR == null) continue;
         const key = p.GROUP || p.NAME;
         usedColors.add(key);
-        if (colors[key] !== p.COLOR) stale.add(key);
+        // Only colours from colors.json: a COLOR set by a "set" rule of corrections.json
+        // (source shapes, e.g. Dapenkeng on −5000) is not in colors.json and is not stale (С-19)
+        if (key in colors && colors[key] !== p.COLOR) stale.add(key);
       }
       for (const key of stale) console.warn(`  ! stale map ${year}: colour of "${key}" in colors.json changed — build ${year} too`);
     }
