@@ -1788,6 +1788,38 @@
     }
   },
   {
+    "id": "m2e-vanimo-coast",
+    "why": "Map 10000, item 228 (a) (owner 06.12.2026): Watinglo phase 1, layer 1 12940-11480 cal BP (on the date); Lachitu A/28 12418-12060, Watinglo C/53 12329-11960 (O'Connor et al. 2011, tab. 3); 35 km circle around (-2.65;141.12). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "vanimo-coast",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "vanimo-coast-10000",
+      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+    }
+  },
+  {
+    "id": "m2e-waigeo",
+    "why": "Map 10000, item 229 (a) (owner 07.12.2026): Mololo Cave - Wk-53044 11823-11501 (127 after), Wk-53040 12884-12753 and Wk-53042 12970-12762 (c. 800 before) - a fork; regular use after 14 ka by the authors (Gaffney et al. 2024, tab. S12); 35 km circle around Mololo (-0.306;130.917). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "waigeo",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Waigeo (Mololo Cave)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "waigeo-10000",
+      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+    }
+  },
+  {
     "id": "m2e-palawan",
     "why": "Map 2, item 67 (f), with a note.",
     "years": [
@@ -5247,18 +5279,50 @@
   },
   {
     "id": "m8-buka",
-    "why": "Map 8000, item 3-115 (owner 24.10): new area — Kilu Cave (35 km circle); people returned c. 10,400–10,000 cal BP (Wickler 2001, Terra Australis 16).",
+    "why": "Map 8000, item 3-115 (owner 24.10): new area — Kilu Cave (35 km circle); people returned c. 10,400–10,000 cal BP (Wickler 2001, Terra Australis 16). Item 3-358 (a) (owner 07.12.2026): the old circle around (-5.03;154.68) covered only the north of Buka (Kilu c. 1 km from its edge); new outline buka - 35 km circle around (-5.22;154.65) minus everything south of 5.44 S (Bougainville); Kilu ANU-6178 10080-9651 on the date (Wickler 2001, tab. 3.27). Applied 07.12.2026 (stage 62).",
     "years": [
       -8000
     ],
     "action": "add",
-    "shape": "m8-buka",
+    "shape": "buka",
     "properties": {
       "NAME": "Foragers of New Guinea and nearby islands",
       "NOTE": "buka-8000",
       "SOURCES": "https://digitalcollections.anu.edu.au/bitstreams/b87cac31-3d9e-4685-aab1-03ffce19807f/download",
       "GROUP": "Sahul — New Guinea",
       "AREA": "Foragers of Buka (Kilu Cave)"
+    }
+  },
+  {
+    "id": "m8-vanimo-coast",
+    "why": "Map 8000, item 3-357 (a) (owner 06.12.2026): Lachitu A/14 10735-10392 (442 before), Y1/10 9739-9409 (211 after), Watinglo C/41 9495-9272 - a fork (O'Connor et al. 2011, tab. 1, 3); outline as item 228. Applied 07.12.2026 (stage 62).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "vanimo-coast",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "vanimo-coast-8000",
+      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+    }
+  },
+  {
+    "id": "m8-waigeo",
+    "why": "Map 8000, item 3-359 (a) (owner 07.12.2026): Wk-53104 9533-9468 (417 after), Wk-53046 11404-11259 (c. 1300 before) - a wide fork; continuous use from 14 ka by the authors (Gaffney et al. 2024, tab. S12); outline as item 229. Applied 07.12.2026 (stage 62).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "waigeo",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Waigeo (Mololo Cave)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "waigeo-8000",
+      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
     }
   },
   {
@@ -6476,12 +6540,12 @@
   },
   {
     "id": "m5-penablanca",
-    "why": "Map 5000, item 5000bc-166 (a) (owner 06.12.2026): Dalan Serkot WK-14879 6214 +- 48 (AMS, 35 years before; layer unbroken up to the pottery) and Callao GaK-10529 5840 +- 140 (covers); outline as item 220. Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-166 (a) (owner 06.12.2026): Dalan Serkot WK-14879 6214 +- 48 (AMS, 35 years before; layer unbroken up to the pottery) and Callao GaK-10529 5840 +- 140 (covers); outline as item 220. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with the lower Cagayan split along the perpendicular bisector of Musang - Gaerlan; own outline m5-penablanca (southern half of the overlap kept). Applied 07.12.2026 (stage 62).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "penablanca",
+    "shape": "m5-penablanca",
     "properties": {
       "NAME": "Foragers of the Peñablanca caves (Luzon)",
       "NOTE": "penablanca-5000",
@@ -6490,7 +6554,7 @@
   },
   {
     "id": "m5-cagayan",
-    "why": "Map 5000, item 5000bc-161 (a) (owner 05.12.2026): Leodivico Capiña GX-24119 6085 +- 50 (median -4997 - on the date), Ulet NUTA2-7905 5830 +- 50, GX-24114 5260 +- 220 (Hung et al. 2022, tab. S1); hull of Leodivico Capiña, Miguel Supnet, Ulet and Gaerlan + 35 km. Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-161 (a) (owner 05.12.2026): Leodivico Capiña GX-24119 6085 +- 50 (median -4997 - on the date), Ulet NUTA2-7905 5830 +- 50, GX-24114 5260 +- 220 (Hung et al. 2022, tab. S1); hull of Leodivico Capiña, Miguel Supnet, Ulet and Gaerlan + 35 km. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with Penablanca split along the perpendicular bisector of Musang - Gaerlan; outline m5-cagayan redrawn (northern half of the overlap kept). Applied 07.12.2026 (stage 62).",
     "years": [
       -5000
     ],
@@ -8790,18 +8854,50 @@
   },
   {
     "id": "m6-buka",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-buka) with a new name or note.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-buka) with a new name or note. Item 6-445 (a) (owner 07.12.2026): new outline buka as on 8000 and 5000 (whole island, cut south of 5.44 S); Beta-25618 8954-8509 / Beta-25617 7548-7399 - a fork inside the continuous layer I (Wickler 2001, tab. 3.27). Applied 07.12.2026 (stage 62).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m8-buka",
+    "shape": "buka",
     "properties": {
       "NAME": "Foragers of New Guinea and nearby islands",
       "NOTE": "buka-6000",
       "SOURCES": "https://digitalcollections.anu.edu.au/bitstreams/b87cac31-3d9e-4685-aab1-03ffce19807f/download",
       "GROUP": "Sahul — New Guinea",
       "AREA": "Foragers of Buka (Kilu Cave)"
+    }
+  },
+  {
+    "id": "m6-vanimo-coast",
+    "why": "Map 6000, item 6-444 (a) (owner 06.12.2026): Watinglo C/21 7953-7768 (on the date), A/14 7559-7314, phase 2 from c. 8510 (O'Connor et al. 2011, tab. 3; Shipton et al., Watinglo); outline as item 228. Applied 07.12.2026 (stage 62).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "vanimo-coast",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "vanimo-coast-6000",
+      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+    }
+  },
+  {
+    "id": "m6-waigeo",
+    "why": "Map 6000, item 6-446 (a) (owner 07.12.2026): Wk-51944 8324-8047 (97 before), Wk-53033 7661-7516 (289 after) - a fork (Gaffney et al. 2024, tab. S12); outline as item 229. Applied 07.12.2026 (stage 62).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "waigeo",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Waigeo (Mololo Cave)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "waigeo-6000",
+      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
     }
   },
   {
@@ -8834,6 +8930,132 @@
       "SOURCES": "https://doi.org/10.1002/oa.70108 | https://pmc.ncbi.nlm.nih.gov/articles/PMC26825 | https://pmc.ncbi.nlm.nih.gov/articles/PMC8899615",
       "GROUP": "Sahul — New Guinea",
       "AREA": "Foragers of New Ireland"
+    }
+  },
+  {
+    "id": "m5-vanimo-coast",
+    "why": "Map 5000, item 5000bc-182 (a) (owner 06.12.2026): Lachitu A/10 7155-6901, A/7 7000-6741, Watinglo OZI283 7469-6998 (on the date), Taora 6755-6551 (O'Connor et al. 2011, tab. 1, 3); 35 km circle around (-2.65;141.12). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vanimo-coast",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of the Vanimo coast (Lachitu, Taora, Watinglo)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "vanimo-coast-5000",
+      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+    }
+  },
+  {
+    "id": "m5-sepik-ramu-shore",
+    "why": "Map 5000, item 5000bc-183 (a) (owner 07.12.2026): Akari A ANU-7079 5980 +- 130 7157-6486 (on the date), Beri ANU-6087 6755-6379, Dongan Beta-19077 5830 +- 90, Beta-19075 5690 +- 170 (Spriggs 2003; O'Connor et al. 2011); hull of 35 km circles around Dongan (-4.18;144.65) and Akari / Beri (-4.18;144.77) (Swadling 1997, fig. 4). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sepik-ramu-shore",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of the Sepik–Ramu inland sea shore (Akari, Dongan)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "sepik-ramu-shore-5000",
+      "SOURCES": "Swadling 1997, World Archaeology 29(1): 1–14 | Spriggs 2003 | O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+    }
+  },
+  {
+    "id": "m5-waigeo",
+    "why": "Map 5000, item 5000bc-185 (a) (owner 06.12.2026): OxA-40982 7420-7262 (312 before), OxA-39443 6487-6319 (463 after) - a fork; continuous use 14-4 ka by the authors (Gaffney et al. 2023, 2024); 35 km circle around Mololo (-0.306;130.917). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "waigeo",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Waigeo (Mololo Cave)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "waigeo-5000",
+      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+    }
+  },
+  {
+    "id": "m5-aru",
+    "why": "Map 5000, item 5000bc-184 (a) (owner 06.12.2026): Liang Nabulei Lisa, spit 23 ANU-10905 7754-7167, spit 12 ANU-10906 6429-6192; fast accumulation 7700-6100 cal BP by the authors (O'Connor et al. 2006, tab. 7.1); outline aru as on 10000; colour as before (rule 6-1). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "aru",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Aru",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "aru-5000",
+      "SOURCES": "O'Connor et al. 2006, Terra Australis 22, ch. 7"
+    }
+  },
+  {
+    "id": "m5-ng-highlands",
+    "why": "Map 5000, item 5000bc-186 (a) (owner 06.12.2026): carried over from 6000 (m8-ng-highlands) with a new name - the zone leaves the foragers group: Waim lower layer 7350-6350 cal BP, bananas and yams cultivated at Kuk from 6800 cal BP (Shaw et al. 2020); outline ng-highlands; own colour (colour-breaks.tsv). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ng-highlands",
+    "properties": {
+      "NAME": "Early cultivators of the New Guinea Highlands (Kuk, Waim)",
+      "NOTE": "ng-highlands-5000",
+      "SOURCES": "https://doi.org/10.1126/sciadv.aay4573 | https://www.australianarchaeologicalassociation.com.au/wp-content/uploads/2013/06/sutton_etal_2009.pdf | https://en.wikipedia.org/wiki/Kuk_Swamp"
+    }
+  },
+  {
+    "id": "m5-manus",
+    "why": "Map 5000, item 5000bc-187 (a) (owner 06.12.2026): carried over from 6000 (m8-manus) by the zone registry: Pamwak unit B 7.0-5.5 ka in a model of 57 dates (Roberts et al. 2022); ANU-8248 7156-6206 (Spriggs 2003); outline manus. Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "manus",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Manus",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "manus-5000",
+      "SOURCES": "https://doi.org/10.1098/rstb.2020.0495 | Spriggs 2003"
+    }
+  },
+  {
+    "id": "m5-buka",
+    "why": "Map 5000, item 5000bc-188 (a) (owner 06.12.2026): carried over from 6000 (m6-buka) by the zone registry: Kilu Beta-25617 7548-7399 / ANU-6757 5587-5285 - a fork inside the continuous layer I (Wickler 2001, tab. 3.27); outline buka (whole island, cut south of 5.44 S). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "buka",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of Buka (Kilu Cave)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "buka-5000",
+      "SOURCES": "https://digitalcollections.anu.edu.au/bitstreams/b87cac31-3d9e-4685-aab1-03ffce19807f/download"
+    }
+  },
+  {
+    "id": "m5-west-new-britain",
+    "why": "Map 5000, item 5000bc-189 (a) (owner 06.12.2026): Auwa FGT/7 NZA-1905 5972 +- 76 6972-6558, Eliva FYV/2 Beta-7600 6948-6644; occupation of Yombon and Asiu 6800-5900 cal BP up to the W-K1 tephra (Pavlides 2006; Spriggs 2003); 35 km circle around Yombon (-5.99;149.77). Applied 07.12.2026 (stage 62).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "west-new-britain",
+    "properties": {
+      "NAME": "Foragers of New Guinea and nearby islands",
+      "AREA": "Foragers of inland West New Britain (Yombon)",
+      "GROUP": "Sahul — New Guinea",
+      "NOTE": "west-new-britain-5000",
+      "SOURCES": "Pavlides 2006, in: Lilley (ed.), Archaeology of Oceania | Pavlides 2004 | Spriggs 2003"
     }
   },
   {
