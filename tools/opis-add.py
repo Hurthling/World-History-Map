@@ -1,7 +1,12 @@
 # =============================================================================
 # opis-add.py — append dates read in a chat to the date inventory
-# (corrections/source-dates.tsv), checking each one against p3k14c by lab number.
+# (corrections/source-dates.tsv), checking each one against p3k14c and NERD
+# (tools/c14-data/nerd.csv.gz, item С-21: a NERD date counts only when p3k14c has
+# no such lab number; the verdict then says «[NERD]») by lab number.
 # Item С-10 (owner 24.11.2026, variant a): new rows only; old rows are not touched.
+# Place (item С-22, owner 08.12): give «Район» with «(lat / lon)» when the source
+# or a quick web search gives it — inventory dates with coordinates take part in
+# the gap check and the reverse check (tools/c14.mjs, tools/zone-dates.mjs).
 #
 # Usage:
 #   python3 tools/opis-add.py <input.tsv> "<stamp>" [--dry] [--force]
@@ -57,6 +62,17 @@ for r in csv.DictReader(gzip.open(os.path.join(ROOT, 'tools/c14-data/p3k14c.csv.
                                            site=r['SiteName'], ref=r['Reference'], mat=r['Material'], country=r['Country'], prov=r['Province']))
     except ValueError:
         pass
+# NERD (item С-21): only lab numbers p3k14c does not have
+for r in csv.DictReader(gzip.open(os.path.join(ROOT, 'tools/c14-data/nerd.csv.gz'), 'rt', encoding='utf-8')):
+    k = norm(r['LabID'])
+    if not re.search(r'\d', k) or k in base: continue
+    try:
+        base.setdefault('N:' + k, []).append(dict(age=float(r['CRA']), err=float(r['Error']), lat=float(r['Latitude']), lon=float(r['Longitude']),
+                                           site=r['SiteName'], ref=r['Source'], mat=r['Material'], country=r['Country'], prov='', nerd=True))
+    except ValueError:
+        pass
+for k in [k for k in base if k.startswith('N:')]:
+    base.setdefault(k[2:], base.pop(k))
 
 KINDS = ('= база', 'нет', 'ошибка базы:', 'расхождение с базой:', 'место неточно:')
 def parts(cell):
@@ -120,12 +136,12 @@ for x in rows_in:
         b = (same or hits)[0]
         south = b['lat'] < 0
         if same:
-            row[H['В базе']] = '= база'; stat['= base'] += 1
+            row[H['В базе']] = '= база' + (' [NERD]' if b.get('nerd') else ''); stat['= base'] += 1
             if not row[H['Район']]:
                 row[H['Район']] = ', '.join(v for v in (b['prov'], b['country']) if v) + f' ({b["lat"]:.2f} / {b["lon"]:.2f})'
             if not row[H['Материал']]: row[H['Материал']] = b['mat']
         else:
-            row[H['В базе']] = 'расхождение с базой: база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
+            row[H['В базе']] = 'расхождение с базой' + (' [NERD]' if b.get('nerd') else '') + ': база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
             stat['discrepancy'] += 1
             diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — {row[H["В базе"]]}')
     if ae and curve not in ('НЕТ', 'NO'):

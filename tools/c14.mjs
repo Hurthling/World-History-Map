@@ -1,8 +1,12 @@
 // =============================================================================
 // c14.mjs — radiocarbon dates near a map date, calibrated, with a verdict.
 //
-// Data: p3k14c global radiocarbon database (Bird et al. 2022, Scientific Data;
-// version 2025.07, data CC0), stored in tools/c14-data/p3k14c.csv.gz.
+// Data (tools/c14-load.mjs, items С-21, С-22): p3k14c global radiocarbon database
+// (Bird et al. 2022, Scientific Data; version 2025.07, data CC0, tools/c14-data/
+// p3k14c.csv.gz) + NERD v6.0 (Near East; Palmisano et al. 2022, CC-BY 4.0,
+// tools/c14-data/nerd.csv.gz) + the date inventory corrections/source-dates.tsv
+// (dates read in our sources; its calibrated range is used as written).
+// Dates are tagged [NERD] / [опись]; --base-only = p3k14c alone, as before С-21.
 // Calibration: IntCal20 (northern hemisphere) / SHCal20 (lat < 0), 95% HPD.
 //
 // Usage (examples):
@@ -14,6 +18,7 @@
 //                map date (default 2000); the verdict always uses ±1000/±250
 //   --all        show every date of the selected sites
 //   --brief      one line per site, no individual dates
+//   --base-only  p3k14c only, errata only flagged (the behaviour before С-21)
 //
 // Verdict per site (rules from corrections/README.md):
 //   "on date"   — a 95% range covers the map date
@@ -25,19 +30,18 @@
 // Gaps inside a site's sequence are NOT detected — read the dates.
 // Known errors of the base and wrong base coordinates are read from the date
 // inventory (corrections/source-dates.tsv, column «В базе», item С-14):
-// «ошибка базы: …» is flagged "⚠ ошибка базы" at the date and counted at the
-// site line; «место неточно: …» is shown at the site line. Each date shows the
+// «ошибка базы: …» is flagged "⚠ ошибка базы" at the date, counted at the site
+// line and NOT counted in the verdict (the inventory's date is counted instead,
+// item С-22); «место неточно: …» is shown at the site line (with the inventory's
+// coordinates the date is moved there). Each date shows the
 // reference the base gives for it («ссылка базы»).
 // Sites with dates imported from CARD (Canada) are flagged "CARD: ..." — their
 // coordinates are regional points without attribution (item С-12).
 // =============================================================================
 
 import { readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-
-const DIR = join(dirname(fileURLToPath(import.meta.url)), 'c14-data');
+import { join } from 'node:path';
+import { DIR, loadDates, normLab } from './c14-load.mjs';
 
 // ---------- arguments ----------
 const args = process.argv.slice(2);
@@ -51,29 +55,12 @@ for (let i = 0; i < args.length; i++) {
   else { opt[key] = next; i++; }
 }
 if (!opt.test && (!opt.year || !(opt.box || opt.near || opt.site))) {
-  console.log('Usage: node tools/c14.mjs --year -8000 (--box W,S,E,N | --near LAT,LON --km 100 | --site NAME) [--country X] [--window 2000] [--all] [--brief]');
+  console.log('Usage: node tools/c14.mjs --year -8000 (--box W,S,E,N | --near LAT,LON --km 100 | --site NAME) [--country X] [--window 2000] [--all] [--brief] [--base-only]');
   process.exit(1);
 }
 const year = Number(opt.year);
 const T = year < 0 ? 1950 - year - 1 : 1950 - year;   // map date in cal BP (no year 0)
 const WINDOW = Number(opt.window ?? 2000);
-
-// ---------- CSV ----------
-function parseCSV(text) {
-  const rows = []; let row = []; let f = ''; let q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) {
-      if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
-      else f += c;
-    } else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
-    else if (c !== '\r') f += c;
-  }
-  if (f || row.length) { row.push(f); rows.push(row); }
-  return rows;
-}
 
 // ---------- calibration curves (1-year grid) ----------
 function loadCurve(name) {
@@ -139,26 +126,10 @@ function calibrate(age, err, curve) {
 }
 
 // ---------- data ----------
-const rows = parseCSV(gunzipSync(readFileSync(join(DIR, 'p3k14c.csv.gz'))).toString('utf8'));
-// Register of the base's errors — in the date inventory, column «В базе» (item С-14):
-// parts separated by " · ", each starting with «= база», «нет», «ошибка базы:»,
-// «расхождение с базой:» or «место неточно:». Lab number -> { err, place }.
-const normLab = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
-const ERRATA = new Map(), PLACE = new Map();
-{
-  const inv = readFileSync(join(DIR, '..', '..', 'corrections', 'source-dates.tsv'), 'utf8').replace(/^\uFEFF/, '').split('\n')
-    .map(l => l.replace(/\r$/, '').split('\t'));
-  const h = inv.shift(), iLab = h.indexOf('Лаб. номер'), iB = h.indexOf('В базе');
-  for (const f of inv) {
-    const lab = normLab(f[iLab] || ''); if (!lab || !f[iB]) continue;
-    for (const part of f[iB].split(' · ')) {
-      if (part.startsWith('ошибка базы:') && !ERRATA.has(lab)) ERRATA.set(lab, part.slice(12).trim());
-      if (part.startsWith('место неточно:') && !PLACE.has(lab)) PLACE.set(lab, part.slice(14).trim());
-    }
-  }
-}
+const BASE_ONLY = !!opt['base-only'];
+const { base: rows, col, extra, ERRATA, PLACE, MOVE } = loadDates(BASE_ONLY ? { nerd: false, opis: false } : {});
 const shortRef = r => r.length > 70 ? r.slice(0, 68).trimEnd() + '…' : r;
-const H = rows.shift(); const col = Object.fromEntries(H.map((h, i) => [h, i]));
+const NCOL = Object.keys(col).length;
 const toRad = d => d * Math.PI / 180;
 function km(lat1, lon1, lat2, lon2) {
   const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lon2 - lon1) / 2) ** 2;
@@ -174,37 +145,67 @@ const countryQ = opt.country ? String(opt.country).toLowerCase() : null;
 const MARGIN = WINDOW + 1500;
 const ageLo = CURVES.N.mu[Math.max(0, T - MARGIN)] - 1000, ageHi = CURVES.N.mu[Math.min(CURVES.N.max, T + MARGIN)] + 1000;
 const sites = new Map();
+const keep = (lat, lon, name, country) =>
+  !(box && !(lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3])) &&
+  !(near && !(km(lat, lon, near[0], near[1]) <= R)) &&
+  !(siteQ && !name.toLowerCase().includes(siteQ)) &&
+  !(countryQ && !country.toLowerCase().includes(countryQ));
 for (const r of rows) {
-  if (r.length < H.length) continue;
-  const lat = +r[col.Lat], lon = +r[col.Long];
-  if (box && !(lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3])) continue;
-  if (near && km(lat, lon, near[0], near[1]) > R) continue;
-  if (siteQ && !r[col.SiteName].toLowerCase().includes(siteQ)) continue;
-  if (countryQ && !r[col.Country].toLowerCase().includes(countryQ)) continue;
+  if (r.length < NCOL) continue;
+  let lat = +r[col.Lat], lon = +r[col.Long];
+  const lab = normLab(r[col.LabID]);
+  const moved = !BASE_ONLY && MOVE.get(lab);
+  if (moved) [lat, lon] = moved;
+  if (!keep(lat, lon, r[col.SiteName], r[col.Country])) continue;
   const age = +r[col.Age], err = +r[col.Error];
   if (!(age > 0 && err > 0)) continue;
   if (!opt.all && (age + 4 * err < ageLo || age - 4 * err > ageHi)) continue;
   const c = calibrate(age, err, lat < 0 ? CURVES.S : CURVES.N);
   if (!c) continue;
-  const key = (r[col.SiteName] || '?') + '|' + lat.toFixed(2) + '|' + lon.toFixed(2);
-  if (!sites.has(key)) sites.set(key, { name: r[col.SiteName] || '?', lat, lon, country: r[col.Country], dates: [], refs: new Set() });
+  const key = (r[col.SiteName] || '?') + '|' + (+r[col.Lat]).toFixed(2) + '|' + (+r[col.Long]).toFixed(2);
+  if (!sites.has(key)) sites.set(key, { name: r[col.SiteName] || '?', lat, lon, country: r[col.Country], dates: [], refs: new Set(), origins: new Set() });
   const s = sites.get(key);
+  s.origins.add('p3k14c');
   if (r[col.Source] === 'CARD') s.card = true;   // item С-12: CARD points are regional
   const ref = r[col.Reference] && r[col.Reference] !== 'NA' ? r[col.Reference] : '';
-  s.dates.push({ lab: r[col.LabID], age, err, mat: r[col.Material] || r[col.Taxa] || '', period: r[col.Period], ref, src: r[col.Source], ...c });
+  const note = [];
+  if (moved) note.push('место — по описи');
+  s.dates.push({ lab: r[col.LabID], age, err, mat: r[col.Material] || r[col.Taxa] || '', period: r[col.Period], ref, src: r[col.Source], origin: 'p3k14c',
+    ignore: !BASE_ONLY && ERRATA.has(lab), note, ...c });
   if (r[col.Reference] && r[col.Reference] !== 'NA') s.refs.add(r[col.Reference]);
   else if (r[col.Source]) s.refs.add('[' + r[col.Source] + ']');
+}
+// NERD and inventory dates (items С-21, С-22)
+for (const d of extra) {
+  const hasPlace = isFinite(d.lat) && isFinite(d.lon);
+  if ((box || near) && !hasPlace) continue;
+  if (!sites.has(d.key) && !keep(hasPlace ? d.lat : 0, hasPlace ? d.lon : 0, d.name, d.country)) continue;   // joins a selected site
+  let c;
+  if (d.preset) {
+    if (!opt.all && (d.preset.young > T + MARGIN || d.preset.old < T - MARGIN)) continue;
+    c = d.preset;
+  } else {
+    if (!opt.all && (d.age + 4 * d.err < ageLo || d.age - 4 * d.err > ageHi)) continue;
+    c = calibrate(d.age, d.err, d.lat < 0 ? CURVES.S : CURVES.N);
+    if (!c) continue;
+  }
+  if (!sites.has(d.key)) sites.set(d.key, { name: d.name, lat: d.lat, lon: d.lon, country: d.country, dates: [], refs: new Set(), origins: new Set() });
+  const s = sites.get(d.key);
+  s.origins.add(d.origin);
+  s.dates.push({ lab: d.lab, age: d.age, err: d.err, dateText: d.dateText, mat: d.mat, ref: d.ref, src: d.origin, origin: d.origin, note: d.note, ...c });
+  if (d.ref) s.refs.add(`[${d.origin}] ${d.ref}`);
 }
 
 // ---------- verdict ----------
 function verdict(s) {
   let on = false, before = Infinity, after = Infinity;   // before = older than T
-  for (const d of s.dates) {
+  const ds = s.dates.filter(d => !d.ignore);              // «ошибка базы» is not counted (item С-22)
+  for (const d of ds) {
     if (d.ranges.some(([y, o]) => y <= T && T <= o)) on = true;
     else if (d.young > T) before = Math.min(before, d.young - T);
     else if (d.old < T) after = Math.min(after, T - d.old);
   }
-  const meds = s.dates.map(d => d.median);
+  const meds = ds.map(d => d.median);
   const first = Math.max(...meds), last = Math.min(...meds);
   const edges = [];
   if (first >= T - 250 && first <= T + 250) edges.push('начало');
@@ -227,21 +228,27 @@ const list = [...sites.values()].map(s => ({ ...s, ...verdict(s) }))
 
 console.log(`# Радиоуглерод: карта ${year < 0 ? -year + ' г. до н. э.' : year + ' г.'} = ${fmt(T)} кал. л. н.`);
 console.log('Отбор: ' + [opt.box && 'прямоугольник ' + opt.box, opt.near && `в ${R} км от ${opt.near}`, siteQ && 'стоянка «' + opt.site + '»', countryQ && 'страна ' + opt.country].filter(Boolean).join(', ') + `; окно показа ±${WINDOW}.`);
-console.log(`Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27); калибровка IntCal20 / SHCal20 (южнее экватора), 95 %.`);
+console.log(BASE_ONLY ? `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27); калибровка IntCal20 / SHCal20 (южнее экватора), 95 %.`
+  : `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27) + NERD v6.0 (Palmisano et al. 2022, JOAD 10:2) + опись дат; калибровка IntCal20 / SHCal20 (южнее экватора), 95 % (у дат описи — интервал из описи).`);
 console.log(`Стоянок: ${list.length} (на дату: ${list.filter(s => s.v === 'на дату').length}, по вилке: ${list.filter(s => s.v === 'вилка ±1000').length}, нет: ${list.filter(s => s.v === 'нет').length}).\n`);
 
 for (const s of list) {
   const edge = s.edges.length ? ` · **окно ±250: ${s.edges.join(', ')}**` : '';
-  const nErr = s.dates.filter(d => ERRATA.has(normLab(d.lab))).length;
+  const nErr = s.dates.filter(d => d.origin === 'p3k14c' && ERRATA.has(normLab(d.lab))).length;
   const errMark = nErr ? ` · ⚠ ошибки базы — дат: ${nErr} (опись)` : '';
-  const pl = s.dates.map(d => PLACE.get(normLab(d.lab))).find(Boolean);
+  const pl = s.dates.filter(d => d.origin === 'p3k14c').map(d => PLACE.get(normLab(d.lab))).find(Boolean);
   const placeMark = pl ? ` · место неточно: ${pl}` : '';
-  console.log(`## ${s.name} (${s.country}) — ${s.lat.toFixed(3)}, ${s.lon.toFixed(3)} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${placeMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}`);
+  const where = isFinite(s.lat) ? `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}` : 'координат нет';
+  const orig = BASE_ONLY || (s.origins.size === 1 && s.origins.has('p3k14c')) ? '' : ' · даты: ' + ['p3k14c', 'NERD', 'опись'].filter(o => s.origins.has(o)).map(o => `${o} ${s.dates.filter(d => d.origin === o).length}`).join(', ');
+  console.log(`## ${s.name} (${s.country}) — ${where} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${placeMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}${orig}`);
   if (opt.brief) continue;
   const ds = s.dates.filter(d => opt.all || (d.old >= T - WINDOW && d.young <= T + WINDOW)).sort((a, b) => b.median - a.median);
   for (const d of ds) {
     const r = d.ranges.slice().reverse().map(([y, o]) => `${fmt(o)}–${fmt(y)}`).join(', ');
-    console.log(`- ${d.lab}: ${fmt(d.age)} ± ${d.err} ¹⁴C → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${marine(d.mat) ? ' · ⚠ морской/раковина — резервуарный эффект не учтён' : ''}${ERRATA.has(normLab(d.lab)) ? ' · ⚠ ошибка базы: ' + ERRATA.get(normLab(d.lab)) : ''} · ссылка базы: ${d.ref ? shortRef(d.ref) : 'нет [' + d.src + ']'}`);
+    const tail = (d.note && d.note.length ? ' · ' + d.note.join(' · ') : '') + (d.ignore ? ' · НЕ УЧИТЫВАЕТСЯ (ошибка базы; верная дата — в описи)' : '');
+    if (d.origin === 'опись') console.log(`- ${d.lab}: ${d.dateText} → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${tail} · [опись] ${shortRef(d.ref)}`);
+    else if (d.origin === 'NERD') console.log(`- ${d.lab}: ${fmt(d.age)} ± ${d.err} ¹⁴C → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${marine(d.mat) ? ' · ⚠ морской/раковина — резервуарный эффект не учтён' : ''}${tail} · [NERD] ${d.ref ? shortRef(d.ref) : 'ссылки нет'}`);
+    else console.log(`- ${d.lab}: ${fmt(d.age)} ± ${d.err} ¹⁴C → ${r} кал. л. н. (медиана ${fmt(d.median)})${d.mat ? ' · ' + d.mat : ''}${marine(d.mat) ? ' · ⚠ морской/раковина — резервуарный эффект не учтён' : ''}${ERRATA.has(normLab(d.lab)) ? ' · ⚠ ошибка базы: ' + ERRATA.get(normLab(d.lab)) : ''}${tail} · ссылка базы: ${d.ref ? shortRef(d.ref) : 'нет [' + d.src + ']'}`);
   }
   const hidden = s.dates.length - ds.length;
   if (hidden > 0) console.log(`- (ещё ${hidden} дат вне окна; --all — показать)`);
