@@ -145,7 +145,7 @@
   },
   {
     "id": "m2-natufian",
-    "why": "Map 2, item 6: one outline = the Levant (outline of the source zone) + Late Natufian sites on the Middle Euphrates (Abu Hureyra, Mureybet). Earlier the Euphrates part was a separate piece. Item 187 (07.11, variant a + c): Galilee, Hula, Carmel, northern Jordan valley, Baaz, Negev highlands (Harifian), Tell Qaramel; South Sinai (Tbeik, Abu Madi I) as a separate piece.",
+    "why": "Map 2, item 6: one outline = the Levant (outline of the source zone) + Late Natufian sites on the Middle Euphrates (Abu Hureyra, Mureybet). Earlier the Euphrates part was a separate piece. Item 187 (07.11, variant a + c): Galilee, Hula, Carmel, northern Jordan valley, Baaz, Negev highlands (Harifian), Tell Qaramel; South Sinai (Tbeik, Abu Madi I) as a separate piece. Item 230 (owner 08.12.2026): one solid outline - bridges across the Qalamun (Baaz - Hermon) and central Sinai (Negev - Tbeik, Abu Madi I); shape natufian redrawn as one polygon. Applied 09.12.2026 (stage 65).",
     "years": [
       -10000
     ],
@@ -2545,7 +2545,7 @@
   },
   {
     "id": "m1-mousterian-east",
-    "why": "Map 1, item 1-10, 1-19. Anatolia added (item 1-24, 22.10).",
+    "why": "Map 1, item 1-10, 1-19. Anatolia added (item 1-24, 22.10). Item 1-28 (b) (owner 07.12.2026): corridor along the Tian Shan foothills, the Dzungarian Gate and Zaisan to the Altai (shape m1-mousterian-east + one part). Applied 09.12.2026 (stage 65).",
     "years": [
       -123000
     ],
@@ -2596,7 +2596,7 @@
   },
   {
     "id": "m1-denisovans-east",
-    "why": "Map 1, item 1-12.",
+    "why": "Map 1, item 1-12. Item 1-28 (b) (owner 07.12.2026): corridor from the Altai through the Great Lakes basin, the Orkhon valley and Tsakhiurtyn-Khundii to the east zone (shape m1-denisovans-east + one part). Applied 09.12.2026 (stage 65).",
     "years": [
       -123000
     ],
@@ -5326,6 +5326,20 @@
     }
   },
   {
+    "id": "m8-girmeler",
+    "why": "Map 8000, item 3-360 (a) (owner 08.12.2026): Girmeler (Lycia) - Wk-35608 10161-9800, Wk-37967 10175-9794, Wk-37966 10185-9902 cal BP, all three on the date (NERD; Takaoğlu et al. 2014); 35 km circle around (36.587;29.374). Applied 09.12.2026 (stage 65).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "girmeler",
+    "properties": {
+      "NAME": "Early Holocene sedentary foragers of Lycia (Girmeler)",
+      "NOTE": "girmeler-8000",
+      "SOURCES": "Takaoğlu et al. 2014, Documenta Praehistorica 41: 111–118"
+    }
+  },
+  {
     "id": "m8-yangelka",
     "why": "Map 8000, item 3-109 (owner 26.10: shown with a note, no radiocarbon dates).",
     "years": [
@@ -5680,7 +5694,7 @@
   },
   {
     "id": "m8-ppnb-levant",
-    "why": "Map 8000, item 3-157 (accepted 27.10): PPNB, area 1 — Levant, Middle Euphrates, Balikh, upper Tigris.",
+    "why": "Map 8000, item 3-157 (accepted 27.10): PPNB, area 1 — Levant, Middle Euphrates, Balikh, upper Tigris. Items 3-362 (a), 3-363 (a) (owner 08.12.2026): east edge extended down the Tigris to Boncuklu Tarla (TUBITAK-0199 10496-10248 / TUBITAK-0200 9540-9469 cal BP - a fork; Kodaş 2019, 2025) and to the Azraq oasis (OxA-18833 10493-10246 / OxA-870 9535-9027 cal BP - a fork; NERD, p3k14c); outline m8-ppnb-levant redrawn. Applied 09.12.2026 (stage 65).",
     "years": [
       -8000
     ],
@@ -5691,7 +5705,7 @@
       "AREA": "Levant and Upper Mesopotamia",
       "GROUP": "Pre-Pottery Neolithic B",
       "NOTE": "ppnb-8000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Pre-Pottery_Neolithic_B | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/Pre-Pottery_Neolithic_B | https://www.nature.com/articles/s41597-022-01118-7 | Kodaş 2019, Neo-Lithics 19"
     }
   },
   {
@@ -5823,7 +5837,7 @@
   },
   {
     "id": "m8-nejd-leptolithic",
-    "why": "Map 8000, item 3-323 (a, 19.11): the outline of m2k-nejd-leptolithic extended west to Habarut 1 (Mahra; Amirkhanov 1997).",
+    "why": "Map 8000, item 3-323 (a, 19.11): the outline of m2k-nejd-leptolithic extended west to Habarut 1 (Mahra; Amirkhanov 1997). Item 3-361 (a) (owner 08.12.2026): south edge lowered to the southern slope of Jebel Qara - rock shelters GQ-13/23 Poz-56574 10248-9918 and KR-213 GX-24065 11092-9547 cal BP (NERD; Cremaschi et al. 2015); outline m8-nejd-leptolithic redrawn. Applied 09.12.2026 (stage 65).",
     "years": [
       -8000
     ],
@@ -5832,7 +5846,7 @@
     "properties": {
       "NAME": "Nejd Leptolithic (Dhofar)",
       "NOTE": "nejd-leptolithic-8000",
-      "SOURCES": "https://ro.uow.edu.au/smhpapers/3187 | https://antiquity.ac.uk/projgall/rose341"
+      "SOURCES": "https://ro.uow.edu.au/smhpapers/3187 | https://antiquity.ac.uk/projgall/rose341 | Cremaschi et al. 2015, Quaternary International 382: 264–276"
     }
   },
   {
@@ -8479,7 +8493,7 @@
   },
   {
     "id": "m6-shulaveri",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-140 (a), Kiçik Tepe included.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-140 (a), Kiçik Tepe included. Item 6-448 (a) (owner 09.12.2026): Bavra-Ablari (Javakheti), level 3 - Beta-328952 6198-5928 BC on the date, a continuous series to 5375 BC (Varoutsikos et al. 2017); hull extended west to the Javakheti plateau. Applied 09.12.2026 (stage 65).",
     "years": [
       -6000
     ],
@@ -8488,7 +8502,7 @@
     "properties": {
       "NAME": "Shulaveri–Shomutepe culture",
       "NOTE": "shulaveri-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Shulaveri%E2%80%93Shomu_culture | https://en.wikipedia.org/wiki/Arukhlo | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/Shulaveri%E2%80%93Shomu_culture | https://en.wikipedia.org/wiki/Arukhlo | https://www.nature.com/articles/s41597-022-01118-7 | Varoutsikos et al. 2017"
     }
   },
   {
@@ -8507,7 +8521,7 @@
   },
   {
     "id": "m6-kultepe",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-140.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-140. Item \"SOURCES Kültepe\" (circle 4, 09.12.2026, nothing to decide): Bakhshaliev 2016 - 10 LTL dates on charcoal, three on the date (6070-5836 BC). Applied 09.12.2026 (stage 65).",
     "years": [
       -6000
     ],
@@ -8516,7 +8530,7 @@
     "properties": {
       "NAME": "Kültepe culture (Nakhchivan)",
       "NOTE": "kultepe-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%BClt%C9%99p%C9%99"
+      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%BClt%C9%99p%C9%99 | Bakhshaliev 2016, Rossiiskaya Arkheologiya 2016(3): 152–155"
     }
   },
   {
@@ -8901,6 +8915,48 @@
     }
   },
   {
+    "id": "m6-faynan-pn",
+    "why": "Map 6000, item 6-447 (a) (owner 08.12.2026): Wadi Fidan 61 - AA-102548 8187-7979 (30 before), AA-102551 7835-7612 (114 after), three more dates 8594-8187 cal BP; Wadi Dana Beta-111121 8310-7866 on the date (NERD; Burton et al. 2021); hull of 20 km circles around (30.670;35.379) and (30.648;35.521) minus the Timnian and Yarmukian zones. Applied 09.12.2026 (stage 65).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "faynan-pn",
+    "properties": {
+      "NAME": "Pottery Neolithic of Faynan (Wadi Fidan 61)",
+      "NOTE": "faynan-pn-6000",
+      "SOURCES": "Burton et al. 2021, Journal of Archaeological Science: Reports 38: 103029"
+    }
+  },
+  {
+    "id": "m6-cmi",
+    "why": "Map 6000, item 6-449 (a) (owner 09.12.2026): Cmi - horizon 1 (late Mesolithic) 7320 +- 70 6372-6030 BC, horizon 3 (pottery) 7010 +- 50 5988-5759 BC: a fork of 30 and 12 years, 8 dates (Leonova 2019, fig. 1); name by the recommendation of the record; 35 km circle around (42.695;43.978). Applied 09.12.2026 (stage 65).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "cmi",
+    "properties": {
+      "NAME": "Late Mesolithic and Early Neolithic of North Ossetia (Cmi)",
+      "NOTE": "cmi-6000",
+      "SOURCES": "Leonova 2019, Rossiiskaya Arkheologiya 2019(4): 43–53 | Rostunov, Ljachov, Reinhold 2009, Archäologische Mitteilungen aus Iran und Turan 41: 47–74"
+    }
+  },
+  {
+    "id": "m6-mezmai-neolithic",
+    "why": "Map 6000, item 6-450 (a) (owner 09.12.2026): Mezmaiskaya Cave, layer 1-2B - SPb-1339 7060 +- 80 6064-5759 BC on the date; the authors put the layer at c. 6050-5550 BC (Golovanova et al. 2016, tab. 1); 35 km circle around (44.17;40.00). Applied 09.12.2026 (stage 65).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "mezmai-neolithic",
+    "properties": {
+      "NAME": "Neolithic of the north-western Caucasus (Mezmaiskaya Cave)",
+      "NOTE": "mezmai-neolithic-6000",
+      "SOURCES": "Golovanova et al. 2016, Rossiiskaya Arkheologiya 2016(3): 5–19"
+    }
+  },
+  {
     "id": "m6-new-ireland",
     "why": "Map 6000*, item 6-156 (07.11): same outline as map 8000, own card (Balof 2; Panakiwuk abandoned). Item 6-164 (07.11): new card; own outline with Matenkupkum and Matenbek.",
     "years": [
@@ -9056,6 +9112,34 @@
       "GROUP": "Sahul — New Guinea",
       "NOTE": "west-new-britain-5000",
       "SOURCES": "Pavlides 2006, in: Lilley (ed.), Archaeology of Oceania | Pavlides 2004 | Spriggs 2003"
+    }
+  },
+  {
+    "id": "m5-central-plateau-tc",
+    "why": "Map 5000, item 5000bc-194 (accepted 07.12.2026): Cheshmeh-Ali OxA-9994 5289-4997 and nine more dates, Pardis, Sialk North, Moeinabad, Zagheh, Ebrahimabad - all on the date; TC I 5300-4900/4700 BC (Hessari et al. 2024, tab. 1); hull + 50 km, north edge at 36.3 N; the Qazvin zone of 6000 is not carried over. Applied 09.12.2026 (stage 65).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "central-plateau-tc",
+    "properties": {
+      "NAME": "Transitional Chalcolithic of the Central Plateau (Cheshmeh-Ali, Zagheh, Sialk II)",
+      "NOTE": "central-plateau-tc-5000",
+      "SOURCES": "Pollard et al. 2013 | Hessari et al. 2024, Journal of Neolithic Archaeology 26"
+    }
+  },
+  {
+    "id": "m5-mehrgarh-i",
+    "why": "Map 5000, item 5000bc-195 (a) (owner 07.12.2026): Mehrgarh period I redated by tooth enamel of 23 burials 6092 +- 27 ... 5801 +- 25 BP; Bayesian start 5223-4914 BC covers the date (Mutin et al. 2025); 50 km circle around (29.39;67.62) cut west of 67.40 E. Applied 09.12.2026 (stage 65).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "mehrgarh-i",
+    "properties": {
+      "NAME": "Aceramic Neolithic of Mehrgarh (Period I)",
+      "NOTE": "mehrgarh-i-5000",
+      "SOURCES": "Mutin et al. 2025, Scientific Reports 15: 11345"
     }
   },
   {

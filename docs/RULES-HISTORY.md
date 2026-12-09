@@ -361,3 +361,121 @@
 | Быстрая сборка: кэш готовых зон `tools/.cache/zone-clips`, копия без проверки `node_modules` и исходника, все карты пакета одним процессом с остановом «код 2 — повторить», без ограничения числа карт; ложное «stale map» убрано (владелец 07.12, С-19 (а); `CLAUDE.md` п. 30; `docs/ARCHITECTURE.md`; `tools/zone-cache.mjs`) | Этап 62: пакет на 4 карты дважды не уложился в вызов (3 мин); поднять `BUILD_LIMIT` нельзя — вызов не дольше 180 с. Замер 07.12: ≈ 30 из ≈ 40 с карты −5000 — обрезка каждой из ≈ 420 зон по всей суше мира заново, хотя зоны почти не меняются; 21 из 27 с копии — проверка `node_modules`. С кэшем пакет на 4 карты ≈ 20 с, все 55 карт ≈ 40 с, результат байт в байт тот же. Вариант «по две карты за вызов» отвергнут: при исторических картах пакеты будут на десятки карт. Применено 07.12 (этап 63). |
 | Даты — из трёх источников наравне: p3k14c, NERD (Ближний Восток и Кавказ, только чего нет в p3k14c) и опись дат; «ошибка базы» не идёт в вердикт; обратная проверка — скриптом `tools/zone-dates.mjs` (владелец 08.12, С-21, С-22 (а); `CLAUDE.md` пп. 13, 14, 15, 18, 20, 24; `corrections/README.md`; `tools/c14-data/README.md`) | Владелец нашёл базу NERD (≈ 5,7 тыс. дат, которых нет в p3k14c) и спросил, почему опись не участвует в проверке пустот: проверку «база против зон» завели 02.11, опись выросла позже и скрипты читали из неё только пометки ошибок — упущение, а не решение. Обратная проверка ложно показывала зоны, построенные по источникам, а «ошибка базы» только помечалась, но считалась |
 | Место в описи: координаты — если даёт источник, иначе словами источника; числами добываем, только если от места зависит зона или её край (источник и веб-поиск, потом вопрос модели), найденное — сразу в опись (владелец 08.12, С-22; `CLAUDE.md` п. 20; `corrections/README.md`, «Опись дат») | Из ≈ 5 тыс. дат описи, которых нет в базе, координаты числами были только у ≈ 1,1 тыс.; массово добывать не стоит — только то, что решает |
+
+
+## С-23: где теперь правила (09.12.2026, шаг 1 — раскладка без правки смысла)
+
+Правила `CLAUDE.md` и `corrections/README.md` разложены по процедурам (`docs/procedures/`); номера пунктов («п. 24») сохранены как метки. Тексты перенесены дословно (проверка: `Claude outputs/c23/check_split.py` — каждая строка старых файлов есть в новых ровно столько раз, сколько было; копии старых файлов — `Claude outputs/c23/orig/`, а также версия в git до этого этапа). Слияние короткой и длинной версий — шаг 2 (отдельный чат).
+
+| Файл | Что | Куда перенесено |
+|---|---|---|
+| CLAUDE.md | заголовок и введение | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 1 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 2 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 3 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 4 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 5 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 6 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 7 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 8 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 9 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 10 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 11 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 12 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 19 | `CLAUDE.md` (вход) |
+| CLAUDE.md | CLAUDE.md п. 13 | `docs/procedures/ref-items.md` |
+| CLAUDE.md | CLAUDE.md п. 14 | `docs/procedures/ref-dates.md` |
+| CLAUDE.md | CLAUDE.md п. 15 | `docs/procedures/ref-dates.md` |
+| CLAUDE.md | CLAUDE.md п. 16 | `docs/procedures/ref-dates.md` |
+| CLAUDE.md | CLAUDE.md п. 17 | `docs/procedures/ref-dates.md` |
+| CLAUDE.md | CLAUDE.md п. 20 | `docs/procedures/ref-dates.md` |
+| CLAUDE.md | CLAUDE.md п. 18 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 21 | `docs/procedures/new-map.md` |
+| CLAUDE.md | CLAUDE.md п. 22 | `docs/procedures/strike.md` |
+| CLAUDE.md | CLAUDE.md п. 23 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 24 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 25 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 26 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 27 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 28 | `docs/procedures/razbor.md` |
+| CLAUDE.md | CLAUDE.md п. 29 | `docs/procedures/apply.md` |
+| CLAUDE.md | CLAUDE.md п. 30 | `docs/procedures/apply.md` |
+| CLAUDE.md | CLAUDE.md п. 31 | `docs/procedures/apply.md` |
+| CLAUDE.md | временные правила (со сроком) | `docs/procedures/ref-items.md` |
+| corrections/README.md | Формат правила | `docs/procedures/apply.md` |
+| corrections/README.md | Новые зоны (культуры): действие `add` | `docs/procedures/apply.md` |
+| corrections/README.md | Общий цвет: поле `GROUP` | `docs/procedures/apply.md` |
+| corrections/README.md | Цвет вручную: `colors.json` (п. 3-70, 3-87) | `docs/procedures/apply.md` |
+| corrections/README.md | Цвет одной зоны по картам: `check-registry-colors.mjs` и `colour-breaks.tsv` (С-16) | `docs/procedures/apply.md` |
+| corrections/README.md | Подбор цветов при применении: `tools/pick-colors.mjs` (С-17) | `docs/procedures/apply.md` |
+| corrections/README.md | Группа областей: поля `NAME` и `AREA` | `docs/procedures/apply.md` |
+| corrections/README.md | Карта 1: вид и культура — поля `SPECIES` и `CULTURE` | `docs/procedures/apply.md` |
+| corrections/README.md | «Не заселено»: поле `KIND` | `docs/procedures/apply.md` |
+| corrections/README.md | Разобранные карты: `reviewed.json` | `docs/procedures/apply.md` |
+| corrections/README.md | Древняя береговая линия: `sea-levels.json` | `docs/procedures/apply.md` |
+| corrections/README.md | Экономный режим — вступление | `CLAUDE.md`, раздел «На слияние» (длинная версия правила входа) |
+| corrections/README.md | Экономный режим, п. 1 Вход в чат | `CLAUDE.md`, раздел «На слияние» (длинная версия правила входа) |
+| corrections/README.md | Экономный режим, п. 2 Один файл на зону | `docs/procedures/strike.md` |
+| corrections/README.md | Экономный режим, п. 3 Чтение по выдержкам | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Экономный режим, п. 4 Очередь — только незакрытое | `docs/procedures/razbor.md` |
+| corrections/README.md | Экономный режим, п. 5 Опись и реестр | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Экономный режим, п. 6 Прошлые карты | `docs/procedures/razbor.md` |
+| corrections/README.md | Экономный режим, п. 7 Длина чата | `docs/procedures/razbor.md` |
+| corrections/README.md | Экономный режим, п. 8 Применение по накоплению | `docs/procedures/apply.md` |
+| corrections/README.md | Ничего не применяем без команды | `CLAUDE.md`, раздел «На слияние» (длинная версия правила входа) |
+| corrections/README.md | Зону рисуем только где есть находки | `docs/procedures/ref-items.md` |
+| corrections/README.md | Культура — строго на дату карты | `docs/procedures/ref-items.md` |
+| corrections/README.md | Точные границы не рисуем | `docs/procedures/ref-items.md` |
+| corrections/README.md | Правило «вилки» (±1000 лет) | `docs/procedures/ref-items.md` |
+| corrections/README.md | Окно ±250 лет | `docs/procedures/ref-items.md` |
+| corrections/README.md | Горизонт применения | `docs/procedures/ref-items.md` |
+| corrections/README.md | Реестр зон | `docs/procedures/ref-items.md` |
+| corrections/README.md | Строки «Даты:» и «Контур:» при разборе | `docs/procedures/ref-items.md` |
+| corrections/README.md | Разбор — в чат; варианты или вместе | `docs/procedures/razbor.md` |
+| corrections/README.md | Россия — отдельная часть света | `docs/procedures/part-prep.md` |
+| corrections/README.md | Малайский архипелаг — в Океании | `docs/procedures/part-prep.md` |
+| corrections/README.md | Молчание = согласие | `CLAUDE.md`, раздел «На слияние» (длинная версия правила входа) |
+| corrections/README.md | Сибирь и Дальний Восток — отдельная часть света | `docs/procedures/part-prep.md` |
+| corrections/README.md | Даты — сначала из базы | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Наши проверки — не в карточки | `docs/procedures/ref-items.md` |
+| corrections/README.md | Попутный разбор источников | `docs/procedures/razbor.md` |
+| corrections/README.md | Источники целиком | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Опись дат из источников | `docs/procedures/ref-dates.md` |
+| corrections/README.md | ResearchGate — не открывать | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Ошибки базы и расхождения с базой | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Помощь сторонних ИИ-моделей | `docs/procedures/strike.md` |
+| corrections/README.md | Регламент начала новой карты | `docs/procedures/new-map.md` |
+| corrections/README.md | Регламент подготовки части света — вступление | `docs/procedures/part-prep.md` |
+| corrections/README.md | Регламент подготовки, шаги 0–2 и 3 | `docs/procedures/part-prep.md` |
+| corrections/README.md | Регламент подготовки, шаг 4 Вычёркивание | `docs/procedures/strike.md` |
+| corrections/README.md | Регламент подготовки, шаг 5 | `docs/procedures/part-prep.md` |
+| corrections/README.md | Регламент обработки таблицы части света | `docs/procedures/razbor.md` |
+| corrections/README.md | Регламент обработки — Применение | `docs/procedures/apply.md` |
+| corrections/README.md | Канадские даты — сверка по CARD | `docs/procedures/ref-dates.md` |
+| corrections/README.md | Проверка пропусков «база против зон» | `docs/procedures/razbor.md` |
+| corrections/README.md | Предшественники и промежуточные карты | `docs/procedures/razbor.md` |
+| corrections/README.md | Зоны рисуем целиком | `docs/procedures/ref-items.md` |
+| corrections/README.md | Знаков вопроса на карте не ставим | `docs/procedures/ref-items.md` |
+| corrections/README.md | Памятники внутри культуры отдельно не красим | `docs/procedures/ref-items.md` |
+| corrections/README.md | Разбор предложений: очереди | `docs/procedures/razbor.md` |
+| corrections/README.md | Карта 1: окно дат | `docs/procedures/new-map.md` |
+
+Пары «короткая версия ↔ длинная версия» на слияние (шаг 2; спорные места — списком владельцу):
+
+| Правило | Короткая (`CLAUDE.md`) | Длинная (`corrections/README.md`, теперь в файле) |
+|---|---|---|
+| Ничего не применять без «применяй» | п. 1 | «Ничего не применяем без команды», «Экономный режим» — вступление (`CLAUDE.md`, «На слияние») |
+| Вход в чат | п. 3 | «Экономный режим», п. 1 (`CLAUDE.md`, «На слияние») |
+| Молчание = согласие | п. 19 | «Молчание = согласие» (`CLAUDE.md`, «На слияние») |
+| Зоны рисуем целиком | п. 8 | «Зоны рисуем целиком» (`ref-items.md`) |
+| Части света, Россия, Малайский архипелаг, Сибирь | п. 9 | `part-prep.md` |
+| Пункт очереди: «Даты», «Контур», горизонт | п. 13 (`ref-items.md`) | «Строки «Даты:» и «Контур:»», «Горизонт применения» (`ref-items.md`) |
+| Даты сначала из базы | п. 14 (`ref-dates.md`) | «Даты — сначала из базы», «Канадские даты — сверка по CARD» (`ref-dates.md`) |
+| Чтение по выдержкам, источники | п. 15, 16 (`ref-dates.md`) | «Экономный режим», п. 3; «Источники целиком» (`ref-dates.md`) |
+| Опись дат, ошибки базы | п. 20 (`ref-dates.md`) | «Экономный режим», п. 5; «Опись дат из источников»; «Ошибки базы и расхождения с базой» (`ref-dates.md`) |
+| Предшественники и преемники | п. 18 (`razbor.md`) | «Предшественники и промежуточные карты» (`razbor.md`) |
+| Новая карта | п. 21 (`new-map.md`) | «Регламент начала новой карты» (`new-map.md`) |
+| Вычёркивание | п. 22 (`strike.md`) | «Регламент подготовки», шаг 4; «Помощь сторонних ИИ-моделей»; «Экономный режим», п. 2 (`strike.md`) |
+| Разбивка на чаты, чат разбора, добивка, конец чата | пп. 23, 24, 27, 28 (`razbor.md`) | «Регламент обработки таблицы части света»; «Экономный режим», п. 7 (`razbor.md`) |
+| Вывод разбора, очередь | пп. 25, 26 (`razbor.md`) | «Разбор — в чат»; «Экономный режим», п. 4 (`razbor.md`) |
+| Применение | пп. 29–31 (`apply.md`) | «Экономный режим», п. 8; «Регламент обработки», «Применение» (`apply.md`) |
