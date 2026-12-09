@@ -6,8 +6,8 @@
 //
 // For every zone of that map in corrections/zone-maps.tsv the coordinates are
 // taken from the "Контур" column of all rows of the zone, and the dates within
-// --km of each point are asked from c14.mjs (p3k14c + NERD + the inventory, items
-// С-21, С-22). A point with no dates there is also looked up by the site name
+// --km of each point are asked from c14.mjs (p3k14c + NERD + China + the inventory, items
+// С-21, С-22, С-24). A point with no dates there is also looked up by the site name
 // written before its coordinates in "Контур" among inventory dates that have no
 // coordinates (item С-22). A point is reported as
 //   "кончился"    — every date there is older than the map date: the part of the

@@ -1,19 +1,27 @@
 // =============================================================================
 // c14-load.mjs — one source of radiocarbon dates for the project's scripts
-// (items С-21, С-22, owner 08.12.2026). Used by tools/c14.mjs (and through it by
-// check-anchors.mjs, zone-dates.mjs, "Claude outputs/c14-outside.mjs" etc.).
+// (items С-21, С-22, owner 08.12.2026; С-24, 09.12.2026). Used by tools/c14.mjs (and
+// through it by check-anchors.mjs, zone-dates.mjs, "Claude outputs/c14-outside.mjs" etc.).
 //
-// Three sources, in this order (a later one never repeats an earlier one):
+// Four sources, in this order (a later one never repeats an earlier one):
 //   1. p3k14c 2025.07 (tools/c14-data/p3k14c.csv.gz) — as before;
 //   2. NERD v6.0 (tools/c14-data/nerd.csv.gz; Palmisano et al. 2022, JOAD 10:2,
 //      CC-BY 4.0) — Near East only; a NERD date is dropped when p3k14c has the
 //      same lab number, or the same age ± error within ≈ 30 km;
-//   3. the date inventory (corrections/source-dates.tsv) — dates read in our own
+//   3. the Chinese radiocarbon databank (tools/c14-data/china.csv.gz; Scientific Data
+//      12:1665, 2025, Zenodo 10.5281/zenodo.17107786 v4, CC BY 4.0) — item С-24. A date
+//      is dropped when p3k14c or NERD has the same lab number (letter / digit groups,
+//      leading zeros ignored) with the same age ± 1, or — with no such lab number — when
+//      exactly one p3k14c / NERD date of the same age ± 1 lies within ≈ 30 km. Several
+//      such dates ("ambiguous") — not merged: both shown. Same lab number with another
+//      age — both shown with ⚠ (CONFLICT; to be sorted out by the first publication).
+//      The databank's own calibrated ranges are not used: the 14C age is calibrated here;
+//   4. the date inventory (corrections/source-dates.tsv) — dates read in our own
 //      sources: rows with one measurement («A ± E») or a lab number AND a
 //      calibrated range in «Калиброванная, до н. э.» (the range is taken as it is:
 //      it was computed when the row was written; marine / OSL rows keep the
 //      inventory's own range or are skipped when it has none). Dropped: «= база»,
-//      rows whose lab number is in p3k14c / NERD with the same value, group rows
+//      rows whose lab number is in p3k14c / NERD / China with the same value, group rows
 //      (several «±» or «…»), author's estimates without a measurement.
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
 //      in p3k14c / NERD («место — по базе»); none at all — no coordinates (the
@@ -31,7 +39,7 @@ import { dirname, join } from 'node:path';
 export const DIR = join(dirname(fileURLToPath(import.meta.url)), 'c14-data');
 const INV = join(DIR, '..', '..', 'corrections', 'source-dates.tsv');
 // NERD + inventory dates are cached (they take ≈ 1.5 s to merge); the cache is rebuilt when
-// p3k14c, NERD, the inventory or this file change.
+// p3k14c, NERD, the Chinese databank, the inventory or this file change.
 const CACHE = join(DIR, '..', '.cache', 'c14-extra.json');
 const SELF = fileURLToPath(import.meta.url);
 
@@ -71,12 +79,14 @@ const short = (r, n = 60) => (r.length > n ? r.slice(0, n - 2).trimEnd() + '…'
  * @param {{nerd?: boolean, opis?: boolean}} o  nerd/opis false = p3k14c only (old behaviour)
  * @returns {{ base: object[], col: object, extra: object[], ERRATA: Map, PLACE: Map, stats: object }}
  *   base  — p3k14c rows as arrays (unchanged), col — its column index;
- *   extra — NERD and inventory dates: { origin, lab, age, err, preset, lat, lon, name, country,
+ *   extra — NERD, China and inventory dates: { origin, lab, age, err, preset, lat, lon, name, country,
  *           mat, ref, note, key } (preset = { median, young, old } in cal BP for inventory dates);
- *   MOVE  — lab -> [lat, lon] (base date moved by «место неточно» with inventory coordinates).
+ *   MOVE  — lab -> [lat, lon] (base date moved by «место неточно» with inventory coordinates);
+ *   CONFLICT — lab -> ⚠ text: a p3k14c / NERD date whose lab number the Chinese databank has
+ *           with another age (item С-24; both dates are shown until sorted out).
  */
 export function loadDates(o = {}) {
-  const useNerd = o.nerd !== false, useOpis = o.opis !== false;
+  const useNerd = o.nerd !== false, useOpis = o.opis !== false, useChina = o.china !== false;
   const base = parseCSV(gunzipSync(readFileSync(join(DIR, 'p3k14c.csv.gz'))).toString('utf8'));
   const H = base.shift(); const col = Object.fromEntries(H.map((h, i) => [h, i]));
 
@@ -91,15 +101,16 @@ export function loadDates(o = {}) {
       if (part.startsWith('место неточно:') && !PLACE.has(lab)) PLACE.set(lab, part.slice(14).trim());
     }
   }
-  const stats = { p3k14c: base.length, nerd: 0, nerdDup: 0, opis: 0, opisNoPlace: 0, opisDup: 0, moved: 0 };
-  const extra = [], MOVE = new Map();
-  if (!useNerd && !useOpis) return { base, col, extra, ERRATA, PLACE, MOVE, stats };
-  const stamp = [join(DIR, 'p3k14c.csv.gz'), join(DIR, 'nerd.csv.gz'), INV, SELF].map(f => statSync(f).mtimeMs + ':' + statSync(f).size).join(';') + ';' + useNerd + useOpis;
+  const stats = { p3k14c: base.length, nerd: 0, nerdDup: 0, china: 0, chinaDup: 0, chinaDupNear: 0, chinaAmbig: 0, chinaConflict: 0,
+    opis: 0, opisNoPlace: 0, opisDup: 0, moved: 0 };
+  const extra = [], MOVE = new Map(), CONFLICT = new Map();
+  if (!useNerd && !useOpis && !useChina) return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
+  const stamp = [join(DIR, 'p3k14c.csv.gz'), join(DIR, 'nerd.csv.gz'), join(DIR, 'china.csv.gz'), INV, SELF].map(f => statSync(f).mtimeMs + ':' + statSync(f).size).join(';') + ';' + useNerd + useOpis + useChina;
   try {
     const c = JSON.parse(readFileSync(CACHE, 'utf8'));
     if (c.stamp === stamp) {
       for (const d of c.extra) { if (d.lat === null) d.lat = NaN; if (d.lon === null) d.lon = NaN; if (d.age === null) d.age = NaN; if (d.err === null) d.err = NaN; }
-      return { base, col, extra: c.extra, ERRATA, PLACE, MOVE: new Map(c.move), stats: c.stats };
+      return { base, col, extra: c.extra, ERRATA, PLACE, MOVE: new Map(c.move), CONFLICT: new Map(c.conflict || []), stats: c.stats };
     }
   } catch { /* no cache yet */ }
 
@@ -138,6 +149,66 @@ export function loadDates(o = {}) {
       extra.push(d); stats.nerd++;
     }
     for (const d of extra) add(d.lab, d.age, d.err, d.lat, d.lon, d.key);   // the inventory is checked against both
+  }
+
+  // ---- the Chinese radiocarbon databank (item С-24) ----
+  if (useChina) {
+    // lab numbers compared by letter / digit groups without leading zeros: "ZK-0952" = "ZK 952"
+    const labKey2 = s => { const t = String(s || '').toUpperCase().match(/[A-Z]+|\d+/g) || [];
+      return t.some(x => /\d/.test(x)) ? t.map(x => (/\d/.test(x) ? String(Number(x)) : x)).join('-') : ''; };
+    const nmz = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const L2 = new Map(), AGE = new Map(), NAMES = new Map();
+    const put = (lab, age, err, lat, lon, origin) => {
+      const d = { lab, age, err, lat, lon, origin, used: false };
+      const k = labKey2(lab); if (k) { if (!L2.has(k)) L2.set(k, []); L2.get(k).push(d); }
+      const a = Math.round(age); if (!AGE.has(a)) AGE.set(a, []); AGE.get(a).push(d);
+    };
+    for (const r of base) {
+      if (r.length < H.length) continue;
+      const lat = +r[col.Lat], lon = +r[col.Long];
+      put(r[col.LabID], +r[col.Age], +r[col.Error], lat, lon, 'p3k14c');
+      const n = nmz(r[col.SiteName]); if (n.length >= 3) { if (!NAMES.has(n)) NAMES.set(n, []); NAMES.get(n).push([lat, lon, siteKey(r[col.SiteName], lat, lon)]); }
+    }
+    for (const d of extra) put(d.lab, d.age, d.err, d.lat, d.lon, d.origin);   // NERD
+    const C = parseCSV(gunzipSync(readFileSync(join(DIR, 'china.csv.gz'))).toString('utf8'));
+    const CH = C.shift(); const cc = Object.fromEntries(CH.map((h, i) => [h, i]));
+    const own = new Map();   // the databank's own repeats: lab key -> ages taken
+    const added = [];
+    for (const r of C) {
+      if (r.length < CH.length) continue;
+      const age = +r[cc.Age], err = +r[cc.Error], lat = +r[cc.Lat], lon = +r[cc.Long];
+      if (!(age > 0 && err > 0) || !isFinite(lat) || !isFinite(lon)) continue;
+      const k = labKey2(r[cc.LabID]);
+      if (k && (own.get(k) || []).some(a => Math.abs(a - age) <= 1)) { stats.chinaDup++; continue; }
+      const note = [];
+      const hits = k ? L2.get(k) || [] : [];
+      if (hits.length) {
+        if (hits.some(h => Math.abs(h.age - age) <= 1)) { stats.chinaDup++; continue; }
+        note.push('⚠ тот же лаб. номер, другой возраст: ' + hits.map(h => `${h.origin} ${Math.round(h.age)} ± ${Math.round(h.err)}`).join('; ') + ' — разобрать по первой публикации (С-24)');
+        for (const h of hits) CONFLICT.set(normLab(h.lab), `⚠ в китайской базе тот же номер, другой возраст: ${age} ± ${err} — разобрать по первой публикации (С-24)`);
+        stats.chinaConflict++;
+      } else {
+        const a = Math.round(age);
+        const cand = [a - 1, a, a + 1].flatMap(x => AGE.get(x) || [])
+          .filter(h => Math.abs(h.age - age) <= 1 && Math.abs(h.lat - lat) < 0.5 && km(h.lat, h.lon, lat, lon) <= 30);
+        if (cand.length === 1 && !cand[0].used) { cand[0].used = true; stats.chinaDupNear++; continue; }
+        if (cand.length) {
+          note.push('возможно, та же дата: ' + cand.slice(0, 3).map(h => `${h.origin} ${h.lab || '—'}`).join(', ') + (cand.length > 3 ? ' …' : '') + ' (тот же возраст в ≤ 30 км) — не слито');
+          stats.chinaAmbig++;
+        }
+      }
+      if (k) { if (!own.has(k)) own.set(k, []); own.get(k).push(age); }
+      if (r[cc.Culture]) note.push('культура: ' + short(r[cc.Culture], 40) + (r[cc.Era] ? ' (' + r[cc.Era] + ')' : ''));
+      if (r[cc.Context]) note.push('контекст: ' + short(r[cc.Context], 40));
+      let key = byCell.get(lat.toFixed(2) + '|' + lon.toFixed(2));
+      if (!key) { const s = (NAMES.get(nmz(r[cc.SiteName])) || []).find(([p, q]) => km(p, q, lat, lon) <= 30); key = s ? s[2] : 'C:' + siteKey(r[cc.SiteName], lat, lon); }
+      const d = { origin: 'China', lab: r[cc.LabID] || '—', age, err, preset: null, lat, lon,
+        name: (r[cc.SiteName] || '?') + (r[cc.Byname] && nmz(r[cc.Byname]) !== nmz(r[cc.SiteName]) ? ' / ' + r[cc.Byname] : ''),   // --site finds either
+        country: (r[cc.Province] || '?') + ', China', mat: [r[cc.Material], r[cc.Species]].filter(Boolean).join(', '),
+        ref: (r[cc.OrigPub] || '') + (r[cc.OrigDOI] ? ', doi:' + r[cc.OrigDOI] : ''), note, key };
+      added.push(d); stats.china++;
+    }
+    for (const d of added) { extra.push(d); add(d.lab, d.age, d.err, d.lat, d.lon, d.key); }   // the inventory is checked against them too
   }
 
   // ---- the inventory ----
@@ -179,6 +250,6 @@ export function loadDates(o = {}) {
       stats.opis++;
     }
   }
-  try { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify({ stamp, extra, move: [...MOVE], stats })); } catch { /* read-only: no cache */ }
-  return { base, col, extra, ERRATA, PLACE, MOVE, stats };
+  try { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify({ stamp, extra, move: [...MOVE], conflict: [...CONFLICT], stats })); } catch { /* read-only: no cache */ }
+  return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
 }
