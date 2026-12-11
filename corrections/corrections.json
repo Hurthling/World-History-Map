@@ -159,7 +159,7 @@
   },
   {
     "id": "m2-upper-tigris",
-    "why": "Map 2, item 7. Item 188 (07.11): extended to Cayonu.",
+    "why": "Map 2, item 7. Item 188 (07.11): extended to Cayonu. Item 234 (a) (owner 11.12.2026): one smooth outline - convex hull of the hexagon and the circle, corners rounded (opening 15 km). Applied 11.12.2026 (stage 68).",
     "years": [
       -10000
     ],
@@ -169,6 +169,34 @@
       "NAME": "Upper Tigris sedentary foragers",
       "NOTE": "upper-tigris",
       "SOURCES": "https://en.wikipedia.org/wiki/K%C3%B6rtik_Tepe | https://en.wikipedia.org/wiki/Cayonu"
+    }
+  },
+  {
+    "id": "m2-guizhou-caves",
+    "why": "Map 10 000, item 231 (a) (owner 09.12.2026): hull of Chuandong and Qingshuiyuan Dadong + 35 km. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "guizhou-caves",
+    "properties": {
+      "NAME": "Cave foragers of central Guizhou (Chuandong, Qingshuiyuan Dadong)",
+      "NOTE": "guizhou-caves",
+      "SOURCES": "Zhao et al. 2017 | Zhang et al. 2016"
+    }
+  },
+  {
+    "id": "m2-mendiktepe",
+    "why": "Map 10 000, item 232 (b) (owner 10.12.2026): a small zone by the estimate of the excavators (PPNA, perhaps the end of the Epipalaeolithic, about 10,000-9,000 cal BC); there are no radiocarbon dates; a 30 km circle, no cells above 1000 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "mendiktepe",
+    "properties": {
+      "NAME": "Early Neolithic of the Harran hills (Mendiktepe)",
+      "NOTE": "mendiktepe",
+      "SOURCES": "Baird et al. 2025, Heritage Türkiye 15: 36–37"
     }
   },
   {
@@ -2063,7 +2091,7 @@
   },
   {
     "id": "m2g-mezmaiskaya",
-    "why": "Map 2, item 84, with a note. Items 197 (a1) and 199 (a) (07.11): area of the group \"Epipalaeolithic of the North Caucasus\"; extended to the Gubs gorge.",
+    "why": "Map 2, item 84, with a note. Items 197 (a1) and 199 (a) (07.11): area of the group \"Epipalaeolithic of the North Caucasus\"; extended to the Gubs gorge. Item 233 (a) (owner 11.12.2026): one smooth outline - convex hull of the two circles. Applied 11.12.2026 (stage 68).",
     "years": [
       -10000
     ],
@@ -2545,7 +2573,7 @@
   },
   {
     "id": "m1-mousterian-east",
-    "why": "Map 1, item 1-10, 1-19. Anatolia added (item 1-24, 22.10). Item 1-28 (b) (owner 07.12.2026): corridor along the Tian Shan foothills, the Dzungarian Gate and Zaisan to the Altai (shape m1-mousterian-east + one part). Applied 09.12.2026 (stage 65).",
+    "why": "Map 1, item 1-10, 1-19. Anatolia added (item 1-24, 22.10). Item 1-28 (b) (owner 07.12.2026): corridor along the Tian Shan foothills, the Dzungarian Gate and Zaisan to the Altai (shape m1-mousterian-east + one part). Applied 09.12.2026 (stage 65). Item 1-31 (a) (owner 11.12.2026): a strip of foothills Serakhs - Murghab and Tejen valleys - Termez joins the western and eastern parts (150-200 km wide, no cells above 2500 m; north edge - the line Tejen - Mary - Kerki). By the natural conditions of the interglacial (Shoaee et al. 2023); no dated finds. Applied 11.12.2026 (stage 68).",
     "years": [
       -123000
     ],
@@ -9143,6 +9171,292 @@
     }
   },
   {
+    "id": "m5-timnian",
+    "why": "Map 5000, item 5000bc-196 (a) (owner 10.12.2026): outline of 6000 widened to the Arabah with Faynan, the south of Jordan (Rishah) and Sinai (Wadi Dabaya, Site 713): hull + 40 km, north Sinai not north of 30.4 N; Tell Wadi Faynan HD-12338 5285-4837 BC, Rishah K-1467 5214-4610 BC (Burton, Levy 2001). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "timnian-5000",
+    "properties": {
+      "NAME": "Early Timnian (herder-gatherers of the Negev)",
+      "NOTE": "timnian-5000",
+      "SOURCES": "https://doi.org/10.1080/03344355.2018.1412059 | https://doi.org/10.1017/S0033822200014569 | https://www.nature.com/articles/s41597-022-01118-7 | Burton, Levy 2001"
+    }
+  },
+  {
+    "id": "m5-black-desert",
+    "why": "Map 5000, item 5000bc-197 (a) (owner 09.12.2026): the zone stays as on 6000; the card says that late dates are rare (the last dated layer of Wisad is about 5600 BC; Wasse et al. 2024). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-black-desert",
+    "properties": {
+      "NAME": "Late Neolithic of the Black Desert (Wisad Pools, Burqu, Dhuweila)",
+      "NOTE": "black-desert-5000",
+      "SOURCES": "https://doi.org/10.1080/00758914.2024.2350316 | https://doi.org/10.3406/paleo.1993.4582 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-wadi-rabah",
+    "why": "Map 5000, items 5000bc-198 (a), 209 (owner 09.12.2026): hull of Kfar Samir, Tel Qones, Tel Hreiz, Neve Yam, Peqi'in, Yiftahel, Nahal Kana and Neve Yarek + 25 km; east edge 35.40 E, south - the line of equal distance Neve Yarek - Givat Haparsa; Hatula is not a support (209). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "wadi-rabah-5000",
+    "properties": {
+      "NAME": "Wadi Rabah culture",
+      "AREA": "Late Wadi Rabah and Early Chalcolithic of the Carmel coast and Galilee (Kfar Samir, Peqi'in)",
+      "NOTE": "wadi-rabah-5000",
+      "SOURCES": "Banning 2007 | Segal et al. 1998"
+    }
+  },
+  {
+    "id": "m5-tsafian",
+    "why": "Map 5000, item 5000bc-199 (a) (owner 09.12.2026): hull of Tel Ali, Tell esh-Shuna, Tabaqat el-Buma, Basatin, Pella, Tel Tsaf, Abu Hamid and Tawwab + 12 km; west edge 35.40 E, south edge 32.10 N. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tsafian-5000",
+    "properties": {
+      "NAME": "Middle Chalcolithic of the Jordan Valley (Tsafian)",
+      "AREA": "Tel Tsaf phase (Tel Tsaf, Abu Hamid, Tell esh-Shuna)",
+      "NOTE": "tsafian-5000",
+      "SOURCES": "Banning 2007 | Rosenberg et al. 2025 | Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-qatifian",
+    "why": "Map 5000, item 5000bc-200 (a) (owner 09.12.2026): part 1 - Givat Haparsa and Qatif Y-3 + 25 km (north - border with the Wadi Rabah zone, south and east - with the Timnian zone); part 2 - a 20 km circle around Ain Waida. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "qatifian-5000",
+    "properties": {
+      "NAME": "Qatifian culture",
+      "AREA": "Qatifian (Qatif Y-3, Givat Haparsa, 'Ain Waida')",
+      "NOTE": "qatifian-5000",
+      "SOURCES": "Banning 2007 | Burton, Levy 2001"
+    }
+  },
+  {
+    "id": "m5-ubaid-amuq",
+    "why": "Map 5000, item 5000bc-202 (a) (owner 09.12.2026): Amuq E, the Orontes, the Ugarit coast and Cilicia instead of the source zone \"Amuq D\": hull of Tell Kurdu, Yumuktepe, Ras Shamra, Ras ibn Hani, Sukas, Arjuneh + 30 km; east edge 37.2 E; no cells above 1000 m; Cyprus is \"No data\" (203). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ubaid-amuq-5000",
+    "properties": {
+      "NAME": "Ubaid horizon",
+      "AREA": "Amuq E and Cilicia (Tell Kurdu, Mersin XVI)",
+      "GROUP": "Ubaid horizon",
+      "NOTE": "ubaid-amuq-5000",
+      "SOURCES": "Karaucak 2023 | Badreshany 2016 | Edens, Yener 2000"
+    }
+  },
+  {
+    "id": "m5-ubaid-north",
+    "why": "Map 5000, items 5000bc-204, 208 (a) (owner 10.12.2026): northern Ubaid from the Euphrates (Tell Zeidan) to Tepe Gawra and Tepe Marani, with Salat Tepe and Kenan Tepe on the upper Tigris: hull + 50 km; west edge 37.2 E, south 35.0 N, north 38.0 N; no cells above 1000 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ubaid-north-5000",
+    "properties": {
+      "NAME": "Ubaid horizon",
+      "AREA": "Northern Ubaid (Tell Zeidan, Kosak Shamali, Tepe Gawra)",
+      "GROUP": "Ubaid horizon",
+      "NOTE": "ubaid-north-5000",
+      "SOURCES": "Karaucak 2023 | Campbell, Fletcher 2010 | Shimogama 2019"
+    }
+  },
+  {
+    "id": "m5-ubaid-south",
+    "why": "Map 5000, item 5000bc-205 (a) (owner 09.12.2026): southern Ubaid (Ubaid 3) instead of the source zone \"Ubaid\": hull of Eridu, Ur, Tell el-Oueili, Uruk, Tell Abada, Saadiya and Choga Mami + 30 km; north edge 35.0 N. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ubaid-south-5000",
+    "properties": {
+      "NAME": "Ubaid horizon",
+      "AREA": "Southern Ubaid (Ubaid 3: Eridu, Ur, Tell el-'Oueili, Tell Abada)",
+      "GROUP": "Ubaid horizon",
+      "NOTE": "ubaid-south-5000",
+      "SOURCES": "Huot 1996 | Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-ubaid-east-anatolia",
+    "why": "Map 5000, item 5000bc-214 (a) (owner 11.12.2026): a separate zone in the Ubaid horizon group: Altinova plain and the Euphrates at Malatya; hull of Tulintepe, Fatmali-Kalecik, Korucutepe and Degirmentepe + 25 km; no cells above 1500 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ubaid-east-anatolia-5000",
+    "properties": {
+      "NAME": "Ubaid horizon",
+      "AREA": "Ubaid of Eastern Anatolia (Tülintepe, Değirmentepe)",
+      "GROUP": "Ubaid horizon",
+      "NOTE": "ubaid-east-anatolia-5000",
+      "SOURCES": "Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-cappadocia",
+    "why": "Map 5000, item 5000bc-210 (a) (owner 11.12.2026): hull of Kosk Hoyuk, Guvercinkayasi, Kaletepe and Canhasan I + 30 km; no cells above 2000 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "middle-chalcolithic-cappadocia",
+    "properties": {
+      "NAME": "Middle Chalcolithic of Cappadocia (Köşk Höyük, Güvercinkayası)",
+      "NOTE": "cappadocia-5000",
+      "SOURCES": "Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-cadir-hoyuk",
+    "why": "Map 5000, item 5000bc-211 (a) (owner 11.12.2026): a 30 km circle around Cadir Hoyuk; Beta-146707 5208-4952 BC on the date. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "cadir-hoyuk",
+    "properties": {
+      "NAME": "Middle Chalcolithic of North-Central Anatolia (Çadır Höyük)",
+      "NOTE": "cadir-hoyuk-5000",
+      "SOURCES": "Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-cine-tepecik",
+    "why": "Map 5000, item 5000bc-213 (a) (owner 11.12.2026): a 25 km circle around Cine-Tepecik; settled without a break from about 5450 BC (Günel 2021). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "cine-tepecik",
+    "properties": {
+      "NAME": "Middle Chalcolithic of Western Anatolia (Çine-Tepecik)",
+      "NOTE": "cine-tepecik-5000",
+      "SOURCES": "Günel 2021 | Maltas, Günel 2024"
+    }
+  },
+  {
+    "id": "m5-dalma",
+    "why": "Map 5000, item 5000bc-215 (a) (owner 11.12.2026): the Urmia basin, Kurdistan and Songhor: hull of Dalma Tepe, Hasanlu, Belachak 3, Dava Goz, Rezaieh Road Tepe and Nad Ali Beig + 40 km, without Lake Urmia, no cells above 2500 m; border with the Central Zagros zone - by the nearest site. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "dalma-5000",
+    "properties": {
+      "NAME": "Dalma culture",
+      "AREA": "Dalma culture (Dalma Tepe, Nad Ali Beig)",
+      "NOTE": "dalma-5000",
+      "SOURCES": "Bahranipoor 2023 | Yeganeh, Khanipour 2025 | Omrani, Karimifar 2015"
+    }
+  },
+  {
+    "id": "m5-central-zagros-ec",
+    "why": "Map 5000, item 5000bc-216 (a) (owner 11.12.2026): Shahnabad (Seh Gabi C) and J ware (Mahidasht): hull of Seh Gabi C, Siahbid, Choga Maran and Bogh-e No + 35 km; no cells above 2500 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "central-zagros-ec",
+    "properties": {
+      "NAME": "Early Chalcolithic of the Central Zagros (Shahnabad, J Ware)",
+      "NOTE": "central-zagros-ec-5000",
+      "SOURCES": "Henrickson 1985 | Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-susiana",
+    "why": "Map 5000, item 5000bc-217 (a) (owner 11.12.2026): the plains of Khuzestan and Deh Luran: hull of Choga Mish, Susa, Tepe Sabz and Farrukhabad + 30 km; no cells above 500 m; its own group. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "susiana-5000",
+    "properties": {
+      "NAME": "Middle Susiana and Deh Luran (Mehmeh — Bayat phases)",
+      "NOTE": "susiana-5000",
+      "SOURCES": "Karaucak 2023 | Hole 1977 | Henrickson 1985"
+    }
+  },
+  {
+    "id": "m5-shamsabad",
+    "why": "Map 5000, item 5000bc-218 (a) (owner 11.12.2026): Marv Dasht, Pasargadae and Mamasani: hull of Tol-e Bakun B, Jari A, Gap A, Tol-e Bashi, Rahmatabad, Tol-e Nurabad and Tol-e Spid + 30 km; no cells above 2500 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "shamsabad",
+    "properties": {
+      "NAME": "Shamsabad phase (Bakun B1), Fars",
+      "NOTE": "shamsabad-5000",
+      "SOURCES": "Weeks et al. 2006 | Nishiaki 2003 | Khanipour et al. 2021 | Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-yahya-iblis",
+    "why": "Map 5000, item 5000bc-219 (a) (owner 11.12.2026): two 35 km circles around Tepe Yahya and Tal-i Iblis joined along the valley; no cells above 2800 m. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "yahya-iblis",
+    "properties": {
+      "NAME": "Tepe Yahya VII — Tal-i Iblis 0 (Kerman)",
+      "NOTE": "yahya-iblis-5000",
+      "SOURCES": "Lamberg-Karlovsky, Beale 1986 | Karaucak 2023"
+    }
+  },
+  {
+    "id": "m5-ne-iran-tc",
+    "why": "Map 5000, item 5000bc-220 (a) (owner 11.12.2026): eastern Mazandaran and Gorgan, Shahrud, northern Khorasan: hull of Hotu, Pahlavan, Qaleh Khan (about 37.10;57.20 - by description) and Sang-e Chakhmaq + 30 km; no cells above 2500 m; north edge 37.4 N (Kopet Dag and Turkmenistan are Jeitun). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "transitional-chalcolithic-ne-iran",
+    "properties": {
+      "NAME": "Transitional Chalcolithic of North-Eastern Iran (Hotu, Pahlavan, Qaleh Khan)",
+      "NOTE": "ne-iran-tc-5000",
+      "SOURCES": "Fazeli Nashli et al. 2024 | Garazhian et al. 2024"
+    }
+  },
+  {
+    "id": "m5-remove-amuq-d",
+    "why": "Map 5000, item 5000bc-206 (a) (owner 11.12.2026): the source zone \"Amuq D\" is replaced by Amuq E (m5-ubaid-amuq). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Amuq D"
+    }
+  },
+  {
+    "id": "m5-remove-ubaid",
+    "why": "Map 5000, item 5000bc-206 (a) (owner 11.12.2026): the source zone \"Ubaid\" is replaced by the southern and northern Ubaid zones. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Ubaid"
+    }
+  },
+  {
     "id": "m6-ayamaru",
     "why": "Item 6-160 (07.11, variant a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
     "years": [
@@ -9618,10 +9932,9 @@
   },
   {
     "id": "m6-black-desert",
-    "why": "Map 6000*, item 6-234 (a, 14.11; revises 6-211). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-234 (a, 14.11; revises 6-211). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-197 (a): the 5000 map has its own rule and card - m5-black-desert; this rule is now for 6000 only. Applied 11.12.2026 (stage 68).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-black-desert",
@@ -9633,10 +9946,9 @@
   },
   {
     "id": "m6-timnian",
-    "why": "Map 6000*, item 6-235 (a, 14.11; revises 6-211). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-235 (a, 14.11; revises 6-211). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-196 (a): on 5000 the zone is wider - see m5-timnian; this rule is now for 6000 only. Applied 11.12.2026 (stage 68).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-timnian",
@@ -10335,7 +10647,7 @@
   },
   {
     "id": "m6-beifudi",
-    "why": "Map 6000*, item 6-225 (13.11): 35 km circle.",
+    "why": "Map 6000*, item 6-225 (13.11): 35 km circle. Item 6-454 (a) (owner 09.12.2026): the circle is extended to Zhenjianying (Fangshan) + 15 km, convex hull. Applied 11.12.2026 (stage 68).",
     "years": [
       -6000
     ],
@@ -10345,6 +10657,35 @@
       "NAME": "Beifudi culture",
       "NOTE": "beifudi-6000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-yongjiang-shellmounds",
+    "why": "Map 6000, item 6-452 (a) (owner 09.12.2026): the zone of map 8000 (m8-yongjiang-shellmounds) continues on 6000: outline of 8000 + Liyupo + 35 km (Dingsishan culture: Tangdichong, Liyupo). Applied 11.12.2026 (stage 68).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "yongjiang-6000",
+    "properties": {
+      "NAME": "Shell-mound foragers of the Yong River (Baozitou, Nabeizui)",
+      "NOTE": "yongjiang-6000",
+      "SOURCES": "https://doi.org/10.1016/j.ara.2024.100502 | Deng et al. 2019"
+    }
+  },
+  {
+    "id": "m6-huxi",
+    "why": "Map 6000, item 6-453 (b) (owner 09.12.2026): a separate 35 km circle around Huxi (Jinqu basin) - the late stage of the Shangshan culture, not Kuahuqiao. Applied 11.12.2026 (stage 68).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "huxi-late-shangshan",
+    "properties": {
+      "NAME": "Shangshan culture",
+      "AREA": "Late Shangshan (Huxi)",
+      "NOTE": "huxi-6000",
+      "SOURCES": "Zuo et al. 2017, PNAS 114: 6486–6491 | Zheng et al. 2016, Sci. Rep. 6: 28136"
     }
   },
   {
@@ -13837,20 +14178,6 @@
     "set": {
       "SUBJECTO": "Kelteminar culture",
       "PARTOF": "Kelteminar culture"
-    }
-  },
-  {
-    "id": "m5-color-ubaid",
-    "why": "Map 5000, step 5 (5000bc-13, 21.11.2026): source candidate shown until the review of its part of the world; colour 15 so that no zone of the same colour is closer than 2000 km.",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "Ubaid"
-    },
-    "set": {
-      "COLOR": 15
     }
   },
   {

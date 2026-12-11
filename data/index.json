@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-11",
   "source": "historical-basemaps by A. Ourednik (GPL-3.0)",
   "simplify": "8%",
   "years": [
@@ -13,7 +13,7 @@
     {
       "year": -10000,
       "file": "borders/world_-10000.json",
-      "count": 156,
+      "count": 158,
       "land": "coast/land_-10000.json",
       "seaLevel": -60,
       "riversExt": "coast/rivers_ext_-10000.json",
@@ -34,7 +34,7 @@
     {
       "year": -6000,
       "file": "borders/world_-6000.json",
-      "count": 268,
+      "count": 270,
       "land": "coast/land_-6000.json",
       "seaLevel": -20,
       "riversExt": "coast/rivers_ext_-6000.json",
@@ -48,7 +48,7 @@
     {
       "year": -5000,
       "file": "borders/world_-5000.json",
-      "count": 193,
+      "count": 204,
       "land": "coast/land_-5000.json",
       "vanishedLakes": "coast/lakes_-5000.json",
       "reviewed": true,
