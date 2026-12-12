@@ -18,7 +18,17 @@
 #                  item С-14: «ошибка базы: …» replaces the automatic
 #                  «расхождение с базой», «место неточно: …» is added to it)
 #     <stamp>      text for the column «Записано», e.g. "25.11 (чат 7)"
-#     --dry        print what would be written, write nothing
+#     --dry        show what would be written, write nothing. Short form (item
+#                  С-25 п. 2, owner 12.12.2026): each source once («И1 = …»); rows
+#                  grouped by site — a line «стоянка · район · культура · И1»,
+#                  then «№. дата | номер | калибровка (медиана; окна) | В базе |
+#                  учтено» per date. Shown in FULL: rows without coordinates (none
+#                  in «Район» and none from the base; the rule of tools/c14-load.mjs)
+#                  — материал and оценка at each date; rows with a discrepancy with
+#                  the base, «ошибка базы» or «место неточно» — also «В базе» as
+#                  written (and материал, оценка). Ends
+#                  with a summary («итог»).
+#     --full       with --dry: the old output — every row exactly as written (tab-separated)
 #     --force      write even if rows with this stamp are already in the inventory
 #
 # For each row with a lab number and an age "A ± E":
@@ -52,7 +62,7 @@ args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if len(args) != 2:
     sys.exit(__doc__ or 'usage: python3 tools/opis-add.py <input.tsv> "<stamp>" [--dry] [--force]')
 SRC, STAMP = args
-DRY, FORCE = '--dry' in sys.argv, '--force' in sys.argv
+DRY, FORCE, FULL = '--dry' in sys.argv, '--force' in sys.argv, '--full' in sys.argv
 
 norm = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper())
 base = collections.defaultdict(list)
@@ -163,14 +173,75 @@ for x in rows_in:
     if given: row[H['В базе']] = ' · '.join(sorted(have, key=lambda p: next((i for i, k in enumerate(KINDS) if p.startswith(k)), 9)))
     out.append(row)
 
-for k, v in sorted(stat.items()): print(f'{k}: {v}')
-if diffs:
-    print('discrepancies with p3k14c (put them into the chat write-up):'); print('\n'.join(diffs))
-if DRY:
+# ---------- output ----------
+# Coordinates in «Район»: the same rule as coordsOf() in tools/c14-load.mjs
+COORD = re.compile(r'([−-]?\d{1,3}[.,]\d+)\s*/\s*([−-]?\d{1,3}[.,]\d+)')
+def coords_of(text):
+    m = COORD.search(text or '')
+    if not m: return None
+    lat, lon = (float(v.replace('−', '-').replace(',', '.')) for v in m.groups())
+    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
+
+def summary(rows):
+    # «итог»: verdicts, rows without coordinates, map windows, sources
+    c = collections.Counter()
+    for r in rows:
+        v = r[H['В базе']]
+        c['= база' if v.startswith('= база') else 'нет' if v == 'нет' else
+          'расхождение' if 'расхождение с базой' in v else 'ошибка базы' if 'ошибка базы' in v else 'без сверки' if not v else 'прочее'] += 1
+        if 'место неточно' in v: c['место неточно'] += 1
+        if not coords_of(r[H['Район']]): c['без координат'] += 1
+        for w in r[H['Окна карт']].split(', '):
+            if w: c['окно ' + w] += 1
+    head = ', '.join(f'{k} {c[k]}' for k in ('= база', 'нет', 'расхождение', 'ошибка базы', 'место неточно', 'без сверки', 'прочее') if c[k])
+    wins = ', '.join(f'{w} — {c["окно " + str(w)]}' for w in WINDOWS if c['окно ' + str(w)]) or 'ни в одном'
+    return (f'итог: строк {len(rows)}; в базе: {head or "—"}; без координат {c["без координат"]}; '
+            f'в окнах карт (±250): {wins}; источников {len({r[H["Источник"]] for r in rows})}')
+
+if not DRY or FULL:
+    for k, v in sorted(stat.items()): print(f'{k}: {v}')
+    if diffs:
+        print('discrepancies with p3k14c (put them into the chat write-up):'); print('\n'.join(diffs))
+if DRY and FULL:
     for r in out: print('\t'.join(r))
+    print(summary(out))
+    sys.exit()
+if DRY:
+    srcs = {}
+    for r in out: srcs.setdefault(r[H['Источник']], f'И{len(srcs) + 1}')
+    print('Источники:')
+    for s, n in srcs.items(): print(f'  {n} = {s or "(пусто)"}')
+    # rows grouped by site (стоянка + район + культура + источник, in input order): the group line
+    # once, then one line per date; «!» — the group or the row is shown in full
+    groups = {}
+    for i, r in enumerate(out, 1):
+        groups.setdefault((r[H['Стоянка, слой']], r[H['Район']], r[H['Культура']], r[H['Источник']]), []).append((i, r))
+    print('Строки по стоянкам: стоянка · район · культура · источник, затем «№. дата | номер | калибровка, до н. э. | в базе | учтено»;')
+    print('«!» — полностью (расхождение с базой, ошибка базы, место неточно, без координат):')
+    for (site, district, culture, src), rows in groups.items():
+        place = coords_of(district)
+        head = [site or '?', (district or '—') + ('' if place else ' [без координат]')]
+        if culture: head.append(culture)
+        head.append(srcs[src])
+        print(('! ' if not place else '') + ' · '.join(head))
+        for i, r in rows:
+            v = r[H['В базе']]
+            why = [w for w, hit in (('расхождение с базой', 'расхождение с базой' in v), ('ошибка базы', 'ошибка базы' in v),
+                                    ('место неточно', 'место неточно' in v)) if hit]
+            full = bool(why) or not place
+            cal = r[H['Калиброванная, до н. э.']]
+            if cal: cal += f' (мед. {r[H["Медиана"]]}' + (f'; окна {r[H["Окна карт"]]}' if r[H['Окна карт']] else '') + ')'
+            cells = [r[H['Дата как в источнике']] or '—', r[H['Лаб. номер']] or '—', cal or 'не калибр.',
+                     ('[' + ', '.join(why) + '] — ниже') if why else (v or '—')]
+            if r[H['Учтено']]: cells.append('учтено: ' + r[H['Учтено']])
+            if full: cells += [f'{k}: {r[H[c]]}' for k, c in (('материал', 'Материал'), ('оценка', 'Оценка')) if r[H[c]]]
+            print(('  ! ' if why else '    ') + f'{i}. ' + ' | '.join(cells))
+            if why: print(f'       в базе: {v}')
+    print(summary(out))
     sys.exit()
 NL = '\r\n' if '\r\n' in inv_text else '\n'
 with open(INV, 'a', encoding='utf-8', newline='') as f:
     if not inv_text.endswith(('\n', '\r\n')): f.write(NL)
     f.write(NL.join('\t'.join(r) for r in out) + NL)
 print(f'written: {len(out)} rows → corrections/source-dates.tsv')
+print(summary(out))

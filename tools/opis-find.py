@@ -1,0 +1,160 @@
+# =============================================================================
+# opis-find.py — short search in the date inventory (corrections/source-dates.tsv)
+# instead of awk / grep with the full reference on every line (item С-25 п. 2,
+# owner 12.12.2026: «стоянка | дата | номер | калибровка | учтено»; rows with a
+# discrepancy with the base and rows without coordinates — always in full; a
+# summary at the end).
+#
+# Usage (all filters together = AND):
+#   python3 tools/opis-find.py "Kairshak|Каиршак"           site, district or culture
+#   python3 tools/opis-find.py --year -5000 --box 50,35,90,56
+#   python3 tools/opis-find.py --lab Ki-1600
+#   python3 tools/opis-find.py джангар --window -6000
+# Options:
+#   TEXT          words to find in «Стоянка, слой», «Район», «Культура»; «|» —
+#                 alternatives; several words in one alternative — all of them.
+#                 Case, «ё/е» and diacritics are ignored.
+#   --lab N       lab number (letters and digits only are compared, part of it is enough)
+#   --src T       text in «Источник» (author, year, file name)
+#   --uchteno T   text in «Учтено» (item number, registry key)
+#   --stamp T     text in «Записано», e.g. "11.12 (Азия-5000, чат 4)"
+#   --year Y      the calibrated range («Калиброванная, до н. э.») comes within
+#                 --range years of Y (default 1000; rows without a range — not shown)
+#   --window Y    «Окна карт» has Y (−10000 / −8000 / −6000 / −5000, ±250)
+#   --box W,S,E,N coordinates in «Район» inside the box (rows without coordinates —
+#                 not shown, counted in the summary)
+#   --max N       print at most N rows (default 150); the summary counts all
+#   --full        every found row exactly as in the inventory (tab-separated)
+#
+# Output: each source once («И1 = …»); rows grouped by site — a line «стоянка ·
+# район · культура · И1», then «№ строки. дата | номер | калибровка (медиана;
+# окна) | в базе | учтено» per date (№ — line number in source-dates.tsv, the
+# header is line 1). In FULL («!»): rows without coordinates (the rule of
+# tools/c14-load.mjs: «(lat / lon)» in «Район») — материал and оценка at each date;
+# rows with «расхождение с базой», «ошибка базы» or «место неточно» — also «В базе»
+# as written. This is a list, not a verdict: the verdict near a map date —
+# tools/c14.mjs (it reads the inventory too).
+# =============================================================================
+import os, re, sys, unicodedata, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
+WINDOWS = (-10000, -8000, -6000, -5000)
+
+# ---------- arguments ----------
+opt, words = {}, []
+argv = sys.argv[1:]
+i = 0
+while i < len(argv):
+    a = argv[i]
+    if a == '--full': opt['full'] = True
+    elif a.startswith('--'):
+        if i + 1 >= len(argv): sys.exit(f'{a}: value missing')
+        opt[a[2:]] = argv[i + 1]; i += 1
+    else: words.append(a)
+    i += 1
+known = {'lab', 'src', 'uchteno', 'stamp', 'year', 'range', 'window', 'box', 'max', 'full'}
+if set(opt) - known: sys.exit('unknown option: ' + ', '.join('--' + k for k in set(opt) - known))
+if not words and not set(opt) - {'max', 'full', 'range'}:
+    sys.exit('usage: python3 tools/opis-find.py [TEXT] [--lab N] [--src T] [--uchteno T] [--stamp T] '
+             '[--year Y [--range 1000]] [--window Y] [--box W,S,E,N] [--max 150] [--full]')
+
+def fold(s):
+    s = unicodedata.normalize('NFKD', (s or '').lower().replace('ё', 'е'))
+    return ''.join(c for c in s if not unicodedata.combining(c))
+norm_lab = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper())
+COORD = re.compile(r'([−-]?\d{1,3}[.,]\d+)\s*/\s*([−-]?\d{1,3}[.,]\d+)')   # as coordsOf() in tools/c14-load.mjs
+def coords_of(text):
+    m = COORD.search(text or '')
+    if not m: return None
+    lat, lon = (float(v.replace('−', '-').replace(',', '.')) for v in m.groups())
+    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
+def cal_range(text):
+    n = [int(v.replace('−', '-')) for v in re.findall(r'[−-]?\d+', text or '')]
+    return (min(n[:2]), max(n[:2])) if len(n) >= 2 else None
+
+alts = [fold(a).split() for a in ' '.join(words).split('|') if a.strip()]
+year = int(opt['year']) if 'year' in opt else None
+rng = int(opt.get('range', 1000))
+box = [float(v) for v in opt['box'].split(',')] if 'box' in opt else None
+if box and len(box) != 4: sys.exit('--box W,S,E,N')
+MAX = int(opt.get('max', 150))
+
+# ---------- search ----------
+lines = open(INV, encoding='utf-8-sig').read().split('\n')
+header = lines[0].rstrip('\r').split('\t')
+H = {h: k for k, h in enumerate(header)}
+found, skipped = [], collections.Counter()
+for n, l in enumerate(lines[1:], 2):
+    f = l.rstrip('\r').split('\t')
+    if len(f) < 2: continue
+    f += [''] * (len(header) - len(f))
+    g = lambda c: f[H[c]]
+    if alts:
+        hay = fold(' '.join((g('Стоянка, слой'), g('Район'), g('Культура'))))
+        if not any(all(w in hay for w in alt) for alt in alts): continue
+    if 'lab' in opt and norm_lab(opt['lab']) not in norm_lab(g('Лаб. номер')): continue
+    if 'src' in opt and fold(opt['src']) not in fold(g('Источник')): continue
+    if 'uchteno' in opt and fold(opt['uchteno']) not in fold(g('Учтено')): continue
+    if 'stamp' in opt and opt['stamp'] not in g('Записано'): continue
+    if 'window' in opt and opt['window'].replace('−', '-') not in g('Окна карт').split(', '): continue
+    if year is not None:
+        r = cal_range(g('Калиброванная, до н. э.'))
+        if not r: skipped['без калиброванной даты (--year)'] += 1; continue
+        if r[1] < year - rng or r[0] > year + rng: continue
+    if box:
+        p = coords_of(g('Район'))
+        if not p: skipped['без координат (--box)'] += 1; continue
+        if not (box[0] <= p[1] <= box[2] and box[1] <= p[0] <= box[3]): continue
+    found.append((n, f))
+
+# ---------- output ----------
+if opt.get('full'):
+    for n, f in found[:MAX]: print(f'{n}\t' + '\t'.join(f))
+else:
+    shown = found[:MAX]
+    srcs = {}
+    for _, f in shown: srcs.setdefault(f[H['Источник']], f'И{len(srcs) + 1}')
+    if shown: print('Источники:')
+    for s, k in srcs.items(): print(f'  {k} = {s or "(пусто)"}')
+    groups = {}
+    for n, f in shown:
+        groups.setdefault((f[H['Стоянка, слой']], f[H['Район']], f[H['Культура']], f[H['Источник']]), []).append((n, f))
+    if shown:
+        print('Строки по стоянкам: стоянка · район · культура · источник, затем «№ строки. дата | номер | калибровка, до н. э. | в базе | учтено»;')
+        print('«!» — полностью (расхождение с базой, ошибка базы, место неточно, без координат):')
+    for (site, district, culture, src), rows in groups.items():
+        place = coords_of(district)
+        head = [site or '?', (district or '—') + ('' if place else ' [без координат]')]
+        if culture: head.append(culture)
+        head.append(srcs[src])
+        print(('! ' if not place else '') + ' · '.join(head))
+        for n, f in rows:
+            v = f[H['В базе']]
+            why = [w for w in ('расхождение с базой', 'ошибка базы', 'место неточно') if w in v]
+            cal = f[H['Калиброванная, до н. э.']]
+            if cal: cal += f' (мед. {f[H["Медиана"]]}' + (f'; окна {f[H["Окна карт"]]}' if f[H['Окна карт']] else '') + ')'
+            cells = [f[H['Дата как в источнике']] or '—', f[H['Лаб. номер']] or '—', cal or 'не калибр.',
+                     ('[' + ', '.join(why) + '] — ниже') if why else (v or '—')]
+            if f[H['Учтено']]: cells.append('учтено: ' + f[H['Учтено']])
+            if why or not place:
+                cells += [f'{k}: {f[H[c]]}' for k, c in (('материал', 'Материал'), ('оценка', 'Оценка')) if f[H[c]]]
+            print(('  ! ' if why else '    ') + f'{n}. ' + ' | '.join(cells))
+            if why: print(f'       в базе: {v}')
+
+c = collections.Counter()
+for _, f in found:
+    v = f[H['В базе']]
+    c['= база' if v.startswith('= база') else 'нет' if v == 'нет' else 'расхождение' if 'расхождение с базой' in v
+      else 'ошибка базы' if 'ошибка базы' in v else 'без сверки' if not v else 'прочее'] += 1
+    if 'место неточно' in v: c['место неточно'] += 1
+    if not coords_of(f[H['Район']]): c['без координат'] += 1
+    for w in f[H['Окна карт']].split(', '):
+        if w: c['окно ' + w] += 1
+head = ', '.join(f'{k} {c[k]}' for k in ('= база', 'нет', 'расхождение', 'ошибка базы', 'место неточно', 'без сверки', 'прочее') if c[k])
+wins = ', '.join(f'{w} — {c["окно " + str(w)]}' for w in WINDOWS if c['окно ' + str(w)]) or 'ни в одном'
+more = f' (показано {MAX}; ещё {len(found) - MAX} — сузь запрос или --max N)' if len(found) > MAX else ''
+skip = ''.join(f'; не отобрано {k}: {v}' for k, v in skipped.items())
+print(f'итог: найдено строк {len(found)}{more}; стоянок {len({f[H["Стоянка, слой"]] for _, f in found})}; '
+      f'в базе: {head or "—"}; без координат {c["без координат"]}; в окнах карт (±250): {wins}; '
+      f'источников {len({f[H["Источник"]] for _, f in found})}{skip}')
