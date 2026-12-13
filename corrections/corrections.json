@@ -182,7 +182,7 @@
     "properties": {
       "NAME": "Cave foragers of central Guizhou (Chuandong, Qingshuiyuan Dadong)",
       "NOTE": "guizhou-caves",
-      "SOURCES": "Zhao et al. 2017 | Zhang et al. 2016"
+      "SOURCES": "Zhao M., Shen G.-J., He J.-N., Cao B., Li H.-C. 2017. AMS 14C dating of the hominin archaeological site Chuandong Cave in Guizhou Province, southwestern China. Quaternary International 447: 102–110 — https://doi.org/10.1016/j.quaint.2017.04.037 | Zhang X.L. et al. 2016. Archaeological Research in Asia (Qingshuiyuan Dadong, Guizhou) — https://doi.org/10.1016/j.ara.2016.12.002"
     }
   },
   {
@@ -196,7 +196,7 @@
     "properties": {
       "NAME": "Early Neolithic of the Harran hills (Mendiktepe)",
       "NOTE": "mendiktepe",
-      "SOURCES": "Baird et al. 2025, Heritage Türkiye 15: 36–37"
+      "SOURCES": "Baird D. et al. 2025. Mendiktepe 2025. Heritage Türkiye 15: 36–37 — https://doi.org/10.18866/biaa2025.18"
     }
   },
   {
@@ -1753,7 +1753,7 @@
     "properties": {
       "NAME": "Foragers of Rote (Lesser Sundas)",
       "NOTE": "rote-10000",
-      "SOURCES": "Mahirta 2009, IPPA Bulletin 29: 101–108"
+      "SOURCES": "Mahirta 2009. Stone technology and the chronology of human occupation on Rote, Sawu and Timor, Nusa Tenggara Timur, Indonesia. Bulletin of the Indo-Pacific Prehistory Association 29: 101–108 — https://journals.lib.washington.edu/index.php/BIPPA/article/view/9483/8470"
     }
   },
   {
@@ -1828,7 +1828,7 @@
       "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "vanimo-coast-10000",
-      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+      "SOURCES": "O'Connor S., Barham A., Aplin K., Dobney K., Fairbairn A., Richards M. 2011. The power of paradigms: examining the evidential basis for early to mid-Holocene pigs and pottery in Melanesia. Journal of Pacific Archaeology 2(2): 1–25 — https://pacificarchaeology.org/index.php/journal/article/view/56"
     }
   },
   {
@@ -1844,7 +1844,7 @@
       "AREA": "Foragers of Waigeo (Mololo Cave)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "waigeo-10000",
-      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+      "SOURCES": "Gaffney D. et al. 2024. Human dispersal and plant processing in the Pacific 55 000–50 000 years ago. Antiquity 98(400): 885–904 (supplementary table S12) — https://doi.org/10.15184/aqy.2024.83 | Gaffney D., Tanudirjo D., Djami E., Macap A., Russell T. 2023. An Archaeology of Waigeo, Raja Ampat Islands, West Papua. University of Otago Working Papers in Anthropology 8 — https://hdl.handle.net/10523/43112"
     }
   },
   {
@@ -4445,10 +4445,7 @@
     "properties": {
       "NAME": "Serra Talhada phase (Serra da Capivara)",
       "NOTE": "serra-talhada-5000",
-      "SOURCES": [
-        "https://doi.org/10.24885/sab.v32i2.698",
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://doi.org/10.24885/sab.v32i2.698 | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -4462,10 +4459,7 @@
     "properties": {
       "NAME": "Foragers of Toca da Esperança (Central, Bahia)",
       "NOTE": "toca-da-esperanca",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7",
-        "https://doi.org/10.1016/j.yqres.2005.08.002"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
     }
   },
   {
@@ -4536,10 +4530,7 @@
     "properties": {
       "NAME": "Foragers of Santa Elina rockshelter",
       "NOTE": "santa-elina-5000",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7",
-        "https://doi.org/10.1016/j.yqres.2005.08.002"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
     }
   },
   {
@@ -5334,7 +5325,7 @@
       "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "vanimo-coast-8000",
-      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+      "SOURCES": "O'Connor S., Barham A., Aplin K., Dobney K., Fairbairn A., Richards M. 2011. The power of paradigms: examining the evidential basis for early to mid-Holocene pigs and pottery in Melanesia. Journal of Pacific Archaeology 2(2): 1–25 — https://pacificarchaeology.org/index.php/journal/article/view/56"
     }
   },
   {
@@ -5350,7 +5341,7 @@
       "AREA": "Foragers of Waigeo (Mololo Cave)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "waigeo-8000",
-      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+      "SOURCES": "Gaffney D. et al. 2024. Human dispersal and plant processing in the Pacific 55 000–50 000 years ago. Antiquity 98(400): 885–904 (supplementary table S12) — https://doi.org/10.15184/aqy.2024.83 | Gaffney D., Tanudirjo D., Djami E., Macap A., Russell T. 2023. An Archaeology of Waigeo, Raja Ampat Islands, West Papua. University of Otago Working Papers in Anthropology 8 — https://hdl.handle.net/10523/43112"
     }
   },
   {
@@ -5364,7 +5355,7 @@
     "properties": {
       "NAME": "Early Holocene sedentary foragers of Lycia (Girmeler)",
       "NOTE": "girmeler-8000",
-      "SOURCES": "Takaoğlu et al. 2014, Documenta Praehistorica 41: 111–118"
+      "SOURCES": "Takaoğlu T., Korkut T., Erdoğu B., Işın G. 2014. Archaeological evidence for 9th and 8th millennia BC at Girmeler Cave near Tlos in SW Turkey. Documenta Praehistorica 41: 111–118 — https://doi.org/10.4312/dp.41.6"
     }
   },
   {
@@ -5733,7 +5724,7 @@
       "AREA": "Levant and Upper Mesopotamia",
       "GROUP": "Pre-Pottery Neolithic B",
       "NOTE": "ppnb-8000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Pre-Pottery_Neolithic_B | https://www.nature.com/articles/s41597-022-01118-7 | Kodaş 2019, Neo-Lithics 19"
+      "SOURCES": "https://en.wikipedia.org/wiki/Pre-Pottery_Neolithic_B | https://www.nature.com/articles/s41597-022-01118-7 | Kodaş E. 2019. A new Aceramic Neolithic site in the Upper Tigris valley: preliminary results of Boncuklu Tarla. Neo-Lithics 19: 3–15 — https://www.exoriente.org/repository/NEO-LITHICS/e_NEO-LITHICS_2019_Kodas.pdf"
     }
   },
   {
@@ -5874,7 +5865,7 @@
     "properties": {
       "NAME": "Nejd Leptolithic (Dhofar)",
       "NOTE": "nejd-leptolithic-8000",
-      "SOURCES": "https://ro.uow.edu.au/smhpapers/3187 | https://antiquity.ac.uk/projgall/rose341 | Cremaschi et al. 2015, Quaternary International 382: 264–276"
+      "SOURCES": "https://ro.uow.edu.au/smhpapers/3187 | https://antiquity.ac.uk/projgall/rose341 | Cremaschi M. et al. 2015. Early–Middle Holocene environmental changes and pre-Neolithic human occupations as recorded in the cavities of Jebel Qara (Dhofar, southern Sultanate of Oman). Quaternary International 382: 264–276 — https://doi.org/10.1016/j.quaint.2014.12.058"
     }
   },
   {
@@ -5954,7 +5945,7 @@
   },
   {
     "id": "m8-ak-tangi",
-    "why": "Map 8000, item 3-364 (a) (owner 12.12.2026): card of the group as before. Applied 13.12.2026 (stage 70).",
+    "why": "Map 8000, item 3-364 (a) (owner 12.12.2026): card of the group as before. Applied 13.12.2026 (stage 70). Item 3-365 (owner 13.12.2026): own card ak-tangi-8000, source with DOI. Applied 13.12.2026 (stage 72).",
     "years": [
       -8000
     ],
@@ -5964,8 +5955,8 @@
       "NAME": "Obishir culture",
       "AREA": "Turkestan range (Ak-Tangi)",
       "GROUP": "Obishir culture",
-      "NOTE": "obishir-8000",
-      "SOURCES": "Shnaider et al. 2024"
+      "NOTE": "ak-tangi-8000",
+      "SOURCES": "Shnaider S.V. et al. 2024. Results of re-examination of the Neolithic materials from the Ak-Tangi site (northern Tajikistan). Vestnik arkheologii, antropologii i etnografii 3(66): 5–15 — https://doi.org/10.20874/2071-0437-2024-66-3-1"
     }
   },
   {
@@ -6551,7 +6542,7 @@
     "properties": {
       "NAME": "Foragers of the Peñablanca caves (Luzon)",
       "NOTE": "penablanca-8000",
-      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93 | http://hdl.handle.net/10125/16964"
+      "SOURCES": "Mijares A.S.B. 2005. The archaeology of Peñablanca cave sites, northern Luzon, Philippines. Journal of Austronesian Studies 1(2): 65–93 | http://hdl.handle.net/10125/16964"
     }
   },
   {
@@ -6593,7 +6584,7 @@
     "properties": {
       "NAME": "Foragers of the Peñablanca caves (Luzon)",
       "NOTE": "penablanca-6000",
-      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93"
+      "SOURCES": "Mijares A.S.B. 2005. The archaeology of Peñablanca cave sites, northern Luzon, Philippines. Journal of Austronesian Studies 1(2): 65–93"
     }
   },
   {
@@ -6607,7 +6598,7 @@
     "properties": {
       "NAME": "Foragers of the Peñablanca caves (Luzon)",
       "NOTE": "penablanca-5000",
-      "SOURCES": "Mijares 2005, Journal of Austronesian Studies 1(2): 65–93"
+      "SOURCES": "Mijares A.S.B. 2005. The archaeology of Peñablanca cave sites, northern Luzon, Philippines. Journal of Austronesian Studies 1(2): 65–93"
     }
   },
   {
@@ -7418,9 +7409,7 @@
     "properties": {
       "NAME": "Foragers of central Baja California (Cedros, Bahía de los Ángeles, Sierra de San Francisco)",
       "NOTE": "central-baja-5000",
-      "SOURCES": [
-        "https://sandiegoarchaeology.org/baja-and-california/archaeological-radiocarbon-dates/"
-      ]
+      "SOURCES": "https://sandiegoarchaeology.org/baja-and-california/archaeological-radiocarbon-dates/"
     }
   },
   {
@@ -7670,11 +7659,7 @@
       "NAME": "Sambaqui shell-mound builders",
       "AREA": "North of Espírito Santo (Suruacá)",
       "NOTE": "sambaqui-5000",
-      "SOURCES": [
-        "https://doi.org/10.24885/sab.v36i2.1105",
-        "https://doi.org/10.1590/1981.81222018000300006",
-        "https://doi.org/10.3390/land10070757"
-      ]
+      "SOURCES": "https://doi.org/10.24885/sab.v36i2.1105 | https://doi.org/10.1590/1981.81222018000300006 | https://doi.org/10.3390/land10070757"
     }
   },
   {
@@ -7689,11 +7674,7 @@
       "NAME": "Sambaqui shell-mound builders",
       "AREA": "Paranaguá bay (Ramal, Porto Maurício)",
       "NOTE": "sambaqui-5000",
-      "SOURCES": [
-        "https://doi.org/10.24885/sab.v36i2.1105",
-        "https://doi.org/10.1590/1981.81222018000300006",
-        "https://doi.org/10.3390/land10070757"
-      ]
+      "SOURCES": "https://doi.org/10.24885/sab.v36i2.1105 | https://doi.org/10.1590/1981.81222018000300006 | https://doi.org/10.3390/land10070757"
     }
   },
   {
@@ -7708,11 +7689,7 @@
       "NAME": "Sambaqui shell-mound builders",
       "AREA": "Santa Marta lagoon (Rio Caipora)",
       "NOTE": "sambaqui-5000",
-      "SOURCES": [
-        "https://doi.org/10.24885/sab.v36i2.1105",
-        "https://doi.org/10.1590/1981.81222018000300006",
-        "https://doi.org/10.3390/land10070757"
-      ]
+      "SOURCES": "https://doi.org/10.24885/sab.v36i2.1105 | https://doi.org/10.1590/1981.81222018000300006 | https://doi.org/10.3390/land10070757"
     }
   },
   {
@@ -8546,7 +8523,7 @@
     "properties": {
       "NAME": "Shulaveri–Shomutepe culture",
       "NOTE": "shulaveri-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Shulaveri%E2%80%93Shomu_culture | https://en.wikipedia.org/wiki/Arukhlo | https://www.nature.com/articles/s41597-022-01118-7 | Varoutsikos et al. 2017"
+      "SOURCES": "https://en.wikipedia.org/wiki/Shulaveri%E2%80%93Shomu_culture | https://en.wikipedia.org/wiki/Arukhlo | https://www.nature.com/articles/s41597-022-01118-7 | Varoutsikos B. et al. 2017. From the Mesolithic to the Chalcolithic in the South Caucasus: new data from the Bavra Ablari rock shelter. In: Batmaz A. et al. (eds), Context and Connection: Essays on the Archaeology of the Ancient Near East in Honour of Antonio Sagona. Leuven: Peeters — https://archive-ouverte.unige.ch/unige:91771"
     }
   },
   {
@@ -8574,7 +8551,7 @@
     "properties": {
       "NAME": "Kültepe culture (Nakhchivan)",
       "NOTE": "kultepe-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%BClt%C9%99p%C9%99 | Bakhshaliev 2016, Rossiiskaya Arkheologiya 2016(3): 152–155"
+      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%BClt%C9%99p%C9%99 | Bakhshaliev V.B. 2016. The new data on the Kültepe I settlement in Nakhchyvan. Rossiiskaya Arkheologiya 2016(3): 152–155 — https://archaeolog.ru/media/books_sov_archaeology/RA_2016_3.pdf"
     }
   },
   {
@@ -8939,7 +8916,7 @@
       "AREA": "Foragers of the Vanimo coast (Lachitu, Watinglo)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "vanimo-coast-6000",
-      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+      "SOURCES": "O'Connor S., Barham A., Aplin K., Dobney K., Fairbairn A., Richards M. 2011. The power of paradigms: examining the evidential basis for early to mid-Holocene pigs and pottery in Melanesia. Journal of Pacific Archaeology 2(2): 1–25 — https://pacificarchaeology.org/index.php/journal/article/view/56"
     }
   },
   {
@@ -8955,7 +8932,7 @@
       "AREA": "Foragers of Waigeo (Mololo Cave)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "waigeo-6000",
-      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+      "SOURCES": "Gaffney D. et al. 2024. Human dispersal and plant processing in the Pacific 55 000–50 000 years ago. Antiquity 98(400): 885–904 (supplementary table S12) — https://doi.org/10.15184/aqy.2024.83 | Gaffney D., Tanudirjo D., Djami E., Macap A., Russell T. 2023. An Archaeology of Waigeo, Raja Ampat Islands, West Papua. University of Otago Working Papers in Anthropology 8 — https://hdl.handle.net/10523/43112"
     }
   },
   {
@@ -8969,7 +8946,7 @@
     "properties": {
       "NAME": "Pottery Neolithic of Faynan (Wadi Fidan 61)",
       "NOTE": "faynan-pn-6000",
-      "SOURCES": "Burton et al. 2021, Journal of Archaeological Science: Reports 38: 103029"
+      "SOURCES": "Burton M.M. et al. 2021. Ceramic technology at Wadi Fidan 61, an early Pottery Neolithic site (ca. 6500 B.C.E.) in the Faynan region of southern Jordan. Journal of Archaeological Science: Reports 38: 103029 — https://doi.org/10.1016/j.jasrep.2021.103029"
     }
   },
   {
@@ -8983,7 +8960,7 @@
     "properties": {
       "NAME": "Late Mesolithic and Early Neolithic of North Ossetia (Cmi)",
       "NOTE": "cmi-6000",
-      "SOURCES": "Leonova 2019, Rossiiskaya Arkheologiya 2019(4): 43–53 | Rostunov, Ljachov, Reinhold 2009, Archäologische Mitteilungen aus Iran und Turan 41: 47–74"
+      "SOURCES": "Леонова Е.В. 2019. Ещё раз о неолите Северного Кавказа. Российская археология 2019(4): 43–53 — https://archaeolog.ru/media/books_sov_archaeology/RA_2019_4.pdf | Rostunov V.L., Ljachov S., Reinhold S. 2009. Cmi — eine Freilandfundstelle des Spätmesolithikums und Frühneolithikums in Nordossetien. Archäologische Mitteilungen aus Iran und Turan 41: 47–74"
     }
   },
   {
@@ -8997,7 +8974,7 @@
     "properties": {
       "NAME": "Neolithic of the north-western Caucasus (Mezmaiskaya Cave)",
       "NOTE": "mezmai-neolithic-6000",
-      "SOURCES": "Golovanova et al. 2016, Rossiiskaya Arkheologiya 2016(3): 5–19"
+      "SOURCES": "Golovanova L.V. et al. 2016. The new data on the Neolithic of the North-West Caucasus from the Mezmaiskaia cave. Rossiiskaya Arkheologiya 2016(3): 5–19 — https://archaeolog.ru/media/books_sov_archaeology/RA_2016_3.pdf"
     }
   },
   {
@@ -9045,7 +9022,7 @@
       "AREA": "Foragers of the Vanimo coast (Lachitu, Taora, Watinglo)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "vanimo-coast-5000",
-      "SOURCES": "O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+      "SOURCES": "O'Connor S., Barham A., Aplin K., Dobney K., Fairbairn A., Richards M. 2011. The power of paradigms: examining the evidential basis for early to mid-Holocene pigs and pottery in Melanesia. Journal of Pacific Archaeology 2(2): 1–25 — https://pacificarchaeology.org/index.php/journal/article/view/56"
     }
   },
   {
@@ -9061,7 +9038,7 @@
       "AREA": "Foragers of the Sepik–Ramu inland sea shore (Akari, Dongan)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "sepik-ramu-shore-5000",
-      "SOURCES": "Swadling 1997, World Archaeology 29(1): 1–14 | Spriggs 2003 | O'Connor et al. 2011, Journal of Pacific Archaeology 2(2)"
+      "SOURCES": "Swadling P. 1997. Changing shorelines and cultural orientations in the Sepik-Ramu, Papua New Guinea: implications for Pacific prehistory. World Archaeology 29(1): 1–14 — https://doi.org/10.1080/00438243.1997.9980360 | Spriggs M. 2003. Chronology of the Neolithic transition in Island Southeast Asia and the western Pacific: a view from 2003. The Review of Archaeology 24(2): 57–80 | O'Connor S., Barham A., Aplin K., Dobney K., Fairbairn A., Richards M. 2011. The power of paradigms: examining the evidential basis for early to mid-Holocene pigs and pottery in Melanesia. Journal of Pacific Archaeology 2(2): 1–25 — https://pacificarchaeology.org/index.php/journal/article/view/56"
     }
   },
   {
@@ -9077,7 +9054,7 @@
       "AREA": "Foragers of Waigeo (Mololo Cave)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "waigeo-5000",
-      "SOURCES": "Gaffney et al. 2024, Antiquity (supplementary table S12) | Gaffney et al. 2023"
+      "SOURCES": "Gaffney D. et al. 2024. Human dispersal and plant processing in the Pacific 55 000–50 000 years ago. Antiquity 98(400): 885–904 (supplementary table S12) — https://doi.org/10.15184/aqy.2024.83 | Gaffney D., Tanudirjo D., Djami E., Macap A., Russell T. 2023. An Archaeology of Waigeo, Raja Ampat Islands, West Papua. University of Otago Working Papers in Anthropology 8 — https://hdl.handle.net/10523/43112"
     }
   },
   {
@@ -9093,7 +9070,7 @@
       "AREA": "Foragers of Aru",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "aru-5000",
-      "SOURCES": "O'Connor et al. 2006, Terra Australis 22, ch. 7"
+      "SOURCES": "O'Connor S., Aplin K., Pasveer J., Hope G. 2006. Liang Nabulei Lisa: a Late Pleistocene and Holocene sequence from the Aru Islands. In: O'Connor S., Spriggs M., Veth P. (eds), The Archaeology of the Aru Islands, Eastern Indonesia. Terra Australis 22, ch. 7 — https://doi.org/10.22459/TA22.2007"
     }
   },
   {
@@ -9123,7 +9100,7 @@
       "AREA": "Foragers of Manus",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "manus-5000",
-      "SOURCES": "https://doi.org/10.1098/rstb.2020.0495 | Spriggs 2003"
+      "SOURCES": "https://doi.org/10.1098/rstb.2020.0495 | Spriggs M. 2003. Chronology of the Neolithic transition in Island Southeast Asia and the western Pacific: a view from 2003. The Review of Archaeology 24(2): 57–80"
     }
   },
   {
@@ -9155,7 +9132,7 @@
       "AREA": "Foragers of inland West New Britain (Yombon)",
       "GROUP": "Sahul — New Guinea",
       "NOTE": "west-new-britain-5000",
-      "SOURCES": "Pavlides 2006, in: Lilley (ed.), Archaeology of Oceania | Pavlides 2004 | Spriggs 2003"
+      "SOURCES": "Pavlides C. 2006. Life before Lapita: new developments in Melanesia's long-term history. In: Lilley I. (ed.), Archaeology of Oceania: Australia and the Pacific Islands. Oxford: Blackwell: 205–227 | Pavlides C. 2004. From Misisil Cave to Eliva Hamlet: rediscovering the Pleistocene in interior West New Britain. Records of the Australian Museum, Supplement 29: 97–108 — https://doi.org/10.3853/j.0812-7387.29.2004.1406 | Spriggs M. 2003. Chronology of the Neolithic transition in Island Southeast Asia and the western Pacific: a view from 2003. The Review of Archaeology 24(2): 57–80"
     }
   },
   {
@@ -9169,7 +9146,7 @@
     "properties": {
       "NAME": "Transitional Chalcolithic of the Central Plateau (Cheshmeh-Ali, Zagheh, Sialk II)",
       "NOTE": "central-plateau-tc-5000",
-      "SOURCES": "Pollard et al. 2013 | Hessari et al. 2024, Journal of Neolithic Archaeology 26"
+      "SOURCES": "Pollard A.M. et al. 2013 [2015]. A new radiocarbon chronology for the North Central Plateau of Iran from the Late Neolithic to the Iron Age. Archäologische Mitteilungen aus Iran und Turan 45: 27–50 | Hessari M., Bernbeck R., Rol N., Pollock S., Wolff-Heger L. 2024. Tappeh Moeinabad. A Late Neolithic site in the Varamin Plain, Iran. Journal of Neolithic Archaeology 26: 1–29 — https://www.jna.uni-kiel.de/index.php/jna/article/view/1245"
     }
   },
   {
@@ -9183,7 +9160,7 @@
     "properties": {
       "NAME": "Aceramic Neolithic of Mehrgarh (Period I)",
       "NOTE": "mehrgarh-i-5000",
-      "SOURCES": "Mutin et al. 2025, Scientific Reports 15: 11345"
+      "SOURCES": "Mutin B. et al. 2025. New radiocarbon dates of human tooth enamel reveal a late appearance of farming life in the Indus Valley. Scientific Reports 15: 11345 — https://doi.org/10.1038/s41598-025-92621-5"
     }
   },
   {
@@ -9197,7 +9174,7 @@
     "properties": {
       "NAME": "Early Timnian (herder-gatherers of the Negev)",
       "NOTE": "timnian-5000",
-      "SOURCES": "https://doi.org/10.1080/03344355.2018.1412059 | https://doi.org/10.1017/S0033822200014569 | https://www.nature.com/articles/s41597-022-01118-7 | Burton, Levy 2001"
+      "SOURCES": "https://doi.org/10.1080/03344355.2018.1412059 | https://doi.org/10.1017/S0033822200014569 | https://www.nature.com/articles/s41597-022-01118-7 | Burton M., Levy T.E. 2001. The Chalcolithic radiocarbon record and its use in southern Levantine archaeology. Radiocarbon 43(3) — https://doi.org/10.1017/S0033822200038510"
     }
   },
   {
@@ -9226,7 +9203,7 @@
       "NAME": "Wadi Rabah culture",
       "AREA": "Late Wadi Rabah and Early Chalcolithic of the Carmel coast and Galilee (Kfar Samir, Peqi'in)",
       "NOTE": "wadi-rabah-5000",
-      "SOURCES": "Banning 2007 | Segal et al. 1998"
+      "SOURCES": "Banning E.B. 2007. Wadi Rabah and related assemblages in the southern Levant: interpreting the radiocarbon evidence. Paléorient 33(1) | Segal D., Carmi I., Gal Z., Smithline H., Shalem D. 1998. Dating a Chalcolithic burial cave in Peqi'in, Upper Galilee, Israel. Radiocarbon 40(2): 707–712 — https://journals.uair.arizona.edu/index.php/radiocarbon/article/download/3746/3171"
     }
   },
   {
@@ -9241,7 +9218,7 @@
       "NAME": "Middle Chalcolithic of the Jordan Valley (Tsafian)",
       "AREA": "Tel Tsaf phase (Tel Tsaf, Abu Hamid, Tell esh-Shuna)",
       "NOTE": "tsafian-5000",
-      "SOURCES": "Banning 2007 | Rosenberg et al. 2025 | Karaucak 2023"
+      "SOURCES": "Banning E.B. 2007. Wadi Rabah and related assemblages in the southern Levant: interpreting the radiocarbon evidence. Paléorient 33(1) | Rosenberg D. et al. 2025. The characteristics of the earliest levels of Tel Tsaf and the onset of the Middle Chalcolithic period in the Jordan Valley, Israel. Jerusalem Journal of Archaeology 8: 1–40 — https://doi.org/10.52486/01.00008.1 | Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9256,7 +9233,7 @@
       "NAME": "Qatifian culture",
       "AREA": "Qatifian (Qatif Y-3, Givat Haparsa, 'Ain Waida')",
       "NOTE": "qatifian-5000",
-      "SOURCES": "Banning 2007 | Burton, Levy 2001"
+      "SOURCES": "Banning E.B. 2007. Wadi Rabah and related assemblages in the southern Levant: interpreting the radiocarbon evidence. Paléorient 33(1) | Burton M., Levy T.E. 2001. The Chalcolithic radiocarbon record and its use in southern Levantine archaeology. Radiocarbon 43(3) — https://doi.org/10.1017/S0033822200038510"
     }
   },
   {
@@ -9272,7 +9249,7 @@
       "AREA": "Amuq E and Cilicia (Tell Kurdu, Mersin XVI)",
       "GROUP": "Ubaid horizon",
       "NOTE": "ubaid-amuq-5000",
-      "SOURCES": "Karaucak 2023 | Badreshany 2016 | Edens, Yener 2000"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772 | Badreshany K. 2016. Lebanon's earliest potting traditions in regional context. Berytus 59: 5–42 — https://durham-repository.worktribe.com/OutputFile/1376877 | Edens C., Yener K.A. 2000. Investigations at Tell Kurdu. In: Yener K.A. et al., Tell Kurdu excavations 1999. Anatolica 26 — https://isac.uchicago.edu/research/projects/tell-kurdu-excavations"
     }
   },
   {
@@ -9288,7 +9265,7 @@
       "AREA": "Northern Ubaid (Tell Zeidan, Kosak Shamali, Tepe Gawra)",
       "GROUP": "Ubaid horizon",
       "NOTE": "ubaid-north-5000",
-      "SOURCES": "Karaucak 2023 | Campbell, Fletcher 2010 | Shimogama 2019"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772 | Campbell S., Fletcher A. 2010. Questioning the Halaf-Ubaid transition. In: Carter R.A., Philip G. (eds), Beyond the Ubaid. SAOC 63. Chicago: Oriental Institute — https://isac.uchicago.edu/sites/oi.uchicago.edu/files/uploads/shared/docs/saoc63.pdf | Shimogama K. 2019. The Chalcolithic ceramic sequence of Telul eth-Thalathat II, northern Iraq. In: Prince of the Orient: Ancient Near Eastern Studies in Memory of H.I.H. Prince Takahito Mikasa. Tokyo: Society for Near Eastern Studies in Japan: 1–19"
     }
   },
   {
@@ -9304,7 +9281,7 @@
       "AREA": "Southern Ubaid (Ubaid 3: Eridu, Ur, Tell el-'Oueili, Tell Abada)",
       "GROUP": "Ubaid horizon",
       "NOTE": "ubaid-south-5000",
-      "SOURCES": "Huot 1996 | Karaucak 2023"
+      "SOURCES": "Huot J.-L. (ed.) 1996. Oueili: travaux de 1987 et 1989. Paris: ERC | Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9320,7 +9297,7 @@
       "AREA": "Ubaid of Eastern Anatolia (Tülintepe, Değirmentepe)",
       "GROUP": "Ubaid horizon",
       "NOTE": "ubaid-east-anatolia-5000",
-      "SOURCES": "Karaucak 2023"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9334,7 +9311,7 @@
     "properties": {
       "NAME": "Middle Chalcolithic of Cappadocia (Köşk Höyük, Güvercinkayası)",
       "NOTE": "cappadocia-5000",
-      "SOURCES": "Karaucak 2023"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9348,7 +9325,7 @@
     "properties": {
       "NAME": "Middle Chalcolithic of North-Central Anatolia (Çadır Höyük)",
       "NOTE": "cadir-hoyuk-5000",
-      "SOURCES": "Karaucak 2023"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9362,7 +9339,7 @@
     "properties": {
       "NAME": "Middle Chalcolithic of Western Anatolia (Çine-Tepecik)",
       "NOTE": "cine-tepecik-5000",
-      "SOURCES": "Günel 2021 | Maltas, Günel 2024"
+      "SOURCES": "Günel S. 2021. Understanding the urbanization process in Çine-Tepecik's cultural development. Anatolian Research 24 — https://doi.org/10.26650/anar.2021.24.945531 | Maltas T., Günel S. 2024. Late Bronze Age crops from Çine-Tepecik, western Anatolia: insights into farming and political economy in the lands of Arzawa. Antiquity 98(401): 1236–1251 — https://doi.org/10.15184/aqy.2024.142"
     }
   },
   {
@@ -9377,7 +9354,7 @@
       "NAME": "Dalma culture",
       "AREA": "Dalma culture (Dalma Tepe, Nad Ali Beig)",
       "NOTE": "dalma-5000",
-      "SOURCES": "Bahranipoor 2023 | Yeganeh, Khanipour 2025 | Omrani, Karimifar 2015"
+      "SOURCES": "Bahranipoor H. 2023. New radiocarbon dates for the Middle Chalcolithic period of the Central Zagros, Iran. Radiocarbon 65(3): 591–616 — https://doi.org/10.1017/RDC.2023.41 | Jamshidi Yeganeh S., Khanipour M. 2025. Absolute chronology of the Dalma period in northwestern Iran: insights from the Belachak 3 site. Radiocarbon 67: 1289–1300 — https://doi.org/10.1017/RDC.2025.10142 | Abedi A., Omrani B., Karimifar A. 2015. Fifth and fourth millennium BC in north-western Iran: Dalma and Pisdeli revisited. Documenta Praehistorica 42 — https://doi.org/10.4312/dp.42.23"
     }
   },
   {
@@ -9391,7 +9368,7 @@
     "properties": {
       "NAME": "Early Chalcolithic of the Central Zagros (Shahnabad, J Ware)",
       "NOTE": "central-zagros-ec-5000",
-      "SOURCES": "Henrickson 1985 | Karaucak 2023"
+      "SOURCES": "Henrickson E.F. 1985. An updated chronology of the Early and Middle Chalcolithic of the Central Zagros Highlands, Western Iran. Iran 23: 63–108 | Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9405,7 +9382,7 @@
     "properties": {
       "NAME": "Middle Susiana and Deh Luran (Mehmeh — Bayat phases)",
       "NOTE": "susiana-5000",
-      "SOURCES": "Karaucak 2023 | Hole 1977 | Henrickson 1985"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772 | Hole F. 1977. Studies in the Archeological History of the Deh Luran Plain: The Excavation of Chagha Sefid. Memoirs of the Museum of Anthropology, University of Michigan 9 — https://commons.library.stonybrook.edu/amar/325 | Henrickson E.F. 1985. An updated chronology of the Early and Middle Chalcolithic of the Central Zagros Highlands, Western Iran. Iran 23: 63–108"
     }
   },
   {
@@ -9419,7 +9396,7 @@
     "properties": {
       "NAME": "Shamsabad phase (Bakun B1), Fars",
       "NOTE": "shamsabad-5000",
-      "SOURCES": "Weeks et al. 2006 | Nishiaki 2003 | Khanipour et al. 2021 | Karaucak 2023"
+      "SOURCES": "Weeks L. et al. 2006. The Neolithic settlement of highland SW Iran: new evidence from the Mamasani District. Iran 44: 1–31 — https://dash.harvard.edu/entities/publication/73120378-cc31-6bd4-e053-0100007fdf3b | Nishiaki Y. 2003. Prehistoric Pottery from the Marv Dasht Plain, Iran. University Museum, University of Tokyo, Material Reports 51 — https://umdb.um.u-tokyo.ac.jp/DKoukoga/Marv_Dasht_Plain/about.php | Khanipour M., Niknami K., Abe M. 2021. Challenges of the Fars Neolithic chronology: an appraisal. Radiocarbon 63(2): 693–712 — https://doi.org/10.1017/RDC.2020.113 | Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9433,7 +9410,7 @@
     "properties": {
       "NAME": "Tepe Yahya VII — Tal-i Iblis 0 (Kerman)",
       "NOTE": "yahya-iblis-5000",
-      "SOURCES": "Lamberg-Karlovsky, Beale 1986 | Karaucak 2023"
+      "SOURCES": "Lamberg-Karlovsky C.C., Beale T.W. 1986. Excavations at Tepe Yahya, Iran, 1967–1975: The Early Periods. American School of Prehistoric Research Bulletin 38 | Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772"
     }
   },
   {
@@ -9447,7 +9424,7 @@
     "properties": {
       "NAME": "Transitional Chalcolithic of North-Eastern Iran (Hotu, Pahlavan, Qaleh Khan)",
       "NOTE": "ne-iran-tc-5000",
-      "SOURCES": "Fazeli Nashli et al. 2024 | Garazhian et al. 2024"
+      "SOURCES": "Fazeli Nashli H. et al. 2024. Revisiting the archaeological stratigraphy of Hotu Cave, Iran: preliminary report of the 2021 excavation. Journal of Archaeological Studies 16(2): 5–49 — https://doi.org/10.22059/jarcs.2025.388982.143332 | Garazhian O. et al. 2024 (cited in: Fazeli Nashli H. et al. 2024, Journal of Archaeological Studies 16(2))"
     }
   },
   {
@@ -9461,7 +9438,7 @@
     "properties": {
       "NAME": "Neolithic of the Gulf coast with Ubaid pottery (Bahra 1, Dosariyah)",
       "NOTE": "gulf-ubaid-5000",
-      "SOURCES": "Smogorzewska 2025 | Potts 1990 | Drechsler 2018"
+      "SOURCES": "Smogorzewska A. 2025. The first pottery in the Arabian Gulf: origins, production and distribution. Antiquity 99(404): 303–318 — https://doi.org/10.15184/aqy.2025.13 | Potts D.T. 1990. The Arabian Gulf in Antiquity. Vol. I: From Prehistory to the Fall of the Achaemenid Empire. Oxford: Clarendon Press — https://academic.oup.com/book/47225 | Drechsler P. (ed.) 2018. Dosariyah: An Arabian Neolithic Coastal Community in the Central Gulf. British Foundation for the Study of Arabia Monographs 19. Oxford: Archaeopress"
     }
   },
   {
@@ -9475,7 +9452,7 @@
     "properties": {
       "NAME": "Neolithic of South-East Arabia — Arabian Bifacial Tradition (Jebel Faya, Dalma, Marawah)",
       "NOTE": "arabian-bifacial-5000",
-      "SOURCES": "Uerpmann et al. 2013 | Uerpmann, Potts, Uerpmann 2009 | Smogorzewska 2025"
+      "SOURCES": "Uerpmann H.-P., Uerpmann M., Kutterer A., Jasim S.A. 2013. The Neolithic period in the Central Region of the Emirate of Sharjah (UAE). Arabian Archaeology and Epigraphy 24(1): 102–108 — https://doi.org/10.1111/aae.12019 | Uerpmann H.-P., Potts D.T., Uerpmann M. 2009. Holocene (re-)occupation of Eastern Arabia. In: Petraglia M.D., Rose J.I. (eds), The Evolution of Human Populations in Arabia. Dordrecht: Springer — https://doi.org/10.1007/978-90-481-2719-1 | Smogorzewska A. 2025. The first pottery in the Arabian Gulf: origins, production and distribution. Antiquity 99(404): 303–318 — https://doi.org/10.15184/aqy.2025.13"
     }
   },
   {
@@ -9491,7 +9468,7 @@
       "AREA": "Oman coast (Suwayh, Ras al-Hamra)",
       "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
       "NOTE": "oman-coast-5000",
-      "SOURCES": "Charpentier 2008 | Charpentier et al. 2023 | Berger et al. 2013 | Biagi 1994"
+      "SOURCES": "Charpentier V. 2008. Hunter-gatherers of the 'empty quarter of the early Holocene' to the last Neolithic societies: chronology of the late prehistory of south-eastern Arabia (8000–3100 BC). Proceedings of the Seminar for Arabian Studies 38: 59–82 | Charpentier V., Maiorano M.P., Marchand G., Vosges J., Borgi F. 2023. Twelve years of the 'Arabian Seashores' project: how the extensive investigation of coastal Oman changed the paradigm of the Arabian Neolithic. Arabian Archaeology and Epigraphy 34(S1) — https://doi.org/10.1111/aae.12236 | Berger J.-F., Charpentier V., Crassard R., Martin C., Davtian G., López-Sáez J.A. 2013. The dynamics of mangrove ecosystems, changes in sea level and the strategies of Neolithic settlements along the coast of Oman (6000–3000 cal. BC). Journal of Archaeological Science 40(7): 3087–3104 — https://hal.archives-ouvertes.fr/hal-01828571 | Biagi P. 1994. A radiocarbon chronology for the aceramic shell-middens of coastal Oman. Arabian Archaeology and Epigraphy 5: 17–31 — https://iris.unive.it/handle/10278/19302"
     }
   },
   {
@@ -9505,7 +9482,7 @@
     "properties": {
       "NAME": "Neolithic herders of north-west Arabia (Jubbah, Sahout, mustatils)",
       "NOTE": "jubbah-5000",
-      "SOURCES": "Guagnin et al. 2017 | Groucutt et al. 2020 | Kennedy et al. 2023"
+      "SOURCES": "Guagnin M. et al. 2017. The Neolithic site of Jebel Oraf 2, northern Saudi Arabia: first report of a directly dated site with faunal remains. Archaeological Research in Asia — https://doi.org/10.1016/j.ara.2017.02.001 | Groucutt H.S. et al. 2020. Monumental landscapes of the Holocene humid period in Northern Arabia: the mustatil phenomenon. The Holocene 30(12): 1767–1779 — https://doi.org/10.1177/0959683620950449 | Kennedy M. et al. 2023. Cult, herding, and 'pilgrimage' in the Late Neolithic of north-west Arabia: excavations at a mustatil east of AlUla. PLoS ONE 18(3): e0281904 — https://doi.org/10.1371/journal.pone.0281904"
     }
   },
   {
@@ -9519,7 +9496,7 @@
     "properties": {
       "NAME": "Mangrove shell gatherers of the Las Bela coast (Lake Siranda, Daun Bay)",
       "NOTE": "las-bela-5000",
-      "SOURCES": "Biagi et al. 2013 | Berger et al. 2013"
+      "SOURCES": "Biagi P., Nisbet R., Girod A., Fantuzzi T. 2013. The Middle Holocene mangrove shellfish gatherers of Las Bela coast (Balochistan, Pakistan): new AMS dates from Lake Siranda shell middens. Antiquity 87(337), Project Gallery — https://iris.unive.it/handle/10278/38169 | Berger J.-F., Charpentier V., Crassard R., Martin C., Davtian G., López-Sáez J.A. 2013. The dynamics of mangrove ecosystems, changes in sea level and the strategies of Neolithic settlements along the coast of Oman (6000–3000 cal. BC). Journal of Archaeological Science 40(7): 3087–3104 — https://hal.archives-ouvertes.fr/hal-01828571"
     }
   },
   {
@@ -9533,7 +9510,7 @@
     "properties": {
       "NAME": "Mesolithic of Mewar (Bagor, phase I)",
       "NOTE": "bagor-i-5000",
-      "SOURCES": "Sosnowska 2010 | Chakrabarti 2006"
+      "SOURCES": "Sosnowska H. 2010. Outline of Mesolithic and beginnings of Neolithic in India. Analecta Archaeologica Ressoviensia 5: 95–139 — https://repozytorium.ur.edu.pl/handle/item/2888 | Chakrabarti D.K. 2009. India: An Archaeological History. Palaeolithic Beginnings to Early Historic Foundations. 2nd ed. Oxford University Press, ch. III — https://academic.oup.com/book/2139"
     }
   },
   {
@@ -9547,7 +9524,7 @@
     "properties": {
       "NAME": "Mesolithic of the Vindhyas (Bhimbetka)",
       "NOTE": "bhimbetka-5000",
-      "SOURCES": "Sosnowska 2010 | Chakrabarti 2006"
+      "SOURCES": "Sosnowska H. 2010. Outline of Mesolithic and beginnings of Neolithic in India. Analecta Archaeologica Ressoviensia 5: 95–139 — https://repozytorium.ur.edu.pl/handle/item/2888 | Chakrabarti D.K. 2009. India: An Archaeological History. Palaeolithic Beginnings to Early Historic Foundations. 2nd ed. Oxford University Press, ch. III — https://academic.oup.com/book/2139"
     }
   },
   {
@@ -9584,7 +9561,7 @@
       "NAME": "Kelteminar culture",
       "AREA": "Kyzylkum and the Amu Darya delta",
       "NOTE": "kelteminar-5000",
-      "SOURCES": "Vinogradov 1981 | Brunet 2014 | Khoshimov 2019"
+      "SOURCES": "Виноградов А.В. 1981. Древние охотники и рыболовы Среднеазиатского междуречья. Труды Хорезмской археолого-этнографической экспедиции XIII. М.: Наука | Брюне Ф. 2014. О новом исследовании неолитической кельтеминарской культуры (Узбекистан). В: Археология и история Центральной Азии в трудах французских учёных. Т. I. Самарканд: МИЦАИ: 38–62 | Khoshimov Kh. 2019. New data on the absolute chronology of Kelteminar culture based on the materials from the site of Ajakagytma. ISJ Theoretical & Applied Science 05(73): 111–117"
     }
   },
   {
@@ -9598,7 +9575,7 @@
     "properties": {
       "NAME": "Neolithic of the Eastern Caspian (Dzhebel cave)",
       "NOTE": "dzhebel-5000",
-      "SOURCES": "Shevnina, Logvin 2024 | Coolidge 2005"
+      "SOURCES": "Шевнина И.В., Логвин А.В. 2024. Неолит Торгая. Материалы и исследования по археологии Казахстана XXII. Алматы: Институт археологии им. А.Х. Маргулана | Coolidge J. 2005. Southern Turkmenistan in the Neolithic: A Petrographic Case Study. BAR International Series 1423 — https://doi.org/10.30861/9781841718620"
     }
   },
   {
@@ -9612,7 +9589,7 @@
     "properties": {
       "NAME": "Makhandzhar culture (Turgai trough and Ishim basin)",
       "NOTE": "makhandzhar-5000",
-      "SOURCES": "Shevnina, Logvin 2024"
+      "SOURCES": "Шевнина И.В., Логвин А.В. 2024. Неолит Торгая. Материалы и исследования по археологии Казахстана XXII. Алматы: Институт археологии им. А.Х. Маргулана"
     }
   },
   {
@@ -9626,7 +9603,7 @@
     "properties": {
       "NAME": "Hunter-gatherers of the Keriya valley (Yangchang)",
       "NOTE": "yangchang-5000",
-      "SOURCES": "Han et al. 2014"
+      "SOURCES": "Han W.X., Yu L.P., Lai Z.P., Madsen D., Yang S.L. 2014. The earliest well-dated archeological site in the hyper-arid Tarim Basin and its implications for prehistoric human migration and climatic change. Quaternary Research 82(1): 66–72 — https://doi.org/10.1016/j.yqres.2014.02.004"
     }
   },
   {
@@ -10433,7 +10410,7 @@
     "properties": {
       "NAME": "Dzhangar culture (north-western Caspian)",
       "NOTE": "dzhangar-6000",
-      "SOURCES": "Vybornov et al. 2017"
+      "SOURCES": "Vybornov A., Kulkova M., Andreev K., Nesterov E. 2017. Radiocarbon chronology of the Neolithic in the Povolzhye (Russian Eastern Europe). Documenta Praehistorica 44: 222–238 — https://doi.org/10.4312/dp.44.14"
     }
   },
   {
@@ -10713,7 +10690,7 @@
       "AREA": "Dhofar (Hailat Araka, Ad-Dahariz)",
       "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
       "NOTE": "dhofar-6000",
-      "SOURCES": "https://doi.org/10.1111/aae.12009 | https://doi.org/10.1371/journal.pone.0236314 | https://doi.org/10.1016/j.quaint.2015.02.053 | Charpentier et al. 2023"
+      "SOURCES": "https://doi.org/10.1111/aae.12009 | https://doi.org/10.1371/journal.pone.0236314 | https://doi.org/10.1016/j.quaint.2015.02.053 | Charpentier V., Maiorano M.P., Marchand G., Vosges J., Borgi F. 2023. Twelve years of the 'Arabian Seashores' project: how the extensive investigation of coastal Oman changed the paradigm of the Arabian Neolithic. Arabian Archaeology and Epigraphy 34(S1) — https://doi.org/10.1111/aae.12236"
     }
   },
   {
@@ -10761,7 +10738,7 @@
       "AREA": "Oman coast (Ruways, Wadi Wutayya)",
       "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
       "NOTE": "oman-coast-6000",
-      "SOURCES": "Charpentier 2008 | Berger et al. 2020 | Berger et al. 2013 | Biagi 1994"
+      "SOURCES": "Charpentier V. 2008. Hunter-gatherers of the 'empty quarter of the early Holocene' to the last Neolithic societies: chronology of the late prehistory of south-eastern Arabia (8000–3100 BC). Proceedings of the Seminar for Arabian Studies 38: 59–82 | Berger J.-F. et al. 2020. First contribution of the excavation and chronostratigraphic study of the Ruways 1 Neolithic shell midden (Oman). Arabian Archaeology and Epigraphy 31(1): 32–49 — https://doi.org/10.1111/aae.12144 | Berger J.-F., Charpentier V., Crassard R., Martin C., Davtian G., López-Sáez J.A. 2013. The dynamics of mangrove ecosystems, changes in sea level and the strategies of Neolithic settlements along the coast of Oman (6000–3000 cal. BC). Journal of Archaeological Science 40(7): 3087–3104 — https://hal.archives-ouvertes.fr/hal-01828571 | Biagi P. 1994. A radiocarbon chronology for the aceramic shell-middens of coastal Oman. Arabian Archaeology and Epigraphy 5: 17–31 — https://iris.unive.it/handle/10278/19302"
     }
   },
   {
@@ -10907,7 +10884,7 @@
     "properties": {
       "NAME": "Shell-mound foragers of the Yong River (Baozitou, Nabeizui)",
       "NOTE": "yongjiang-6000",
-      "SOURCES": "https://doi.org/10.1016/j.ara.2024.100502 | Deng et al. 2019"
+      "SOURCES": "https://doi.org/10.1016/j.ara.2024.100502 | Deng Z. et al. 2019. Food and ritual resources in hunter-gatherer societies: Canarium nuts in southern China and beyond. Antiquity 93(372): 1460–1478 — https://doi.org/10.15184/aqy.2019.173"
     }
   },
   {
@@ -10922,7 +10899,7 @@
       "NAME": "Shangshan culture",
       "AREA": "Late Shangshan (Huxi)",
       "NOTE": "huxi-6000",
-      "SOURCES": "Zuo et al. 2017, PNAS 114: 6486–6491 | Zheng et al. 2016, Sci. Rep. 6: 28136"
+      "SOURCES": "Zuo X. et al. 2017. Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene. PNAS 114(25): 6486–6491 — https://doi.org/10.1073/pnas.1704304114 | Zheng Y., Crawford G.W., Jiang L., Chen X. 2016. Rice domestication revealed by reduced shattering of archaeological rice from the Lower Yangtze valley. Scientific Reports 6: 28136 — https://doi.org/10.1038/srep28136"
     }
   },
   {
@@ -11649,10 +11626,7 @@
       "NAME": "Nesikep tradition (mid Fraser and Thompson)",
       "GROUP": "Nesikep tradition",
       "NOTE": "nesikep-5000",
-      "SOURCES": [
-        "https://princetonbcmuseum.com/wp-content/uploads/2025/01/Similkameen_archaeology_1993_2004.pdf",
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://princetonbcmuseum.com/wp-content/uploads/2025/01/Similkameen_archaeology_1993_2004.pdf | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -11728,7 +11702,7 @@
     "properties": {
       "NAME": "Early Archaic of the Colorado Plateau (Oshara tradition, Bajada phase)",
       "NOTE": "oshara-5000",
-      "SOURCES": "Irwin-Williams 1973, The Oshara Tradition: Origins of Anasazi Culture (ENMU Contributions in Anthropology 5(1)) | https://apps.dtic.mil/sti/citations/ADA277994 | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "Irwin-Williams C. 1973. The Oshara Tradition: Origins of Anasazi Culture. Eastern New Mexico University Contributions in Anthropology 5(1) | https://apps.dtic.mil/sti/citations/ADA277994 | https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Early Archaic of the Colorado Plateau"
     }
   },
@@ -11743,7 +11717,7 @@
     "properties": {
       "NAME": "Early Archaic of southern Arizona",
       "NOTE": "s-arizona-early-archaic-5000",
-      "SOURCES": "WestLand 2024, City of Phoenix Updated General Historic Properties Treatment Plan"
+      "SOURCES": "WestLand Engineering & Environmental Services 2024. Updated General Historic Properties Treatment Plan for the City of Phoenix, Maricopa County, Arizona — https://www.phoenix.gov/content/dam/phoenix/artssite/documents/archaeology/cop-general-hptp_08-13-24.pdf"
     }
   },
   {
@@ -11757,7 +11731,7 @@
     "properties": {
       "NAME": "Early Archaic of southern Arizona",
       "NOTE": "s-arizona-early-archaic-6000",
-      "SOURCES": "WestLand 2024, City of Phoenix Updated General Historic Properties Treatment Plan | https://open.uapress.arizona.edu (Waters 1986)"
+      "SOURCES": "WestLand Engineering & Environmental Services 2024. Updated General Historic Properties Treatment Plan for the City of Phoenix, Maricopa County, Arizona — https://www.phoenix.gov/content/dam/phoenix/artssite/documents/archaeology/cop-general-hptp_08-13-24.pdf | Waters M.R. 1986. The Geoarchaeology of Whitewater Draw, Arizona. Anthropological Papers of the University of Arizona 45 — https://library.oapen.org/handle/20.500.12657/92843"
     }
   },
   {
@@ -11814,9 +11788,7 @@
     "properties": {
       "NAME": "Early Archaic of the Sierra Nevada (Trans-Sierra phase)",
       "NOTE": "trans-sierra-5000",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -11831,10 +11803,7 @@
       "NAME": "Nesikep tradition (mid Fraser, Thompson and Similkameen)",
       "GROUP": "Nesikep tradition",
       "NOTE": "nesikep-6000",
-      "SOURCES": [
-        "https://princetonbcmuseum.com/wp-content/uploads/2025/01/Similkameen_archaeology_1993_2004.pdf",
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://princetonbcmuseum.com/wp-content/uploads/2025/01/Similkameen_archaeology_1993_2004.pdf | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -11876,10 +11845,7 @@
     "properties": {
       "NAME": "Northern Plano (Acasta Lake complex)",
       "NOTE": "acasta-lake",
-      "SOURCES": [
-        "https://www.canadianarchaeology.ca/",
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://www.canadianarchaeology.ca/ | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -12202,7 +12168,7 @@
     "properties": {
       "NAME": "Archaic of Texas and northeastern Mexico",
       "NOTE": "coahuila-5000",
-      "SOURCES": "Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)",
+      "SOURCES": "Felstead N.J. et al. 2014. Holocene-aged human footprints from the Cuatrociénegas Basin, NE Mexico. Journal of Archaeological Science 42: 250–259 — https://doi.org/10.1016/j.jas.2013.11.010",
       "AREA": "Coahuila (Coahuila complex, Cuatro Ciénegas)"
     }
   },
@@ -12217,7 +12183,7 @@
     "properties": {
       "NAME": "Archaic of Texas and northeastern Mexico",
       "NOTE": "tamaulipas-5000",
-      "SOURCES": "Hanselka 2011, Prehistoric Plant Procurement, Food Production, and Land Use in Southwestern Tamaulipas, Mexico (PhD, Washington University)",
+      "SOURCES": "Hanselka J.K. 2011. Prehistoric Plant Procurement, Food Production, and Land Use in Southwestern Tamaulipas, Mexico. PhD dissertation, Washington University in St. Louis — https://openscholarship.wustl.edu/etd/584",
       "AREA": "Tamaulipas sierras (Nogales phase, end of Infiernillo)"
     }
   },
@@ -12232,7 +12198,7 @@
     "properties": {
       "NAME": "Chantuto A phase (Cerro de las Conchas)",
       "NOTE": "chantuto-a-5000",
-      "SOURCES": "Voorhies, Kennett, Jones, Wake 2002, A Middle Archaic Archaeological Site on the West Coast of Mexico (Latin American Antiquity 13)"
+      "SOURCES": "Voorhies B., Kennett D.J., Jones J.G., Wake T.A. 2002. A Middle Archaic archaeological site on the west coast of Mexico. Latin American Antiquity 13(2): 179–200 — https://doi.org/10.2307/971913"
     }
   },
   {
@@ -12246,7 +12212,7 @@
     "properties": {
       "NAME": "Late preceramic of central Panama",
       "NOTE": "panama-late-preceramic-5000",
-      "SOURCES": "Dickau, Ranere, Cooke 2007, Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama (PNAS 104)"
+      "SOURCES": "Dickau R., Ranere A.J., Cooke R.G. 2007. Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama. PNAS 104(9): 3651–3656 — https://doi.org/10.1073/pnas.0611605104"
     }
   },
   {
@@ -12260,7 +12226,7 @@
     "properties": {
       "NAME": "Talamanca phase (Chiriquí)",
       "NOTE": "talamanca-chiriqui-5000",
-      "SOURCES": "Dickau, Ranere, Cooke 2007, Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama (PNAS 104)"
+      "SOURCES": "Dickau R., Ranere A.J., Cooke R.G. 2007. Starch grain evidence for the preceramic dispersals of maize and root crops into tropical dry and humid forests of Panama. PNAS 104(9): 3651–3656 — https://doi.org/10.1073/pnas.0611605104"
     }
   },
   {
@@ -12274,7 +12240,7 @@
     "properties": {
       "NAME": "Early Plains Archaic (Logan Creek – Mummy Cave complex)",
       "NOTE": "plains-archaic-5000",
-      "SOURCES": "Gregg 1985, An Overview of the Prehistory of Western and Central North Dakota (BLM Cultural Resources Series 1) | https://ara-arch.org (Hofman et al. 1989) | https://www.nature.com/articles/s41597-022-01118-7 | Buhta, Anfinson, Grimm, Hannus 2017, Minnesota's Archaic Tradition (Augustana University, Archeological Contract Series 292): https://mn.gov/admin/assets/MN%20Archaic%20Final-web_tcm36-334428.pdf"
+      "SOURCES": "Gregg M.L. 1985. An Overview of the Prehistory of Western and Central North Dakota. BLM Cultural Resources Series 1. Billings: Bureau of Land Management | Hofman J.L. et al. 1989. From Clovis to Comanchero: Archeological Overview of the Southern Great Plains. Arkansas Archeological Survey Research Series 35 — https://core.tdar.org/document/272401 | https://www.nature.com/articles/s41597-022-01118-7 | Buhta A.A., Anfinson S.F., Grimm, Hannus L.A. 2017. Minnesota's Archaic Tradition. Augustana University, Archeological Contract Series 292 — https://mn.gov/admin/assets/MN%20Archaic%20Final-web_tcm36-334428.pdf"
     }
   },
   {
@@ -12288,7 +12254,7 @@
     "properties": {
       "NAME": "Early Archaic of the Wyoming Basin (Opal phase)",
       "NOTE": "wyoming-basin-opal-5000",
-      "SOURCES": "Class I Cultural Resource Overview 2007 (Argonne National Laboratory)"
+      "SOURCES": "Argonne National Laboratory 2007. Class I cultural resource overview for oil shale and tar sands areas in Colorado, Utah and Wyoming — https://www.osti.gov/biblio/925386"
     }
   },
   {
@@ -12302,7 +12268,7 @@
     "properties": {
       "NAME": "Early Archaic of the Wyoming Basin (Great Divide phase)",
       "NOTE": "wyoming-basin-great-divide-6000",
-      "SOURCES": "Class I Cultural Resource Overview 2007 (Argonne National Laboratory)"
+      "SOURCES": "Argonne National Laboratory 2007. Class I cultural resource overview for oil shale and tar sands areas in Colorado, Utah and Wyoming — https://www.osti.gov/biblio/925386"
     }
   },
   {
@@ -12464,10 +12430,7 @@
     "properties": {
       "NAME": "Early Shield Archaic (upper Thelon River)",
       "NOTE": "shield-archaic-5000",
-      "SOURCES": [
-        "https://carleton.ca/rangifercentral/barrenlands-prehistory/ancestral-cultures/shield-archaic/",
-        "https://www.nature.com/articles/s41597-022-01118-7"
-      ]
+      "SOURCES": "https://carleton.ca/rangifercentral/barrenlands-prehistory/ancestral-cultures/shield-archaic/ | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -13173,10 +13136,7 @@
     "properties": {
       "NAME": "Serranópolis phase (southwest Goiás)",
       "NOTE": "serranopolis-5000",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7",
-        "https://doi.org/10.1016/j.yqres.2005.08.002"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
     }
   },
   {
@@ -13204,10 +13164,7 @@
     "properties": {
       "NAME": "Foragers of central Minas Gerais",
       "NOTE": "central-minas-5000",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7",
-        "https://doi.org/10.1016/j.yqres.2005.08.002"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
     }
   },
   {
@@ -13349,10 +13306,7 @@
     "properties": {
       "NAME": "Foragers of the Serra dos Carajás caves (Gruta do Gavião, Pequiá)",
       "NOTE": "carajas-5000",
-      "SOURCES": [
-        "https://www.nature.com/articles/s41597-022-01118-7",
-        "https://doi.org/10.1016/j.yqres.2005.08.002"
-      ]
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
     }
   },
   {

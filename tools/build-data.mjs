@@ -88,7 +88,7 @@ const ONLY = (() => {
 // PARTOF           — larger cultural area it belongs to
 // BORDERPRECISION  — 1 approximate, 2 moderately precise, 3 legally defined
 // NOTE             — (our zones) key of an explanatory note, text in translations/notes/<lang>.json
-// SOURCES          — (our zones) links to sources, separated by " | "
+// SOURCES          — (our zones) sources, separated by " | ": "text — url", "text" or "url" (src/infopanel.js)
 // KIND             — (our zones) "uninhabited" for land nobody had reached yet
 // GROUP            — (our zones) colour group: zones with the same GROUP share one colour; not shown in the card
 // AREA             — (our zones) name of one area inside a group of areas: NAME is then the

@@ -67,21 +67,27 @@ export function createInfoPanel(el, { onClose }) {
       para.textContent = text;
       body.appendChild(para);
     }
-    const sources = String(p.SOURCES || '').split('|').map(x => x.trim()).filter(Boolean);
+    const sources = sourceList(p.SOURCES);
     if (!sources.length) return;
     const h = document.createElement('p');
     h.className = 'info-sources-title';
     h.textContent = t('sources');
     const ul = document.createElement('ul');
     ul.className = 'info-sources';
-    for (const url of sources) {
+    for (const { text, url } of sources) {
       const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = sourceLabel(url);
-      li.appendChild(a);
+      if (url) {
+        // A source with an address: a link, labelled with its text if it has one
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = text || sourceLabel(url);
+        li.appendChild(a);
+      } else {
+        // A source without an address (author, year, title): plain text, never a link
+        li.textContent = text;
+      }
       ul.appendChild(li);
     }
     body.append(h, ul);
@@ -158,6 +164,22 @@ export function createInfoPanel(el, { onClose }) {
     link.href = wikiUrl(name);
     link.lang = hasTranslatedName(name) ? getLanguage() : 'en';
     el.hidden = false;
+  }
+
+  // SOURCES: "a | b | c" (or, in some older rules, an array) -> [{ text, url }]
+  function sourceList(value) {
+    const items = Array.isArray(value) ? value : String(value || '').split('|');
+    return items.map(x => String(x).trim()).filter(Boolean).map(parseSource);
+  }
+
+  // One source: "text", "text — https://…" or "https://…" -> { text, url } (url is '' if there is none)
+  function parseSource(s) {
+    const m = s.match(/https?:\/\/\S+/);
+    if (!m) return { text: s, url: '' };
+    let text = s.replace(m[0], ' ').replace(/\s+/g, ' ').trim()
+      .replace(/^[\s—–:]+|[\s—–:]+$/g, '');
+    if (/^\(.*\)$/.test(text)) text = text.slice(1, -1).trim();   // "https://… (Author 1989)"
+    return { text, url: m[0] };
   }
 
   // "https://en.wikipedia.org/wiki/Swiderian_culture" -> "en.wikipedia.org — Swiderian culture"

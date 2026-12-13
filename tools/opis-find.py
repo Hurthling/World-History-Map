@@ -23,6 +23,8 @@
 #   --window Y    «Окна карт» has Y (−10000 / −8000 / −6000 / −5000, ±250)
 #   --box W,S,E,N coordinates in «Район» inside the box (rows without coordinates —
 #                 not shown, counted in the summary)
+#   --lines N,N…  only these line numbers of source-dates.tsv (header = line 1);
+#                 used by tools/start-chat.py, part Д (С-25 п. 1)
 #   --max N       print at most N rows (default 150); the summary counts all
 #   --full        every found row exactly as in the inventory (tab-separated)
 #
@@ -53,11 +55,11 @@ while i < len(argv):
         opt[a[2:]] = argv[i + 1]; i += 1
     else: words.append(a)
     i += 1
-known = {'lab', 'src', 'uchteno', 'stamp', 'year', 'range', 'window', 'box', 'max', 'full'}
+known = {'lab', 'src', 'uchteno', 'stamp', 'year', 'range', 'window', 'box', 'lines', 'max', 'full'}
 if set(opt) - known: sys.exit('unknown option: ' + ', '.join('--' + k for k in set(opt) - known))
 if not words and not set(opt) - {'max', 'full', 'range'}:
     sys.exit('usage: python3 tools/opis-find.py [TEXT] [--lab N] [--src T] [--uchteno T] [--stamp T] '
-             '[--year Y [--range 1000]] [--window Y] [--box W,S,E,N] [--max 150] [--full]')
+             '[--year Y [--range 1000]] [--window Y] [--box W,S,E,N] [--lines N,N] [--max 150] [--full]')
 
 def fold(s):
     s = unicodedata.normalize('NFKD', (s or '').lower().replace('ё', 'е'))
@@ -79,6 +81,7 @@ rng = int(opt.get('range', 1000))
 box = [float(v) for v in opt['box'].split(',')] if 'box' in opt else None
 if box and len(box) != 4: sys.exit('--box W,S,E,N')
 MAX = int(opt.get('max', 150))
+only = {int(v) for v in opt['lines'].split(',') if v.strip()} if 'lines' in opt else None
 
 # ---------- search ----------
 lines = open(INV, encoding='utf-8-sig').read().split('\n')
@@ -90,6 +93,7 @@ for n, l in enumerate(lines[1:], 2):
     if len(f) < 2: continue
     f += [''] * (len(header) - len(f))
     g = lambda c: f[H[c]]
+    if only is not None and n not in only: continue
     if alts:
         hay = fold(' '.join((g('Стоянка, слой'), g('Район'), g('Культура'))))
         if not any(all(w in hay for w in alt) for alt in alts): continue
