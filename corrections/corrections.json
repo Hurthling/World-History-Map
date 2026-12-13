@@ -5953,6 +5953,22 @@
     }
   },
   {
+    "id": "m8-ak-tangi",
+    "why": "Map 8000, item 3-364 (a) (owner 12.12.2026): card of the group as before. Applied 13.12.2026 (stage 70).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "ak-tangi-8000",
+    "properties": {
+      "NAME": "Obishir culture",
+      "AREA": "Turkestan range (Ak-Tangi)",
+      "GROUP": "Obishir culture",
+      "NOTE": "obishir-8000",
+      "SOURCES": "Shnaider et al. 2024"
+    }
+  },
+  {
     "id": "m8-kaynar-kamar",
     "why": "Map 8000, item 3-310 (a, 18.11): 35 km circle, the +-1000-year fork (periods 5 and 4).",
     "years": [
@@ -9435,6 +9451,185 @@
     }
   },
   {
+    "id": "m5-gulf-ubaid",
+    "why": "Map 5000, item 5000bc-222 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "gulf-ubaid-5000",
+    "properties": {
+      "NAME": "Neolithic of the Gulf coast with Ubaid pottery (Bahra 1, Dosariyah)",
+      "NOTE": "gulf-ubaid-5000",
+      "SOURCES": "Smogorzewska 2025 | Potts 1990 | Drechsler 2018"
+    }
+  },
+  {
+    "id": "m5-arabian-bifacial",
+    "why": "Map 5000, item 5000bc-223 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "arabian-bifacial-5000",
+    "properties": {
+      "NAME": "Neolithic of South-East Arabia — Arabian Bifacial Tradition (Jebel Faya, Dalma, Marawah)",
+      "NOTE": "arabian-bifacial-5000",
+      "SOURCES": "Uerpmann et al. 2013 | Uerpmann, Potts, Uerpmann 2009 | Smogorzewska 2025"
+    }
+  },
+  {
+    "id": "m5-oman-coast",
+    "why": "Map 5000, item 5000bc-224 (d) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "oman-coast-5000",
+    "properties": {
+      "NAME": "Neolithic of southern and eastern Arabia with trihedral points",
+      "AREA": "Oman coast (Suwayh, Ras al-Hamra)",
+      "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
+      "NOTE": "oman-coast-5000",
+      "SOURCES": "Charpentier 2008 | Charpentier et al. 2023 | Berger et al. 2013 | Biagi 1994"
+    }
+  },
+  {
+    "id": "m5-jubbah",
+    "why": "Map 5000, item 5000bc-225 (a) and its extension (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "jubbah-5000",
+    "properties": {
+      "NAME": "Neolithic herders of north-west Arabia (Jubbah, Sahout, mustatils)",
+      "NOTE": "jubbah-5000",
+      "SOURCES": "Guagnin et al. 2017 | Groucutt et al. 2020 | Kennedy et al. 2023"
+    }
+  },
+  {
+    "id": "m5-las-bela",
+    "why": "Map 5000, items 5000bc-227 (a), 231 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "las-bela-5000",
+    "properties": {
+      "NAME": "Mangrove shell gatherers of the Las Bela coast (Lake Siranda, Daun Bay)",
+      "NOTE": "las-bela-5000",
+      "SOURCES": "Biagi et al. 2013 | Berger et al. 2013"
+    }
+  },
+  {
+    "id": "m5-bagor-i",
+    "why": "Map 5000, item 5000bc-228 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "bagor-i-5000",
+    "properties": {
+      "NAME": "Mesolithic of Mewar (Bagor, phase I)",
+      "NOTE": "bagor-i-5000",
+      "SOURCES": "Sosnowska 2010 | Chakrabarti 2006"
+    }
+  },
+  {
+    "id": "m5-bhimbetka",
+    "why": "Map 5000, item 5000bc-229 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "bhimbetka-5000",
+    "properties": {
+      "NAME": "Mesolithic of the Vindhyas (Bhimbetka)",
+      "NOTE": "bhimbetka-5000",
+      "SOURCES": "Sosnowska 2010 | Chakrabarti 2006"
+    }
+  },
+  {
+    "id": "m5-remove-namazga",
+    "why": "Map 5000, item 5000bc-233 (a) (owner 12.12.2026): Namazga I begins about 4000 BC. Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Namazga"
+    }
+  },
+  {
+    "id": "m5-remove-kelteminar-source",
+    "why": "Map 5000, item 5000bc-234 (b1) (owner 12.12.2026): the outline of the source is replaced by m5-kelteminar. Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Kelteminar culture"
+    }
+  },
+  {
+    "id": "m5-kelteminar",
+    "why": "Map 5000, item 5000bc-234 (b1) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kelteminar-5000",
+    "properties": {
+      "NAME": "Kelteminar culture",
+      "AREA": "Kyzylkum and the Amu Darya delta",
+      "NOTE": "kelteminar-5000",
+      "SOURCES": "Vinogradov 1981 | Brunet 2014 | Khoshimov 2019"
+    }
+  },
+  {
+    "id": "m5-dzhebel",
+    "why": "Map 5000, item 5000bc-235 (a) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "dzhebel-5000",
+    "properties": {
+      "NAME": "Neolithic of the Eastern Caspian (Dzhebel cave)",
+      "NOTE": "dzhebel-5000",
+      "SOURCES": "Shevnina, Logvin 2024 | Coolidge 2005"
+    }
+  },
+  {
+    "id": "m5-makhandzhar",
+    "why": "Map 5000, item 5000bc-236 (b) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "makhandzhar-5000",
+    "properties": {
+      "NAME": "Makhandzhar culture (Turgai trough and Ishim basin)",
+      "NOTE": "makhandzhar-5000",
+      "SOURCES": "Shevnina, Logvin 2024"
+    }
+  },
+  {
+    "id": "m5-yangchang",
+    "why": "Map 5000, item 5000bc-238 (a) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "yangchang-5000",
+    "properties": {
+      "NAME": "Hunter-gatherers of the Keriya valley (Yangchang)",
+      "NOTE": "yangchang-5000",
+      "SOURCES": "Han et al. 2014"
+    }
+  },
+  {
     "id": "m5-remove-amuq-d",
     "why": "Map 5000, item 5000bc-206 (a) (owner 11.12.2026): the source zone \"Amuq D\" is replaced by Amuq E (m5-ubaid-amuq). Applied 11.12.2026 (stage 68).",
     "years": [
@@ -10168,22 +10363,6 @@
     }
   },
   {
-    "id": "m5-jeitun-akhal",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-jeitun-akhal) by the zone registry — same outline, name and colour; own card jeitun-5000 (the 6000* card speaks of 6000 BC).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-jeitun-akhal",
-    "properties": {
-      "NAME": "Jeitun culture",
-      "AREA": "Akhal (Jeitun, Chopan, Togolok)",
-      "GROUP": "Jeitun culture",
-      "NOTE": "jeitun-5000",
-      "SOURCES": "https://doi.org/10.3406/paleo.2002.4744 | https://en.wikipedia.org/wiki/Jeitun | https://www.nature.com/articles/s41597-022-01118-7"
-    }
-  },
-  {
     "id": "m6-jeitun-etek",
     "why": "Map 6000*, item 6-271 (b, 18.11): area of the group \"Jeitun culture\".",
     "years": [
@@ -10201,7 +10380,7 @@
   },
   {
     "id": "m5-jeitun-etek",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-jeitun-etek) by the zone registry — same outline, name and colour; own card jeitun-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-jeitun-etek) by the zone registry — same outline, name and colour; own card jeitun-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-232 (owner 12.12.2026): on 5000 only the Etek area stays (late Jeitun after Hiebert 2002); the Akhal area is removed (rule m5-jeitun-akhal deleted). Applied 13.12.2026 (stage 70).",
     "years": [
       -5000
     ],
@@ -10209,7 +10388,7 @@
     "shape": "m6-jeitun-etek",
     "properties": {
       "NAME": "Jeitun culture",
-      "AREA": "Etek (Monjukli, Chagylly)",
+      "AREA": "Etek (Chakmakly, Chagylly)",
       "GROUP": "Jeitun culture",
       "NOTE": "jeitun-5000",
       "SOURCES": "https://www.sidestone.com/books/looking-closely | https://doi.org/10.3406/paleo.2002.4744 | https://www.nature.com/articles/s41597-022-01118-7"
@@ -10233,14 +10412,41 @@
     "id": "m6-tutkaul",
     "why": "Map 6000*, item 6-273 (a, 18.11): 35 km circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-tutkaul",
     "properties": {
       "NAME": "Hissar culture (Tutkaul)",
       "NOTE": "tutkaul-6000",
+      "SOURCES": "https://doi.org/10.31857/S0869606323040165"
+    }
+  },
+  {
+    "id": "m6-dzhangar",
+    "why": "Map 6000, item 6-458 (a) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "dzhangar-6000",
+    "properties": {
+      "NAME": "Dzhangar culture (north-western Caspian)",
+      "NOTE": "dzhangar-6000",
+      "SOURCES": "Vybornov et al. 2017"
+    }
+  },
+  {
+    "id": "m5-tutkaul",
+    "why": "Map 5000, item 5000bc-239 (a) (owner 12.12.2026): the zone stays by the authors; the card says there are no dates about 5000 BC. Applied 13.12.2026 (stage 70).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-tutkaul",
+    "properties": {
+      "NAME": "Hissar culture (Tutkaul)",
+      "NOTE": "tutkaul-5000",
       "SOURCES": "https://doi.org/10.31857/S0869606323040165"
     }
   },
@@ -10480,12 +10686,12 @@
   },
   {
     "id": "m5-hadramawt",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-hadramawt) by the zone registry — same outline, name and colour; own card hadramawt-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-hadramawt) by the zone registry — same outline, name and colour; own card hadramawt-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-226 (a) (owner 11.12.2026): extended east to Khuzmum (Wadi Sana). Applied 13.12.2026 (stage 70).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-hadramawt",
+    "shape": "hadramawt-5000",
     "properties": {
       "NAME": "Neolithic of southern and eastern Arabia with trihedral points",
       "AREA": "Hadramawt (Manayzah, Wadi Wa'shah)",
@@ -10496,9 +10702,24 @@
   },
   {
     "id": "m6-dhofar",
-    "why": "Map 6000*, item 6-265 (a2, 17-18.11): area 2 of the group, instead of the Nejd Leptolithic. Item 6-322 (a, 19.11): extended west to Habarut 1 (Mahra). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-265 (a2, 17-18.11): area 2 of the group, instead of the Nejd Leptolithic. Item 6-322 (a, 19.11): extended west to Habarut 1 (Mahra). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 6-456 (b) (owner 11.12.2026): + 25 km circle around Sharbithat SHA-4. Applied 13.12.2026 (stage 70).",
     "years": [
-      -6000,
+      -6000
+    ],
+    "action": "add",
+    "shape": "dhofar-6000",
+    "properties": {
+      "NAME": "Neolithic of southern and eastern Arabia with trihedral points",
+      "AREA": "Dhofar (Hailat Araka, Ad-Dahariz)",
+      "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
+      "NOTE": "dhofar-6000",
+      "SOURCES": "https://doi.org/10.1111/aae.12009 | https://doi.org/10.1371/journal.pone.0236314 | https://doi.org/10.1016/j.quaint.2015.02.053 | Charpentier et al. 2023"
+    }
+  },
+  {
+    "id": "m5-dhofar",
+    "why": "Map 5000: the Dhofar area as on 6000 (item 5000bc-7); own rule since item 6-456. Applied 13.12.2026 (stage 70).",
+    "years": [
       -5000
     ],
     "action": "add",
@@ -10525,6 +10746,22 @@
       "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
       "NOTE": "jebel-faya-6000",
       "SOURCES": "https://doi.org/10.1007/978-90-481-2719-1_15"
+    }
+  },
+  {
+    "id": "m6-oman-coast",
+    "why": "Map 6000, items 6-455 (a), 6-457 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "oman-coast-6000",
+    "properties": {
+      "NAME": "Neolithic of southern and eastern Arabia with trihedral points",
+      "AREA": "Oman coast (Ruways, Wadi Wutayya)",
+      "GROUP": "Neolithic of southern and eastern Arabia with trihedral points",
+      "NOTE": "oman-coast-6000",
+      "SOURCES": "Charpentier 2008 | Berger et al. 2020 | Berger et al. 2013 | Biagi 1994"
     }
   },
   {
@@ -14163,21 +14400,6 @@
       "SUBJECTO": "Dapenkeng culture",
       "PARTOF": "Dapenkeng culture",
       "COLOR": 6
-    }
-  },
-  {
-    "id": "m5-name-kelteminar",
-    "why": "Map 5000, item 5000bc-12 (a, 21.11.2026): SUBJECTO / PARTOF ' Kelteminar culture' (leading space) -> the zone's own name.",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "Kelteminar culture"
-    },
-    "set": {
-      "SUBJECTO": "Kelteminar culture",
-      "PARTOF": "Kelteminar culture"
     }
   },
   {
