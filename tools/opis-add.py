@@ -16,7 +16,11 @@
 #                  optional: Район, Материал, Кривая (N / S / нет), В базе
 #                  («В базе» may carry a verdict made by Claude by the rule of
 #                  item С-14: «ошибка базы: …» replaces the automatic
-#                  «расхождение с базой», «место неточно: …» is added to it)
+#                  «расхождение с базой», «место неточно: …» is added to it;
+#                  «= база — <reason>» (item С-27, 14.12.2026: not a discrepancy,
+#                  the reason is known — δ13C normalisation, calibrated vs not,
+#                  rounding) replaces the automatic «расхождение с базой»; the
+#                  base's value is kept in brackets: «= база — … (база A ± E)»)
 #     <stamp>      text for the column «Записано», e.g. "25.11 (чат 7)"
 #     --dry        show what would be written, write nothing. Short form (item
 #                  С-25 п. 2, owner 12.12.2026): each source once («И1 = …»); rows
@@ -151,9 +155,16 @@ for x in rows_in:
                 row[H['Район']] = ', '.join(v for v in (b['prov'], b['country']) if v) + f' ({b["lat"]:.2f} / {b["lon"]:.2f})'
             if not row[H['Материал']]: row[H['Материал']] = b['mat']
         else:
-            row[H['В базе']] = 'расхождение с базой' + (' [NERD]' if b.get('nerd') else '') + ': база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
-            stat['discrepancy'] += 1
-            diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — {row[H["В базе"]]}')
+            eq = [p for p in parts(g('В базе')) if re.match(r'= база\s*[—–-]', p)]
+            if eq:
+                # Claude's verdict «not a discrepancy, known reason» (item С-14 / С-27)
+                row[H['В базе']] = eq[0] + ' (база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f}' for h in hits[:3]) + ')'
+                stat['= base (known reason)'] += 1
+                diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — принято: {row[H["В базе"]]}')
+            else:
+                row[H['В базе']] = 'расхождение с базой' + (' [NERD]' if b.get('nerd') else '') + ': база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
+                stat['discrepancy'] += 1
+                diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — {row[H["В базе"]]}')
     if ae and curve not in ('НЕТ', 'NO'):
         s = {'S': True, 'N': False}.get(curve, south if south is not None else False)
         row[H['Калиброванная, до н. э.']], row[H['Медиана']], row[H['Окна карт']] = calibrate(*ae, s)
