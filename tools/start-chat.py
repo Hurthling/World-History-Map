@@ -9,7 +9,8 @@
 #
 # <part> — settings file tools/start-chat/<part>.json (table, sheet, columns,
 # subregion grid, chats, queues, words; see the «_about» there). <chat> — chat
-# number from «chats»; --subs overrides the subregions (then <chat> only names
+# number from «chats», may carry a letter (5а, 5б — a split chat; queue tails
+# of «чат 5» go to both); --subs overrides the subregions (then <chat> only names
 # the output folder; «-» = folder start-<subs>).
 #
 # Parts (each can be run alone: --parts Г; Latin A B V G D E also accepted):
@@ -63,6 +64,7 @@ else: sys.exit(f'чата {a.chat} нет в «chats» настроек ({", ".j
 PARTS = [LATIN.get(c, c) for c in a.parts.upper().replace('Ё', 'Е')]
 if set(PARTS) - set(LETTERS): sys.exit('--parts: буквы А Б В Г Д Е')
 SUBNAME = {n: cfg['label'].format(n=n) + ' ' + cfg['subregions'][str(n)]['name'] for n in SUBS}
+CHATNUM = int(re.match(r'\d+', a.chat).group()) if re.match(r'\d+', a.chat) else None  # «5а» -> 5
 OUT = ROOT / cfg['out'] / (f'chat{a.chat}' if a.chat != '-' else 'start-' + '-'.join(map(str, SUBS)))
 OUT.mkdir(parents=True, exist_ok=True)
 rel = lambda p: str(Path(p).relative_to(ROOT))
@@ -258,7 +260,7 @@ if 'В' in PARTS:
                 for m in lab_re.finditer(seg): hit |= nums(m.group(1)) & set(SUBS)
                 if a.chat != '-' and (pw_re.search(seg) or pw_re.search(heading)):
                     for m in chat_re.finditer(seg):
-                        if int(a.chat) in nums(m.group(1)): hit.add('чат')
+                        if CHATNUM is not None and CHATNUM in nums(m.group(1)): hit.add('чат')
                 if not hit: continue
                 tail = bool(re.search(r'ОБЯЗАТЕЛЬНО|к чату|ждать таблицу|в добивк|отложено', seg, re.I))
                 items = sorted(set(item_re.findall(seg)))

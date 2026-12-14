@@ -9,7 +9,7 @@
 //      (see tools/coast.mjs) → data/coast/land_<year>.json
 //   3. Applies our own fixes from corrections/corrections.json, including new
 //      culture zones from corrections/shapes/ (see tools/corrections.mjs and
-//      corrections/README.md). New zones are cut to the land of that year.
+//      docs/procedures/ref-format.md). New zones are cut to the land of that year.
 //   4. Simplifies every map (drops excess detail) so the site loads fast.
 //   5. Saves each map as compact TopoJSON into  data/borders/
 //   6. Writes data/index.json — the list of available years (the timeline

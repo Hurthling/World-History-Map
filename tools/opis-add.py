@@ -13,7 +13,27 @@
 #     <input.tsv>  UTF-8, tab-separated, header row with these columns
 #                  (order free; extra columns ignored):
 #                    Источник, Стоянка, Дата, Лаб. номер, Культура, Оценка, Учтено
-#                  optional: Район, Материал, Кривая (N / S / нет), В базе
+#                  optional: Район, Материал, Кривая (N / S / нет), Калиброванная,
+#                  В базе
+#                  «Калиброванная» (item С-28 п. 1(а), owner 14.12.2026): a ready
+#                  calibrated range from the source — written as given, NOT
+#                  calibrated again: BC («-5550 … -5050», «5740–5460 cal BC»,
+#                  «… до н. э.») as it is, cal BP («6800–6700 кал. л. н.», «7830–7685
+#                  cal BP») turned into BC (1950 − x); written in the inventory's form
+#                  «-A … -B» (a note in brackets after the range is kept); the median
+#                  is the author's one when it stands in brackets between the ends
+#                  («6340 (6030) 5730 до н. э.»), else the middle of the range; the
+#                  map windows as usual. A range the
+#                  script cannot read is written as given and listed at the end.
+#                  Half-life 5730 (item С-28 п. 1(б)): «Дата» like «6045 ± 90 (5730)»
+#                  or «… период 5730» — age and error are divided by 1.03 before
+#                  calibration; «Дата» is written as «5870 ± 90 (в источнике 6045 ± 90,
+#                  период 5730)». Against the base: the base has the 5568 value (± 10
+#                  years — labs round to tens) — «= база», its numbers are used; the
+#                  base has the source's 5730 number (± 1) — «= база — период 5730»
+#                  (the base keeps the 5730 value; calibrated is the 5568 one).
+#                  A «Дата» already in that form («… (в источнике …, период 5730)») is
+#                  taken as it is (the first number is the 5568 one).
 #                  («В базе» may carry a verdict made by Claude by the rule of
 #                  item С-14: «ошибка базы: …» replaces the automatic
 #                  «расхождение с базой», «место неточно: …» is added to it;
@@ -44,8 +64,8 @@
 #     базы — …]», calibrated as in the source. The hint compares the base's
 #     reference with our source (first author and year): «та же, что наш
 #     источник» / «другая» / «нет». The script never writes «ошибка базы» by
-#     itself: that is Claude's call by the rule (corrections/README.md, item
-#     С-14), given in the input column «В базе». The row is listed at the end —
+#     itself: that is Claude's call by the rule (docs/procedures/ref-dates.md
+#     п. 20, item С-14), given in the input column «В базе». The row is listed at the end —
 #     put it into the chat write-up (into the item, if it bears on one);
 #   - the number is not in p3k14c: as before — «В базе» = «нет».
 #   - the number already has «ошибка базы» or «место неточно» in the inventory
@@ -114,6 +134,50 @@ def calibrate(age, err, south):
     wins = ', '.join(str(y) for y in WINDOWS if a <= y + 250 and b >= y - 250)
     return f'{a} … {b}', str(med), wins
 
+# ---------- item С-28: a ready calibrated range, half-life 5730 ----------
+BP_UNIT = re.compile(r'кал\.?\s*(?:л\.\s*н|bp|ap)|cal\.?\s*(?:bp|ap)|\bbp\b|л\.\s*н\.', re.I)
+AD_UNIT = re.compile(r'(?<!до )н\.\s*э\.|\bAD\b|\bCE\b|\bn\.\s*Chr', re.I)
+NUM = re.compile(r'([-−]?)(\d{1,3}(?:[  ]\d{3})+(?!\d)|\d+)')
+
+def given_cal(text):
+    """A ready calibrated range (column «Калиброванная») -> (cell «-A … -B[ note]», median, windows),
+    or None when no range can be read. BC as it is, cal BP -> BC (1950 − x), AD positive."""
+    t = (text or '').strip()
+    if not t: return None
+    # «6340 (6030) 5730 до н. э.» — the author's median in brackets between the ends
+    mid = re.search(r'(\d)\s*\(\s*(\d[\d  ]*)\s*\)\s*(?=[-−–…]?\s*\d)', t)
+    med_given = None
+    if mid:
+        med_given = int(re.sub(r'\D', '', mid.group(2)))
+        t = t[:mid.start()] + mid.group(1) + ' – ' + t[mid.end():]
+    main, note =(t.split('(', 1)[0], '(' + t.split('(', 1)[1]) if '(' in t else (t, '')
+    nums = []
+    for m in NUM.finditer(main):
+        v = int(re.sub(r'\D', '', m.group(2)))
+        before = main[:m.start()].rstrip()
+        # a minus is a sign only when no digit stands right before it («5740-5460» is a range)
+        neg = bool(m.group(1)) and not (before and before[-1].isdigit())
+        nums.append(-v if neg else v)
+    if not nums: return None
+    if BP_UNIT.search(main):
+        if any(v < 0 for v in nums): return None
+        conv = lambda v: 1950 - v
+    elif AD_UNIT.search(main) and not re.search(r'до\s*н\.\s*э|BC|BCE|v\.\s*Chr', main, re.I):
+        conv = lambda v: v
+    else:   # BC: «-5550 … -5050», «5740–5460 cal BC», «… до н. э.»
+        conv = lambda v: v if v < 0 else -v
+    ys = [conv(v) for v in nums]
+    a, b = min(ys), max(ys)
+    med = conv(med_given) if med_given is not None and a <= conv(med_given) <= b else round((a + b) / 2)
+    wins = ', '.join(str(y) for y in WINDOWS if a <= y + 250 and b >= y - 250)
+    return f'{a} … {b}' + (' ' + note.strip() if note.strip() else ''), str(med), wins
+
+P5730 = re.compile(r'±\s*\d+\s*(?:BP|л\.\s*н\.)?\s*\(\s*5730\s*\)|период\w*\s+(?:полураспада\s+)?5730|half[- ]?life\s+(?:of\s+)?5730|T\s*1/2\s*=?\s*5730', re.I)
+def strip5730(text):
+    # the source's own text without the half-life mark: «6045 ± 90 (5730)» -> «6045 ± 90»
+    t = re.sub(r'\(\s*5730\s*\)|[,;]?\s*\(?\s*(?:период\w*\s+(?:полураспада\s+)?|half[- ]?life\s+(?:of\s+)?|T\s*1/2\s*=?\s*)5730\s*\)?', '', text, flags=re.I)
+    return re.sub(r'\s+', ' ', t).strip(' ,;')
+
 inv_text = open(INV, encoding='utf-8-sig').read()
 header = inv_text.split('\n')[0].rstrip('\r').split('\t')
 H = {h: i for i, h in enumerate(header)}
@@ -131,6 +195,7 @@ if STAMP in stamps and not FORCE:
 
 rows_in = list(csv.DictReader(open(SRC, encoding='utf-8-sig'), delimiter='\t'))
 out, diffs, stat = [], [], collections.Counter()
+GIVEN = set()   # row numbers (from 1) with a ready calibrated range (item С-28)
 for x in rows_in:
     g = lambda k: (x.get(k) or '').strip()
     row = [''] * len(header)
@@ -141,10 +206,31 @@ for x in rows_in:
     ae = age_err(g('Дата'))
     hits = base.get(norm(g('Лаб. номер')), []) if g('Лаб. номер') else []
     south = None
+    # half-life 5730 (item С-28 п. 1(б)): the 5568 age is what gets calibrated and compared
+    # already converted («5870 ± 90 (в источнике 6045 ± 90, период 5730)» — by hand or by this script): as it is
+    p57 = bool(ae and P5730.search(g('Дата')) and not re.search(r'в источнике[^)]*5730', g('Дата')))
+    same57 = []
+    if p57:
+        src57 = strip5730(g('Дата'))
+        conv = (round(ae[0] / 1.03), round(ae[1] / 1.03))
+        stat['half-life 5730'] += 1
+        same = [b for b in hits if abs(b['age'] - ae[0] / 1.03) <= 10 and ae[1] / 1.03 - 1 <= b['err'] <= ae[1] + 1]
+        same57 = [b for b in hits if abs(b['age'] - ae[0]) <= 1 and abs(b['err'] - ae[1]) <= 1]
+        ae = (same[0]['age'], same[0]['err']) if same else conv
+        row[H['Дата как в источнике']] = f'{ae[0]:.0f} ± {ae[1]:.0f} (в источнике {src57}, период 5730)'
     if not g('Лаб. номер') or not ae:
         row[H['В базе']] = g('В базе'); stat['no lab number or no age'] += 1
     elif not hits:
         row[H['В базе']] = g('В базе') or 'нет'; stat['not in base'] += 1
+    elif same57 and not [b for b in hits if abs(b['age'] - ae[0]) <= 1 and abs(b['err'] - ae[1]) <= 1]:
+        # the base keeps the source's 5730 number: not a discrepancy, the reason is known
+        b = same57[0]; south = b['lat'] < 0
+        row[H['В базе']] = '= база — период 5730' + (' [NERD]' if b.get('nerd') else '') + f' (база {b["age"]:.0f} ± {b["err"]:.0f})'
+        stat['= base (half-life 5730)'] += 1
+        diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — в базе то же число с периодом 5730 ({b["age"]:.0f} ± {b["err"]:.0f}); калибруется {ae[0]:.0f} ± {ae[1]:.0f}')
+        if not row[H['Район']]:
+            row[H['Район']] = ', '.join(v for v in (b['prov'], b['country']) if v) + f' ({b["lat"]:.2f} / {b["lon"]:.2f})'
+        if not row[H['Материал']]: row[H['Материал']] = b['mat']
     else:
         same = [b for b in hits if abs(b['age'] - ae[0]) <= 1 and abs(b['err'] - ae[1]) <= 1]
         b = (same or hits)[0]
@@ -165,7 +251,17 @@ for x in rows_in:
                 row[H['В базе']] = 'расхождение с базой' + (' [NERD]' if b.get('nerd') else '') + ': база ' + '; '.join(f'{h["age"]:.0f} ± {h["err"]:.0f} ({h["site"]}; {h["ref"]})' for h in hits[:3]) + f' [{ref_hint(g("Источник"), b["ref"])}]'
                 stat['discrepancy'] += 1
                 diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: источник {g("Дата")} — {row[H["В базе"]]}')
-    if ae and curve not in ('НЕТ', 'NO'):
+    cal_in = g('Калиброванная') or g('Калиброванная, до н. э.')
+    if cal_in:
+        # a ready calibrated range (item С-28 п. 1(а)): no second calibration
+        gc = given_cal(cal_in)
+        stat['calibrated range given'] += 1; GIVEN.add(len(out) + 1)
+        if gc:
+            row[H['Калиброванная, до н. э.']], row[H['Медиана']], row[H['Окна карт']] = gc
+        else:
+            row[H['Калиброванная, до н. э.']] = cal_in; stat['calibrated range not read'] += 1
+            diffs.append(f'  {g("Стоянка")} {g("Лаб. номер")}: калиброванная «{cal_in}» не разобрана — записана как есть, окна не посчитаны')
+    elif ae and curve not in ('НЕТ', 'NO'):
         s = {'S': True, 'N': False}.get(curve, south if south is not None else False)
         row[H['Калиброванная, до н. э.']], row[H['Медиана']], row[H['Окна карт']] = calibrate(*ae, s)
     # Claude's verdict by the rule (input column «В базе»), then the register in the inventory
@@ -206,8 +302,12 @@ def summary(rows):
             if w: c['окно ' + w] += 1
     head = ', '.join(f'{k} {c[k]}' for k in ('= база', 'нет', 'расхождение', 'ошибка базы', 'место неточно', 'без сверки', 'прочее') if c[k])
     wins = ', '.join(f'{w} — {c["окно " + str(w)]}' for w in WINDOWS if c['окно ' + str(w)]) or 'ни в одном'
+    extra = ''   # item С-28
+    if GIVEN: extra += f'; калибровка дана источником — {len(GIVEN)}'
+    n57 = stat['half-life 5730']
+    if n57: extra += f'; период 5730 пересчитан — {n57}'
     return (f'итог: строк {len(rows)}; в базе: {head or "—"}; без координат {c["без координат"]}; '
-            f'в окнах карт (±250): {wins}; источников {len({r[H["Источник"]] for r in rows})}')
+            f'в окнах карт (±250): {wins}; источников {len({r[H["Источник"]] for r in rows})}' + extra)
 
 if not DRY or FULL:
     for k, v in sorted(stat.items()): print(f'{k}: {v}')
@@ -241,7 +341,9 @@ if DRY:
                                     ('место неточно', 'место неточно' in v)) if hit]
             full = bool(why) or not place
             cal = r[H['Калиброванная, до н. э.']]
-            if cal: cal += f' (мед. {r[H["Медиана"]]}' + (f'; окна {r[H["Окна карт"]]}' if r[H['Окна карт']] else '') + ')'
+            if cal and r[H['Медиана']]: cal += f' (мед. {r[H["Медиана"]]}' + (f'; окна {r[H["Окна карт"]]}' if r[H['Окна карт']] else '') + ')'
+            elif cal: cal += ' (НЕ РАЗОБРАНА — как есть, окон нет)'
+            if i in GIVEN: cal += ' [дана источником]'
             cells = [r[H['Дата как в источнике']] or '—', r[H['Лаб. номер']] or '—', cal or 'не калибр.',
                      ('[' + ', '.join(why) + '] — ниже') if why else (v or '—')]
             if r[H['Учтено']]: cells.append('учтено: ' + r[H['Учтено']])

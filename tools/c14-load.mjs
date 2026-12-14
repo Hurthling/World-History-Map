@@ -23,6 +23,7 @@
 //      inventory's own range or are skipped when it has none). Dropped: «= база»,
 //      rows whose lab number is in p3k14c / NERD / China with the same value, group rows
 //      (several «±» or «…»), author's estimates without a measurement.
+//      Site name: «Стоянка, слой» up to the first comma outside brackets (item С-28 п. 2(б)).
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
 //      in p3k14c / NERD («место — по базе»); none at all — no coordinates (the
 //      date shows only in --site queries).
@@ -73,6 +74,18 @@ export function coordsOf(text) {
   return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? [lat, lon] : null;
 }
 const ageErr = s => { const m = /(\d[\d\s  ]*)\s*±\s*(\d+)/.exec(s || ''); return m ? [Number(m[1].replace(/\D/g, '')), Number(m[2])] : null; };
+// The site's name in the inventory: up to the first comma OUTSIDE brackets (item С-28 п. 2(б)):
+// «Xinglong (Hebei, Kangbao), layer 2» -> «Xinglong (Hebei, Kangbao)», not «Xinglong (Hebei».
+export function firstPart(s) {
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(' || c === '[') depth++;
+    else if ((c === ')' || c === ']') && depth > 0) depth--;
+    else if (c === ',' && depth === 0) return s.slice(0, i);
+  }
+  return depth > 0 ? s.split(',')[0] : s;   // a bracket never closed (OCR rows): the old way
+}
 const short = (r, n = 60) => (r.length > n ? r.slice(0, n - 2).trimEnd() + '…' : r);
 
 /**
@@ -230,7 +243,7 @@ export function loadDates(o = {}) {
       const id = k || g('Стоянка, слой') + '|' + ds;
       if (seen.has(id)) { stats.opisDup++; continue; }
       seen.add(id);
-      const name = (g('Стоянка, слой').split(',')[0] || '?').trim();
+      const name = (firstPart(g('Стоянка, слой')) || '?').trim();
       let lat = NaN, lon = NaN, key; const note = [];
       if (own) { [lat, lon] = own; }
       else if (hits.length) { lat = hits[0].lat; lon = hits[0].lon; key = hits[0].key; note.push('место — по базе'); }

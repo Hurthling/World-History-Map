@@ -6,7 +6,7 @@
 // re-downloaded at any time. Keeping our fixes as a list of rules means they
 // survive updates, and it is always clear what we changed and why.
 //
-// Rule format (see corrections/README.md for details):
+// Rule format (see docs/procedures/ref-format.md for details):
 //   {
 //     "id": "short-name",                 unique name of the rule
 //     "why": "explanation",               for humans

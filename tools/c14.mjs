@@ -21,8 +21,10 @@
 //   --all        show every date of the selected sites
 //   --brief      one line per site, no individual dates
 //   --base-only  p3k14c only, errata only flagged (the behaviour before С-21)
+// --site finds nothing: the name is there but without dates in the window (said so), or
+// up to 5 similar names are shown (item С-28 п. 2(а)); the query is a piece of the name.
 //
-// Verdict per site (rules from corrections/README.md):
+// Verdict per site (rules: docs/procedures/ref-items.md, ref-dates.md):
 //   "on date"   — a 95% range covers the map date
 //   "fork"      — dates both before and after, each within 1000 cal years
 //                 (by the near edge of the range) — the ±1000 rule
@@ -235,6 +237,35 @@ console.log('Отбор: ' + [opt.box && 'прямоугольник ' + opt.box
 console.log(BASE_ONLY ? `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27); калибровка IntCal20 / SHCal20 (южнее экватора), 95 %.`
   : `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27) + NERD v6.0 (Palmisano et al. 2022, JOAD 10:2) + китайская база (Scientific Data 12:1665, 2025) + опись дат; калибровка IntCal20 / SHCal20 (южнее экватора), 95 % (у дат описи — интервал из описи).`);
 console.log(`Стоянок: ${list.length} (на дату: ${list.filter(s => s.v === 'на дату').length}, по вилке: ${list.filter(s => s.v === 'вилка ±1000').length}, нет: ${list.filter(s => s.v === 'нет').length}).\n`);
+
+// --site found nothing (item С-28 п. 2(а)): say why — the name is there but has no dates in the
+// window, or no such name at all: then up to 5 similar names (spelling variants of transcription)
+if (siteQ && !list.length) {
+  const names = new Map();   // lower-case name -> { name, country, n }
+  const put = (name, country) => {
+    if (!name || (countryQ && !String(country).toLowerCase().includes(countryQ))) return;
+    const k = name.toLowerCase(); if (!names.has(k)) names.set(k, { name, country, n: 0 }); names.get(k).n++;
+  };
+  for (const r of rows) if (r.length >= NCOL) put(r[col.SiteName], r[col.Country]);
+  for (const d of extra) put(d.name, d.country);
+  const hit = [...names.values()].filter(x => x.name.toLowerCase().includes(siteQ));
+  if (hit.length) {
+    console.log(`Название «${opt.site}» есть (стоянок: ${hit.length}${hit.length <= 5 ? ' — ' + hit.map(x => `${x.name} (${x.country})`).join('; ') : ''}), но дат в окне ±${WINDOW} нет: --all — все даты, --window N — шире окно.`);
+  } else {
+    const flat = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zа-яё0-9]+/g, '');
+    const grams = s => { const g = new Map(); for (let i = 0; i < s.length - 1; i++) { const k = s.slice(i, i + 2); g.set(k, (g.get(k) || 0) + 1); } return g; };
+    const dice = (a, b) => { if (a.length < 2 || b.length < 2) return a === b ? 1 : 0; const A = grams(a), B = grams(b); let n = 0;
+      for (const [k, v] of A) n += Math.min(v, B.get(k) || 0); return 2 * n / (a.length + b.length - 2); };
+    const q = flat(siteQ), words = siteQ.toLowerCase().split(/[^a-zа-яё0-9À-ɏ]+/i).map(flat).filter(w => w.length >= 4);
+    const score = x => { const f = flat(x.name); let s = dice(q, f);
+      for (const w of words) { if (f.includes(w)) s = Math.max(s, 0.8 + 0.2 * w.length / Math.max(f.length, 1)); else s = Math.max(s, 0.9 * dice(w, f)); }
+      return s; };
+    const best = [...names.values()].map(x => ({ ...x, s: score(x) })).filter(x => x.s >= 0.45).sort((a, b) => b.s - a.s || b.n - a.n).slice(0, 5);
+    console.log(best.length ? `Стоянки «${opt.site}» нет. Похожие названия: ${best.map(x => `«${x.name}» (${x.country}; дат ${x.n})`).join('; ')} — проверить разночтения и запросить снова.`
+      : `Стоянки «${opt.site}» нет, похожих названий тоже (запрос — кусок названия, без лишних слов: «Xinglong», не «Xinglong (Hebei»).`);
+  }
+  console.log('');
+}
 
 for (const s of list) {
   const edge = s.edges.length ? ` · **окно ±250: ${s.edges.join(', ')}**` : '';
