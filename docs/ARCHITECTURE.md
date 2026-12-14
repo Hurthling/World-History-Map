@@ -96,6 +96,8 @@ History World Map/      (до 25.11 — «Карта мира»)
     ├── zones-registry.md реестр зон: зачем, столбцы, как вести
     ├── parts-of-world.md  границы частей света по картам
     ├── RULES-HISTORY.md   история правил и принятых решений (из CLAUDE.md и PROGRESS.md)
+    ├── MAP-STATE.md     что сейчас на картах, известные ограничения (из PROGRESS.md)
+    ├── IDEAS.md         идеи на будущее (из PROGRESS.md, 14.12)
     └── HISTORY.md       история этапов (перенесена из PROGRESS.md)
 ```
 
