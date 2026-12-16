@@ -159,7 +159,7 @@
   },
   {
     "id": "m2-upper-tigris",
-    "why": "Map 2, item 7. Item 188 (07.11): extended to Cayonu. Item 234 (a) (owner 11.12.2026): one smooth outline - convex hull of the hexagon and the circle, corners rounded (opening 15 km). Applied 11.12.2026 (stage 68).",
+    "why": "Map 2, item 7. Item 188 (07.11): extended to Cayonu. Item 234 (a) (owner 11.12.2026): one smooth outline - convex hull of the hexagon and the circle, corners rounded (opening 15 km). Applied 11.12.2026 (stage 68). Item 235 (a) (owner 14.12.2026): Boncuklu Tarla added. Applied 16.12.2026 (stage 78).",
     "years": [
       -10000
     ],
@@ -168,7 +168,7 @@
     "properties": {
       "NAME": "Upper Tigris sedentary foragers",
       "NOTE": "upper-tigris",
-      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%B6rtik_Tepe | https://en.wikipedia.org/wiki/Cayonu"
+      "SOURCES": "https://en.wikipedia.org/wiki/K%C3%B6rtik_Tepe | https://en.wikipedia.org/wiki/Cayonu | Kodaş E., Baysal E.L., Özkan K. 2024. Bodily boundaries transgressed: corporal alteration through ornamentation in the Pre-Pottery Neolithic at Boncuklu Tarla, Türkiye. Antiquity 98(398): 323–342 — https://doi.org/10.15184/aqy.2024.28"
     }
   },
   {
@@ -6132,15 +6132,17 @@
   },
   {
     "id": "m8-zanskar",
-    "why": "Map 8000, item 3-317 (a, 19.11): 35 km circle.",
+    "why": "Map 8000, item 3-317 (a, 19.11): 35 km circle. Item 3-367 (a) (owner 15.12.2026): three circles (Choskar, Saser La, Mune), new name and card. Applied 16.12.2026 (stage 78).",
     "years": [
       -8000
     ],
     "action": "add",
-    "shape": "m8-zanskar",
+    "shape": "ladakh-8000",
     "properties": {
-      "NAME": "High-altitude foragers of Zanskar (Mune)",
-      "NOTE": "zanskar-8000"
+      "NAME": "Early hearth camps of Ladakh (Choskar, Saser La, Mune)",
+      "GROUP": "Early hearth camps of Ladakh",
+      "NOTE": "zanskar-8000",
+      "SOURCES": "Broglia de Moura S. 2022. Les productions céramiques du Ladakh (nord de l’Inde). Thèse, École Pratique des Hautes Études | Sharma R. et al. 2020. Inter-University Accelerator Centre, New Delhi (IUACD) Radiocarbon Date list I. Radiocarbon 62(5) — https://doi.org/10.1017/RDC.2020.44 | https://doi.org/10.1017/RDC.2021.84"
     }
   },
   {
@@ -10785,10 +10787,9 @@
   },
   {
     "id": "m6-lijiagou",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-lijiagou) with a new name or note. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Item 6-225 (a, 13.11): own outline extended to Tieshenggou, Shigu, Zhongshanzhai, Shuiquan; area of the group with Jiahu. Item 6-293 (a, 18.11): area \"Central Henan\" extended to the west to Bancun (Mianchi); Baligang not placed. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-lijiagou) with a new name or note. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Item 6-225 (a, 13.11): own outline extended to Tieshenggou, Shigu, Zhongshanzhai, Shuiquan; area of the group with Jiahu. Item 6-293 (a, 18.11): area \"Central Henan\" extended to the west to Bancun (Mianchi); Baligang not placed. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-253 (a): on 5000 replaced by m5-peiligang (without the Bancun tail). Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-peiligang",
@@ -10846,10 +10847,9 @@
   },
   {
     "id": "m6-cishan",
-    "why": "Map 6000*, item 6-225 (13.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-225 (13.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-251 (a): removed from 5000 (no dates about 5000 BC). Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-cishan",
@@ -11017,10 +11017,9 @@
   },
   {
     "id": "m6-kuahuqiao",
-    "why": "Map 6000*, item 6-226 (a, 13.11). Item 6-300 (a, 18.11): + Jingtoushan (Yuyao), new hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-226 (a, 13.11). Item 6-300 (a, 18.11): + Jingtoushan (Yuyao), new hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-262 (a): removed from 5000 (ends c. 5250 BC by the authors). Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-kuahuqiao",
@@ -11045,11 +11044,24 @@
     }
   },
   {
-    "id": "m6-qinghai-ne",
-    "why": "Map 6000*, items 6-305 (a, 18.11) and 6-308 (a, 18.11): area of the group; hull + 50 km minus Qinghai Lake. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "id": "m5-niutoushan",
+    "why": "Map 5000, item 5000bc-271 (a) (owner 15.12.2026): same circle as on 6000, own card. Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
       -5000
+    ],
+    "action": "add",
+    "shape": "m6-niutoushan",
+    "properties": {
+      "NAME": "Early Neolithic of the lower Min River (Niutoushan)",
+      "NOTE": "niutoushan-5000",
+      "SOURCES": "https://doi.org/10.3390/quat9030036"
+    }
+  },
+  {
+    "id": "m6-qinghai-ne",
+    "why": "Map 6000*, items 6-305 (a, 18.11) and 6-308 (a, 18.11): area of the group; hull + 50 km minus Qinghai Lake. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-273 (a): own rule m5-qinghai-ne (Gonghe basin, without Shalongka). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -6000
     ],
     "action": "add",
     "shape": "m6-qinghai-ne",
@@ -11059,6 +11071,51 @@
       "GROUP": "Microlithic foragers of the northeastern Tibetan Plateau",
       "NOTE": "qinghai-ne-6000",
       "SOURCES": "https://doi.org/10.1038/s41598-020-68518-w | https://doi.org/10.1016/j.jas.2014.02.022 | https://doi.org/10.11928/j.issn.1001-7410.2020.02.21 | https://doi.org/10.16359/j.cnki.cn11-1963/q.2017.0057"
+    }
+  },
+  {
+    "id": "m6-ladakh",
+    "why": "Map 6000, item 6-460 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "ladakh-6000",
+    "properties": {
+      "NAME": "Early hearth camps of Ladakh (Hymia, Gaik)",
+      "GROUP": "Early hearth camps of Ladakh",
+      "NOTE": "ladakh-6000",
+      "SOURCES": "Broglia de Moura S. 2022. Les productions céramiques du Ladakh (nord de l’Inde). Thèse, École Pratique des Hautes Études | Sharma R. et al. 2020. Inter-University Accelerator Centre, New Delhi (IUACD) Radiocarbon Date list I. Radiocarbon 62(5) — https://doi.org/10.1017/RDC.2020.44"
+    }
+  },
+  {
+    "id": "m6-baojia",
+    "why": "Map 6000, item 6-461 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "baojia-6000",
+    "properties": {
+      "NAME": "Early Neolithic of western Lake Taihu (Baojia)",
+      "NOTE": "baojia-6000",
+      "SOURCES": "Синьхуа, 17.11.2025 (сообщение о раскопках Баоцзя) | «Гуанмин жибао», 18.11.2025"
+    }
+  },
+  {
+    "id": "m5-qinghai-ne",
+    "why": "Map 5000, item 5000bc-273 (a) (owner 15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "qinghai-ne-5000",
+    "properties": {
+      "NAME": "Microlithic foragers of the northeastern Tibetan Plateau",
+      "AREA": "Qinghai Lake and Gonghe Basin (Dongguotan, Layihai)",
+      "GROUP": "Microlithic foragers of the northeastern Tibetan Plateau",
+      "NOTE": "qinghai-ne-5000",
+      "SOURCES": "Han F. et al. 2024. Intensive use of Northeastern Qinghai-Tibetan plateau during the middle Holocene: New excavation of a base camp, Dongguotan site. Archaeological Research in Asia 39: 100539 — https://doi.org/10.1016/j.ara.2024.100539 | https://doi.org/10.1038/s40494-026-02444-4 | https://doi.org/10.1016/j.jas.2014.02.022"
     }
   },
   {
@@ -11094,10 +11151,9 @@
   },
   {
     "id": "m6-pengtoushan",
-    "why": "Map 6000*, item 6-226 (a, 13.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-226 (a, 13.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-265 (a): own rule m5-pengtoushan with its own card. Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-pengtoushan",
@@ -11108,11 +11164,24 @@
     }
   },
   {
-    "id": "m6-chengbeixi",
-    "why": "Map 6000*, item 6-299 (a, 18.11): hull + 50 km minus the Pengtoushan zone. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "id": "m5-pengtoushan",
+    "why": "Map 5000, item 5000bc-265 (a) (owner 15.12.2026). Applied 16.12.2026 (stage 78).",
     "years": [
-      -6000,
       -5000
+    ],
+    "action": "add",
+    "shape": "m6-pengtoushan",
+    "properties": {
+      "NAME": "Pengtoushan and Lower Zaoshi culture",
+      "NOTE": "pengtoushan-5000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Pengtoushan_culture | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-chengbeixi",
+    "why": "Map 6000*, item 6-299 (a, 18.11): hull + 50 km minus the Pengtoushan zone. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-266 (a): removed from 5000 (a break in the layers 7200-6000 BP). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -6000
     ],
     "action": "add",
     "shape": "m6-chengbeixi",
@@ -14382,6 +14451,309 @@
     },
     "set": {
       "COLOR": 16
+    }
+  },
+  {
+    "id": "m5-zhaobaogou",
+    "why": "Map 5000, item 5000bc-243 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-xinglongwa",
+    "properties": {
+      "NAME": "Zhaobaogou culture",
+      "NOTE": "zhaobaogou-5000",
+      "SOURCES": "Shelach G. 2000. The Earliest Neolithic Cultures of Northeast China. Journal of World Prehistory 14(4) | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-xinle",
+    "why": "Map 5000, item 5000bc-244 (v) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "xinle-5000",
+    "properties": {
+      "NAME": "Lower Xinle culture (Shenyang)",
+      "NOTE": "xinle-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-houtaomuga",
+    "why": "Map 5000, item 5000bc-245 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "houtaomuga-5000",
+    "properties": {
+      "NAME": "Huangjiaweizi type (Houtaomuga II)",
+      "NOTE": "houtaomuga-5000",
+      "SOURCES": "https://doi.org/10.1016/j.quaint.2017.01.031 | https://doi.org/10.1016/j.ara.2020.100192"
+    }
+  },
+  {
+    "id": "m5-bashang",
+    "why": "Map 5000, item 5000bc-246 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "bashang-5000",
+    "properties": {
+      "NAME": "Neolithic of the Bashang plateau (Xinglong IV, Sitai IV–V)",
+      "NOTE": "bashang-5000",
+      "SOURCES": "https://doi.org/10.1016/j.xinn.2025.101186 | https://doi.org/10.1007/s11430-023-1316-9"
+    }
+  },
+  {
+    "id": "m5-zhenjiangying",
+    "why": "Map 5000, item 5000bc-251 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "zhenjiangying-5000",
+    "properties": {
+      "NAME": "Zhenjiangying culture",
+      "NOTE": "zhenjiangying-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-shangzhai",
+    "why": "Map 5000, item 5000bc-252 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "shangzhai-5000",
+    "properties": {
+      "NAME": "Shangzhai culture",
+      "NOTE": "shangzhai-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-peiligang",
+    "why": "Map 5000, item 5000bc-253 (a) (owner 15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "peiligang-5000",
+    "properties": {
+      "NAME": "Peiligang culture",
+      "NOTE": "peiligang-5000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Peiligang_culture | https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Central Henan (Peiligang, Lijiagou)",
+      "GROUP": "Peiligang culture"
+    }
+  },
+  {
+    "id": "m5-lingkou",
+    "why": "Map 5000, item 5000bc-254 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lingkou-5000",
+    "properties": {
+      "NAME": "Yangshao culture",
+      "AREA": "Lingkou type (Guanzhong and upper Han River)",
+      "GROUP": "Yangshao culture",
+      "NOTE": "lingkou-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-zaoyuan",
+    "why": "Map 5000, item 5000bc-255 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "zaoyuan-5000",
+    "properties": {
+      "NAME": "Yangshao culture",
+      "AREA": "Zaoyuan type (southern Shanxi and western Henan)",
+      "GROUP": "Yangshao culture",
+      "NOTE": "zaoyuan-5000",
+      "SOURCES": "Дай Сянмин 2012 (обзор неолита юга Шаньси и запада Хэнани)"
+    }
+  },
+  {
+    "id": "m5-xiawanggang",
+    "why": "Map 5000, item 5000bc-256 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "xiawanggang-5000",
+    "properties": {
+      "NAME": "Yangshao culture",
+      "AREA": "Xiawanggang I (Nanyang basin)",
+      "GROUP": "Yangshao culture",
+      "NOTE": "xiawanggang-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-shuangdun",
+    "why": "Map 5000, item 5000bc-257 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "shuangdun-5000",
+    "properties": {
+      "NAME": "Shuangdun culture",
+      "NOTE": "shuangdun-5000",
+      "SOURCES": "Luo W. et al. 2019. Phytoliths reveal the earliest interplay of rice and broomcorn millet at the site of Shuangdun. Journal of Archaeological Science 102: 26–34 — https://doi.org/10.1016/j.jas.2018.12.004 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-beixin",
+    "why": "Map 5000, item 5000bc-258 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "beixin-5000",
+    "properties": {
+      "NAME": "Beixin culture",
+      "NOTE": "beixin-5000",
+      "SOURCES": "Long T., Wagner M., Tarasov P.E. 2017. A Bayesian analysis of radiocarbon dates from prehistoric sites in the Haidai Region, East China. Journal of Archaeological Science: Reports 12: 81–90 — https://doi.org/10.1016/j.jasrep.2017.01.024 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-houli",
+    "why": "Map 5000, item 5000bc-259 (b) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "houli-5000",
+    "properties": {
+      "NAME": "Houli culture",
+      "NOTE": "houli-5000",
+      "SOURCES": "Long T., Wagner M., Tarasov P.E. 2017. A Bayesian analysis of radiocarbon dates from prehistoric sites in the Haidai Region, East China. Journal of Archaeological Science: Reports 12: 81–90 — https://doi.org/10.1016/j.jasrep.2017.01.024 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-hemudu",
+    "why": "Map 5000, item 5000bc-263 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "hemudu-5000",
+    "properties": {
+      "NAME": "Hemudu culture",
+      "NOTE": "hemudu-5000",
+      "SOURCES": "Shao K. et al. 2021. Impacts of the Wetland Environment on Demographic Development During the Neolithic in the Lower Yangtze Region. Frontiers in Earth Science 9 — https://doi.org/10.3389/feart.2021.635640 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-majiabang",
+    "why": "Map 5000, item 5000bc-264 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "majiabang-5000",
+    "properties": {
+      "NAME": "Majiabang culture",
+      "NOTE": "majiabang-5000",
+      "SOURCES": "Shao K. et al. 2021. Impacts of the Wetland Environment on Demographic Development During the Neolithic in the Lower Yangtze Region. Frontiers in Earth Science 9 — https://doi.org/10.3389/feart.2021.635640 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-gaomiao",
+    "why": "Map 5000, item 5000bc-267 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "gaomiao-5000",
+    "properties": {
+      "NAME": "Gaomiao culture",
+      "NOTE": "gaomiao-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-dingsishan",
+    "why": "Map 5000, item 5000bc-268 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "dingsishan-5000",
+    "properties": {
+      "NAME": "Dingsishan culture",
+      "NOTE": "dingsishan-5000",
+      "SOURCES": "Zhang Chi, Hung Hsiao-chun 2012. Later hunter-gatherers in southern China, 18 000–3000 BC. Antiquity | https://doi.org/10.1016/j.ara.2024.100502 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-xiantouling",
+    "why": "Map 5000, item 5000bc-269 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "xiantouling-5000",
+    "properties": {
+      "NAME": "Xiantouling culture",
+      "NOTE": "xiantouling-5000",
+      "SOURCES": "Deng Z. et al. 2022. First Farmers in the South China Coast: New Evidence From the Gancaoling Site of Guangdong Province. Frontiers in Earth Science 10 — https://doi.org/10.3389/feart.2022.858492 | Zhang Chi, Hung Hsiao-chun 2012. Later hunter-gatherers in southern China, 18 000–3000 BC. Antiquity"
+    }
+  },
+  {
+    "id": "m5-fuguodun",
+    "why": "Map 5000, item 5000bc-270 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "fuguodun-5000",
+    "properties": {
+      "NAME": "Fuguodun culture",
+      "NOTE": "fuguodun-5000",
+      "SOURCES": "https://doi.org/10.3390/quat9030036 | Zhang Chi, Hung Hsiao-chun 2012. Later hunter-gatherers in southern China, 18 000–3000 BC. Antiquity | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-xingyi",
+    "why": "Map 5000, item 5000bc-272 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "xingyi-5000",
+    "properties": {
+      "NAME": "Foragers of the Yunnan lakes (Xingyi)",
+      "NOTE": "xingyi-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-ladakh",
+    "why": "Map 5000, item 5000bc-275 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ladakh-5000",
+    "properties": {
+      "NAME": "Early hearth camps of Ladakh (Upshi, Hymia)",
+      "GROUP": "Early hearth camps of Ladakh",
+      "NOTE": "ladakh-5000",
+      "SOURCES": "Broglia de Moura S. 2022. Les productions céramiques du Ladakh (nord de l’Inde). Thèse, École Pratique des Hautes Études | Sharma R. et al. 2020. Inter-University Accelerator Centre, New Delhi (IUACD) Radiocarbon Date list I. Radiocarbon 62(5) — https://doi.org/10.1017/RDC.2020.44"
     }
   }
 ]
