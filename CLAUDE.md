@@ -16,7 +16,8 @@
    - не править руками `data/` и `src/vendor/` (пересборка — `npm run build-data`);
    - не отправлять на GitHub («Push origin» нажимает владелец);
    - не делать архивы `backup-*.tgz` (резервная копия = версия в git) и превью зон;
-   - не убирать «Sources», «Claude outputs», «Suggestions» из `.gitignore`.
+   - не убирать «Sources», «Claude outputs», «Suggestions» из `.gitignore`;
+   - не использовать в именах файлов и папок знаки `: * ? " < > | \ /` (вместо двоеточия — тире): Windows их не допускает, и git показывает ложные удаления.
 
 ## Карты и части света
 
