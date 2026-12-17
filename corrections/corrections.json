@@ -9225,7 +9225,7 @@
   },
   {
     "id": "m5-tsafian",
-    "why": "Map 5000, item 5000bc-199 (a) (owner 09.12.2026): hull of Tel Ali, Tell esh-Shuna, Tabaqat el-Buma, Basatin, Pella, Tel Tsaf, Abu Hamid and Tawwab + 12 km; west edge 35.40 E, south edge 32.10 N. Applied 11.12.2026 (stage 68).",
+    "why": "Map 5000, item 5000bc-199 (a) (owner 09.12.2026): hull of Tel Ali, Tell esh-Shuna, Tabaqat el-Buma, Basatin, Pella, Tel Tsaf, Abu Hamid and Tawwab + 12 km; west edge 35.40 E, south edge 32.10 N. Applied 11.12.2026 (stage 68). Item 5000bc-293 (a): narrow gaps with neighbours closed. Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
@@ -9240,7 +9240,7 @@
   },
   {
     "id": "m5-qatifian",
-    "why": "Map 5000, item 5000bc-200 (a) (owner 09.12.2026): part 1 - Givat Haparsa and Qatif Y-3 + 25 km (north - border with the Wadi Rabah zone, south and east - with the Timnian zone); part 2 - a 20 km circle around Ain Waida. Applied 11.12.2026 (stage 68).",
+    "why": "Map 5000, item 5000bc-200 (a) (owner 09.12.2026): part 1 - Givat Haparsa and Qatif Y-3 + 25 km (north - border with the Wadi Rabah zone, south and east - with the Timnian zone); part 2 - a 20 km circle around Ain Waida. Applied 11.12.2026 (stage 68). Item 5000bc-293 (a): narrow gaps with neighbours closed. Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
@@ -9271,7 +9271,7 @@
   },
   {
     "id": "m5-ubaid-north",
-    "why": "Map 5000, items 5000bc-204, 208 (a) (owner 10.12.2026): northern Ubaid from the Euphrates (Tell Zeidan) to Tepe Gawra and Tepe Marani, with Salat Tepe and Kenan Tepe on the upper Tigris: hull + 50 km; west edge 37.2 E, south 35.0 N, north 38.0 N; no cells above 1000 m. Applied 11.12.2026 (stage 68).",
+    "why": "Map 5000, items 5000bc-204, 208 (a) (owner 10.12.2026): northern Ubaid from the Euphrates (Tell Zeidan) to Tepe Gawra and Tepe Marani, with Salat Tepe and Kenan Tepe on the upper Tigris: hull + 50 km; west edge 37.2 E, south 35.0 N, north 38.0 N; no cells above 1000 m. Applied 11.12.2026 (stage 68). Item 5000bc-294 (b): Turlu added (25 km circle, by pottery). Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
@@ -9282,7 +9282,7 @@
       "AREA": "Northern Ubaid (Tell Zeidan, Kosak Shamali, Tepe Gawra)",
       "GROUP": "Ubaid horizon",
       "NOTE": "ubaid-north-5000",
-      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772 | Campbell S., Fletcher A. 2010. Questioning the Halaf-Ubaid transition. In: Carter R.A., Philip G. (eds), Beyond the Ubaid. SAOC 63. Chicago: Oriental Institute — https://isac.uchicago.edu/sites/oi.uchicago.edu/files/uploads/shared/docs/saoc63.pdf | Shimogama K. 2019. The Chalcolithic ceramic sequence of Telul eth-Thalathat II, northern Iraq. In: Prince of the Orient: Ancient Near Eastern Studies in Memory of H.I.H. Prince Takahito Mikasa. Tokyo: Society for Near Eastern Studies in Japan: 1–19"
+      "SOURCES": "Karaucak M. 2023. Early Metallurgy Between the Near East and Southeastern Europe in Social Context (c. 5000–3500 BC). Dissertation, Freie Universität Berlin — https://doi.org/10.17169/refubium-47772 | Campbell S., Fletcher A. 2010. Questioning the Halaf-Ubaid transition. In: Carter R.A., Philip G. (eds), Beyond the Ubaid. SAOC 63. Chicago: Oriental Institute — https://isac.uchicago.edu/sites/oi.uchicago.edu/files/uploads/shared/docs/saoc63.pdf | Shimogama K. 2019. The Chalcolithic ceramic sequence of Telul eth-Thalathat II, northern Iraq. In: Prince of the Orient: Ancient Near Eastern Studies in Memory of H.I.H. Prince Takahito Mikasa. Tokyo: Society for Near Eastern Studies in Japan: 1–19 | Breniquet C. 1987. Note sur les principaux résultats de la fouille de Tell Turlu, 1962. Paléorient 13(1): 113–116 — https://www.persee.fr/doc/paleo_0153-9345_1987_num_13_1_4422 | Streit K. 2012. Re-evaluating the Ubaid: Synchronizing the 6th and 5th millennia BC of Mesopotamia and the Levant. MA thesis, Hebrew University of Jerusalem"
     }
   },
   {
@@ -9376,7 +9376,7 @@
   },
   {
     "id": "m5-central-zagros-ec",
-    "why": "Map 5000, item 5000bc-216 (a) (owner 11.12.2026): Shahnabad (Seh Gabi C) and J ware (Mahidasht): hull of Seh Gabi C, Siahbid, Choga Maran and Bogh-e No + 35 km; no cells above 2500 m. Applied 11.12.2026 (stage 68).",
+    "why": "Map 5000, item 5000bc-216 (a) (owner 11.12.2026): Shahnabad (Seh Gabi C) and J ware (Mahidasht): hull of Seh Gabi C, Siahbid, Choga Maran and Bogh-e No + 35 km; no cells above 2500 m. Applied 11.12.2026 (stage 68). Item 5000bc-293 (a): narrow gaps with neighbours closed. Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
@@ -11222,12 +11222,12 @@
   },
   {
     "id": "m5-jomon",
-    "why": "Map 5000, item 5000bc-278 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "why": "Map 5000, item 5000bc-278 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Item 5000bc-292 (a): border along the Tsugaru Strait. Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "jomon",
+    "shape": "jomon-5000",
     "properties": {
       "NAME": "Jōmon",
       "NOTE": "jomon-5000",
@@ -11265,12 +11265,12 @@
   },
   {
     "id": "m5-hokkaido",
-    "why": "Map 5000, item 5000bc-279 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "why": "Map 5000, item 5000bc-279 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Item 5000bc-292 (a): border along the Tsugaru Strait. Applied 17.12.2026 (stage 81).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "hokkaido",
+    "shape": "hokkaido-5000",
     "properties": {
       "NAME": "Hunter-gatherers of Hokkaido",
       "NOTE": "hokkaido-5000",
