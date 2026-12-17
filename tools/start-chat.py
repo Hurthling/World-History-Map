@@ -431,8 +431,8 @@ if 'Д' in PARTS:
 if 'Е' in PARTS:
     src = a.outside or cfg.get('outside')
     if not src:
-        msg = ('Е. База: готового списка «вне зон» в настройках нет (С-25 п. 6 у этой части света не действует) — '
-               'шаг 4 разбора по-старому: c14-outside.mjs и zone-dates.mjs по рамке чата.')
+        msg = ('Е. База: готового списка «вне зон» в настройках нет («outside») — его делает подготовка части света '
+               '(part-prep.md, шаг 0 (г); С-25 п. 6): сделать и вписать путь в настройки до шага 4 разбора.')
         save('Е', [head, msg]); screen['Е'] = [msg]
     else:
         out = geo({'outside': src, 'year': YEAR})['outside']

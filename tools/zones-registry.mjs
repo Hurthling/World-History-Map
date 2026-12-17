@@ -17,6 +17,20 @@
 //   node tools/zones-registry.mjs add-missing
 //       append "zone × map" rows for add-rules that are not in the registry yet
 //       (key left empty when no zone with that NAME/AREA exists — fill it by hand).
+//   node tools/zones-registry.mjs list FILE --tag "16.12, Азия-5000 чат 7" [--write] [--apply]
+//       enter a ready list of records into zones.tsv (item С-27 п. 2(г)). Without --write only
+//       shows what would change; any error — nothing is written. FILE: TSV, UTF-8, a header line,
+//       then one record per line; columns in any order, only the needed ones:
+//         Что   «новая» — new record; «дополнить» — add to an existing one;
+//               «новая, не дубль» — new, although the registry has the same name;
+//         key   and any columns of zones.tsv except «Карты».
+//       «новая»: needs Название, Русское, Тип, Статус; the key must be free.
+//       «дополнить»: an empty cell changes nothing; «Пункты», «Источник дат», «Предшественник»,
+//       «Преемник» are added to what is there; «Примечание» goes to the end as « | [tag] text»;
+//       («Источник дат» — the same way); years, their reliability and «Статус» are replaced (the old value is shown).
+//       Without --apply (a chat of «разбор») records with status «стоит» / «снята» cannot be created
+//       and a standing zone keeps its name, type and status — that is only for «применяй» (--apply;
+//       «Карты» is then filled from zone-maps.tsv, so run it after add-missing and the keys).
 //
 // Linking one zone across maps (init): rules of different years are the same
 // zone when they share NAME and AREA, or are linked by the outline file, by the
@@ -46,7 +60,9 @@ export const MAP_COLS = ['key', 'Карта', 'id правила', 'NAME', 'Ру
 const clean = v => String(v ?? '').replace(/[\t\r\n]+/g, ' ').trim();
 export function writeTsv(file, cols, rows) {
   const lines = [cols.join('\t'), ...rows.map(r => cols.map(c => clean(r[c])).join('\t'))];
-  fs.writeFileSync(file, '﻿' + lines.join('\r\n') + '\r\n'); // BOM + CRLF: Excel opens UTF-8 correctly
+  // BOM: Excel opens UTF-8 correctly; line ends — as the file already has (else git shows every line as changed)
+  const eol = fs.existsSync(file) && !fs.readFileSync(file, 'utf8').includes('\r\n') ? '\n' : '\r\n';
+  fs.writeFileSync(file, '﻿' + lines.join(eol) + eol);
 }
 export function readTsv(file) {
   const text = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
@@ -203,9 +219,134 @@ function addMissing() {
   for (const a of added) console.log(`added: ${a['id правила']} ${a['Карта']} → key ${a.key || '(empty — fill in, and add the zone to zones.tsv)'}`);
 }
 
+// ---- list: enter a ready list of records into zones.tsv (С-27 п. 2(г)) ----
+const TYPES = ['культура', 'область группы', 'памятник', 'ареал вида', 'Не заселено', 'область (местные комплексы)', 'ледник',
+  'группа', 'возможная группа', 'фаза', 'комплекс', 'традиция'];
+const RELIABILITY = ['по датам', 'по автору', 'не позже', 'не раньше', 'неизвестно', 'наводка (таблица модели)', 'по модели', 'по таблице',
+  'одна дата', 'по горизонту'];
+const STATUSES = ['стоит', 'на проверку', 'между картами', 'на будущую карту', 'снята'];
+const APPLY_ONLY = ['стоит', 'снята'];
+const norm = s => String(s ?? '').toLowerCase().replace(/ё/g, 'е').replace(/\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const linksOf = s => [...String(s ?? '').matchAll(/→\s*([a-z0-9][a-z0-9-]*)/g)].map(m => m[1]);
+const splitItems = s => clean(s).split(/\s*,\s*/).filter(Boolean);
+
+export function applyList(zones, maps, rows, { tag, apply = false }) {
+  const errors = [], hints = [], report = [];
+  const byKey = new Map(zones.map(z => [z.key, z]));
+  const newKeys = new Set(rows.filter(r => /^новая/.test(r['Что'])).map(r => r.key));
+  const names = new Map(); // normalized name → keys
+  const addName = (z) => { for (const c of ['Название', 'Русское']) for (const n of String(z[c] ?? '').split(';')) { const k = norm(n); if (k) { if (!names.has(k)) names.set(k, new Set()); names.get(k).add(z.key); } } };
+  zones.forEach(addName);
+  const freq = new Map(); // how many zones use a word — rare shared words hint at a double
+  const wordsOf = z => new Set(norm(`${z['Название']} ${z['Русское']}`).split(' ').filter(w => w.length >= 5));
+  for (const z of zones) for (const w of wordsOf(z)) freq.set(w, (freq.get(w) ?? 0) + 1);
+
+  for (const r of rows) {
+    const at = `строка ${r._line} (${r.key || 'без key'})`, err = m => errors.push(`${at}: ${m}`);
+    const isNew = /^новая/.test(r['Что']);
+    if (!['новая', 'новая, не дубль', 'дополнить'].includes(r['Что'])) { err(`«Что» = «${r['Что']}» — нужно «новая», «новая, не дубль» или «дополнить»`); continue; }
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(r.key)) { err('key — только латиница в нижнем регистре, цифры и дефис'); continue; }
+    if (r['Карты']) err('«Карты» в списке не пишем: их даёт zone-maps.tsv');
+    const old = byKey.get(r.key);
+    if (isNew && old) { err(`такой key уже есть: «${old['Русское'] || old['Название']}», ${old['Статус']} — «дополнить» или другой key`); continue; }
+    if (!isNew && !old) { err('такого key в реестре нет — опечатка или «новая»'); continue; }
+
+    // values
+    for (const c of ['Начало', 'Конец']) {
+      if (r[c] && !/^-?\d{1,6}$/.test(r[c])) err(`«${c}» = «${r[c]}» — нужен год числом (до н. э. — с минусом)`);
+      const rel = r[`${c} — надёжность`];
+      if (rel && !RELIABILITY.includes(rel)) err(`«${c} — надёжность» = «${rel}» — нет в списке: ${RELIABILITY.join(' / ')}`);
+      if (r[c] && !rel && (isNew || !old[`${c} — надёжность`] || old[`${c} — надёжность`] === 'неизвестно')) err(`«${c}» без надёжности`);
+      if (r[c] && rel === 'неизвестно') err(`«${c}» — год есть, а надёжность «неизвестно»`);
+    }
+    if (r['Тип'] && !TYPES.includes(r['Тип'])) err(`«Тип» = «${r['Тип']}» — нет в списке: ${TYPES.join(' / ')}`);
+    if (r['Статус'] && !STATUSES.includes(r['Статус'])) err(`«Статус» = «${r['Статус']}» — нет в списке: ${STATUSES.join(' / ')}`);
+    for (const c of ['Предшественник', 'Преемник']) for (const k of linksOf(r[c])) {
+      if (k === r.key) err(`«${c}» — ссылка на себя`);
+      else if (!byKey.has(k) && !newKeys.has(k)) err(`«${c}»: «→ ${k}» — такого key нет ни в реестре, ни в списке`);
+    }
+    // without «применяй»: no standing zones, a standing zone keeps its face
+    if (!apply) {
+      if (isNew && APPLY_ONLY.includes(r['Статус'])) err(`статус «${r['Статус']}» — только при «применяй» (--apply)`);
+      if (!isNew && r['Статус'] && r['Статус'] !== old['Статус'] && (APPLY_ONLY.includes(r['Статус']) || APPLY_ONLY.includes(old['Статус'])))
+        err(`статус «${old['Статус']}» → «${r['Статус']}» — только при «применяй» (--apply)`);
+      if (!isNew && old['Статус'] === 'стоит') for (const c of ['Название', 'Русское', 'Тип'])
+        if (r[c] && clean(r[c]) !== old[c]) err(`«${c}» стоящей зоны меняется только при «применяй» (--apply)`);
+    }
+
+    const stamp = t => (t ? (/^\[/.test(t) ? t : `[${tag}] ${t}`) : '');
+    let z;
+    if (isNew) {
+      for (const c of ['Название', 'Русское', 'Тип', 'Статус']) if (!r[c]) err(`«${c}» пусто`);
+      const same = new Set();
+      for (const c of ['Название', 'Русское']) for (const n of String(r[c] ?? '').split(';')) for (const k of names.get(norm(n)) ?? []) same.add(k);
+      if (same.size && r['Что'] !== 'новая, не дубль') err(`такое же название уже у ${[...same].join(', ')} — «дополнить» ту запись, а если это другая культура — «новая, не дубль»`);
+      const mine = wordsOf(r), like = [];
+      for (const o of zones) { const w = [...wordsOf(o)].filter(x => mine.has(x) && freq.get(x) <= 3); if (w.length && !same.has(o.key)) like.push(`${o.key} («${o['Русское'] || o['Название']}», ${o['Статус']}; общее: ${w.join(', ')})`); }
+      if (like.length) hints.push(`${at}: похожие записи — проверь, не дубль ли: ${like.slice(0, 5).join('; ')}${like.length > 5 ? ` … ещё ${like.length - 5}` : ''}`);
+      z = Object.fromEntries(ZONE_COLS.map(c => [c, clean(r[c])]));
+      for (const c of ['Начало — надёжность', 'Конец — надёжность']) if (!z[c]) z[c] = 'неизвестно';
+      z['Примечание'] = stamp(z['Примечание']);
+      zones.push(z); byKey.set(z.key, z); addName(z);
+      report.push(`+ ${z.key} — ${z['Русское']} · ${z['Тип']} · ${z['Начало'] || '?'} … ${z['Конец'] || '?'} · ${z['Статус']}${z['Пункты'] ? ` · ${z['Пункты']}` : ''}`);
+    } else {
+      z = old; const ch = [];
+      const set = (c, v) => { if (v && v !== z[c]) { ch.push(`${c}: «${z[c]}» → «${v}»`); z[c] = v; } };
+      for (const c of ['Название', 'Русское', 'Тип', 'Начало', 'Начало — надёжность', 'Конец', 'Конец — надёжность', 'Статус']) set(c, clean(r[c]));
+      const have = splitItems(z['Пункты']), add = splitItems(r['Пункты']).filter(x => !have.includes(x));
+      if (add.length) { z['Пункты'] = [...have, ...add].join(', '); ch.push(`Пункты +${add.join(', ')}`); }
+      for (const c of ['Источник дат', 'Предшественник', 'Преемник']) {
+        const v = clean(r[c]); if (!v || z[c].includes(v)) continue;
+        z[c] = !z[c] ? v : c === 'Источник дат' ? `${z[c]} | ${stamp(v)}` : `${z[c]}; ${v}`; ch.push(`${c} +«${v.slice(0, 70)}${v.length > 70 ? '…' : ''}»`);
+      }
+      const note = stamp(clean(r['Примечание']));
+      if (note && !z['Примечание'].includes(note)) { z['Примечание'] = z['Примечание'] ? `${z['Примечание']} | ${note}` : note; ch.push('Примечание +'); }
+      report.push(ch.length ? `~ ${z.key} (${z['Статус']}) — ${ch.join('; ')}` : `= ${z.key} — уже есть, без изменений`);
+    }
+    if (z['Начало'] && z['Конец'] && Number(z['Начало']) > Number(z['Конец'])) err(`«Начало» ${z['Начало']} позже, чем «Конец» ${z['Конец']}`);
+    if (apply) {
+      const on = [...new Set(maps.filter(m => m.key === z.key).map(m => Number(m['Карта'])))].sort((a, b) => a - b);
+      if (z['Статус'] === 'стоит' && !on.length) err('статус «стоит», а строк «зона × карта» с этим key нет (сначала add-missing и key)');
+      if (z['Статус'] !== 'стоит' && on.length) err(`зона есть на картах ${on.join(', ')}, а статус «${z['Статус']}»`);
+      const v = on.join(', ');
+      if (v !== z['Карты']) { report.push(`    ${z.key}: Карты «${z['Карты']}» → «${v}»`); z['Карты'] = v; }
+    }
+  }
+  return { errors, hints, report };
+}
+
+function list(args) {
+  const opt = { write: args.includes('--write'), apply: args.includes('--apply') };
+  const ti = args.indexOf('--tag'); opt.tag = ti >= 0 ? args[ti + 1] : '';
+  const file = args.find((a, i) => !a.startsWith('--') && (ti < 0 || i !== ti + 1));
+  if (!file || !opt.tag || opt.tag.startsWith('--')) { console.log('usage: node tools/zones-registry.mjs list FILE --tag "16.12, Азия-5000 чат 7" [--write] [--apply]'); process.exit(1); }
+  opt.tag = opt.tag.replace(/^\[|\]$/g, '');
+  const rows = readTsv(file).map(r => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, k === '_line' ? v : clean(v)])));
+  const unknown = Object.keys(rows[0] ?? {}).filter(c => !['_line', 'Что', ...ZONE_COLS].includes(c));
+  if (!rows.length || unknown.length) { console.error(rows.length ? `неизвестные столбцы: ${unknown.join(', ')}; можно: Что, ${ZONE_COLS.join(', ')}` : 'список пуст'); process.exit(1); }
+  const zones = readTsv(ZONES_FILE), maps = readTsv(MAPS_FILE);
+  const { errors, hints, report } = applyList(zones, maps, rows, opt);
+  console.log(report.join('\n'));
+  if (hints.length) console.log('? ' + hints.join('\n? '));
+  const n = c => report.filter(l => l.startsWith(c)).length;
+  console.log(`итог: строк ${rows.length}; новых ${n('+')}, дополнено ${n('~')}, без изменений ${n('=')}, ошибок ${errors.length}`);
+  if (errors.length) { console.error('! ' + errors.join('\n! ') + '\nничего не записано'); process.exit(1); }
+  if (!opt.write) { console.log('пробный прогон — ничего не записано; записать: та же команда с --write'); return; }
+  // only the rows of the list are rewritten: every other line stays byte for byte
+  const text = fs.readFileSync(ZONES_FILE, 'utf8'), eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const lines = text.split(eol), touched = new Set(rows.map(r => r.key)), line = z => ZONE_COLS.map(c => clean(z[c])).join('\t');
+  while (lines.length && !lines[lines.length - 1]) lines.pop();
+  const byKey = new Map(zones.map(z => [z.key, z])), seen = new Set();
+  const out = lines.map((l, i) => { const k = l.split('\t')[0]; if (!i || !touched.has(k)) return l; seen.add(k); return line(byKey.get(k)); });
+  for (const r of rows) if (!seen.has(r.key)) { out.push(line(byKey.get(r.key))); seen.add(r.key); }
+  fs.writeFileSync(ZONES_FILE, out.join(eol) + eol);
+  console.log('записано: corrections/zones.tsv (проверка — node tools/check-zones.mjs)');
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === 'init') init(rest[0] === '--out' ? path.resolve(rest[1]) : CORR);
   else if (cmd === 'add-missing') addMissing();
-  else { console.log('usage: node tools/zones-registry.mjs init [--out DIR] | add-missing'); process.exit(1); }
+  else if (cmd === 'list') list(rest);
+  else { console.log('usage: node tools/zones-registry.mjs init [--out DIR] | add-missing | list FILE --tag "…" [--write] [--apply]'); process.exit(1); }
 }
