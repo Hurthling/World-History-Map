@@ -15,12 +15,16 @@
 #                 alternatives; several words in one alternative — all of them.
 #                 Case, «ё/е» and diacritics are ignored.
 #   --lab N       lab number (letters and digits only are compared, part of it is enough)
-#   --src T       text in «Источник» (author, year, file name)
+#   --src T       text in «Источник» (author, year, file name) — or in «также: <source>»
+#                 of «Оценка»: the same date read in a second publication (item С-30 п. 5)
 #   --uchteno T   text in «Учтено» (item number, registry key)
 #   --stamp T     text in «Записано», e.g. "11.12 (Азия-5000, чат 4)"
 #   --year Y      the calibrated range («Калиброванная, до н. э.») comes within
 #                 --range years of Y (default 1000; rows without a range — not shown)
-#   --window Y    «Окна карт» has Y (−10000 / −8000 / −6000 / −5000, ±250)
+#   --window Y    the calibrated range comes within ±250 years of the map date Y — computed
+#                 from «Калиброванная, до н. э.», not from the column «Окна карт» (item С-30
+#                 п. 4), so any year works; a row without a range — by the column; the windows shown are computed the same way for
+#                 the years of WINDOWS in tools/opis_common.py
 #   --box W,S,E,N coordinates in «Район» inside the box (rows without coordinates —
 #                 not shown, counted in the summary)
 #   --lines N,N…  only these line numbers of source-dates.tsv (header = line 1);
@@ -38,10 +42,11 @@
 # tools/c14.mjs (it reads the inventory too).
 # =============================================================================
 import os, re, sys, unicodedata, collections
+sys.dont_write_bytecode = True   # no __pycache__ in the project folder
+from opis_common import WINDOWS, HALF, coords_of, cal_range, windows_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
-WINDOWS = (-10000, -8000, -6000, -5000)
 
 # ---------- arguments ----------
 opt, words = {}, []
@@ -65,19 +70,18 @@ def fold(s):
     s = unicodedata.normalize('NFKD', (s or '').lower().replace('ё', 'е'))
     return ''.join(c for c in s if not unicodedata.combining(c))
 norm_lab = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper())
-COORD = re.compile(r'([−-]?\d{1,3}[.,]\d+)\s*/\s*([−-]?\d{1,3}[.,]\d+)')   # as coordsOf() in tools/c14-load.mjs
-def coords_of(text):
-    m = COORD.search(text or '')
-    if not m: return None
-    lat, lon = (float(v.replace('−', '-').replace(',', '.')) for v in m.groups())
-    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
-def cal_range(text):
-    n = [int(v.replace('−', '-')) for v in re.findall(r'[−-]?\d+', text or '')]
-    return (min(n[:2]), max(n[:2])) if len(n) >= 2 else None
+def wins_of(cell, column=''):
+    """Map years, as text: from «Калиброванная, до н. э.»; no range there — what the column
+    «Окна карт» says (old summary rows: the windows were written by hand)."""
+    r = cal_range(cell)
+    return [str(y) for y in windows_of(*r)] if r else re.findall(r'-\d{4,}', (column or '').replace('−', '-'))
+def also(note):      # «также: <source>» parts of «Оценка» (item С-30 п. 5)
+    return ' '.join(p for p in (note or '').split(' · ') if p.startswith('также: '))
 
 alts = [fold(a).split() for a in ' '.join(words).split('|') if a.strip()]
 year = int(opt['year']) if 'year' in opt else None
 rng = int(opt.get('range', 1000))
+window = int(opt['window'].replace('−', '-')) if 'window' in opt else None
 box = [float(v) for v in opt['box'].split(',')] if 'box' in opt else None
 if box and len(box) != 4: sys.exit('--box W,S,E,N')
 MAX = int(opt.get('max', 150))
@@ -98,10 +102,14 @@ for n, l in enumerate(lines[1:], 2):
         hay = fold(' '.join((g('Стоянка, слой'), g('Район'), g('Культура'))))
         if not any(all(w in hay for w in alt) for alt in alts): continue
     if 'lab' in opt and norm_lab(opt['lab']) not in norm_lab(g('Лаб. номер')): continue
-    if 'src' in opt and fold(opt['src']) not in fold(g('Источник')): continue
+    if 'src' in opt and fold(opt['src']) not in fold(g('Источник')) and fold(opt['src']) not in fold(also(g('Оценка'))): continue
     if 'uchteno' in opt and fold(opt['uchteno']) not in fold(g('Учтено')): continue
     if 'stamp' in opt and opt['stamp'] not in g('Записано'): continue
-    if 'window' in opt and opt['window'].replace('−', '-') not in g('Окна карт').split(', '): continue
+    if window is not None:
+        r = cal_range(g('Калиброванная, до н. э.'))
+        if r is None:
+            if str(window) not in wins_of('', g('Окна карт')): skipped['без калиброванной даты (--window)'] += 1; continue
+        elif r[0] > window + HALF or r[1] < window - HALF: continue
     if year is not None:
         r = cal_range(g('Калиброванная, до н. э.'))
         if not r: skipped['без калиброванной даты (--year)'] += 1; continue
@@ -137,7 +145,8 @@ else:
             v = f[H['В базе']]
             why = [w for w in ('расхождение с базой', 'ошибка базы', 'место неточно') if w in v]
             cal = f[H['Калиброванная, до н. э.']]
-            if cal: cal += f' (мед. {f[H["Медиана"]]}' + (f'; окна {f[H["Окна карт"]]}' if f[H['Окна карт']] else '') + ')'
+            w = ', '.join(wins_of(cal, f[H['Окна карт']]))
+            if cal: cal += f' (мед. {f[H["Медиана"]]}' + (f'; окна {w}' if w else '') + ')'
             cells = [f[H['Дата как в источнике']] or '—', f[H['Лаб. номер']] or '—', cal or 'не калибр.',
                      ('[' + ', '.join(why) + '] — ниже') if why else (v or '—')]
             if f[H['Учтено']]: cells.append('учтено: ' + f[H['Учтено']])
@@ -153,8 +162,7 @@ for _, f in found:
       else 'ошибка базы' if 'ошибка базы' in v else 'без сверки' if not v else 'прочее'] += 1
     if 'место неточно' in v: c['место неточно'] += 1
     if not coords_of(f[H['Район']]): c['без координат'] += 1
-    for w in f[H['Окна карт']].split(', '):
-        if w: c['окно ' + w] += 1
+    for w in wins_of(f[H['Калиброванная, до н. э.']], f[H['Окна карт']]): c['окно ' + w] += 1
 head = ', '.join(f'{k} {c[k]}' for k in ('= база', 'нет', 'расхождение', 'ошибка базы', 'место неточно', 'без сверки', 'прочее') if c[k])
 wins = ', '.join(f'{w} — {c["окно " + str(w)]}' for w in WINDOWS if c['окно ' + str(w)]) or 'ни в одном'
 more = f' (показано {MAX}; ещё {len(found) - MAX} — сузь запрос или --max N)' if len(found) > MAX else ''

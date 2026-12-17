@@ -3,7 +3,20 @@
 # (corrections/source-dates.tsv), checking each one against p3k14c and NERD
 # (tools/c14-data/nerd.csv.gz, item С-21: a NERD date counts only when p3k14c has
 # no such lab number; the verdict then says «[NERD]») by lab number.
-# Item С-10 (owner 24.11.2026, variant a): new rows only; old rows are not touched.
+# Item С-10 (owner 24.11.2026, variant a): new rows; old rows are not touched —
+# except one case (item С-30 п. 5, owner 16.12.2026): THE SAME DATE FROM A SECOND
+# PUBLICATION gets no new row, it is added to the old one:
+#   - the same lab number in the inventory — by itself: empty cells of the old row are
+#     filled (district, material, culture, calibration …), «Оценка» gets «также:
+#     <source>» (with the source's own number when the date differs, and its own remark),
+#     «Записано» — «· дописано <stamp>». What is filled is never overwritten; cells that
+#     differ are listed. The same source again — nothing to add, the row is skipped;
+#   - no lab number on one of the two sides, but the same age ± error (or the same ready
+#     calibrated range) and the same place (≤ 30 km or a similar name; not asked when the
+#     age and the error are both not round, «6797 ± 71») — only shown:
+#     «похоже на строку N». Opus decides in the input column «Строка»: N — add to line N
+#     of source-dates.tsv, «новая» — a new row. Undecided rows stop the writing.
+#   Before old rows are changed, the inventory is copied to tools/.cache/source-dates.bak.tsv.
 # Place (item С-22, owner 08.12): give «Район» with «(lat / lon)» when the source
 # or a quick web search gives it — inventory dates with coordinates take part in
 # the gap check and the reverse check (tools/c14.mjs, tools/zone-dates.mjs).
@@ -14,7 +27,7 @@
 #                  (order free; extra columns ignored):
 #                    Источник, Стоянка, Дата, Лаб. номер, Культура, Оценка, Учтено
 #                  optional: Район, Материал, Кривая (N / S / нет), Калиброванная,
-#                  В базе
+#                  В базе, Строка (N / новая — see above)
 #                  «Калиброванная» (item С-28 п. 1(а), owner 14.12.2026): a ready
 #                  calibrated range from the source — written as given, NOT
 #                  calibrated again: BC («-5550 … -5050», «5740–5460 cal BC»,
@@ -76,11 +89,12 @@
 # calibrate: marine shell etc.), else SHCal20 south of the equator (base
 # latitude), else IntCal20.
 # =============================================================================
-import csv, gzip, os, re, subprocess, sys, collections
+import csv, difflib, gzip, math, os, re, shutil, subprocess, sys, collections
+sys.dont_write_bytecode = True   # no __pycache__ in the project folder
+from opis_common import WINDOWS, coords_of, cal_range, windows_of   # map windows — one place (item С-30 п. 4)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
-WINDOWS = (-10000, -8000, -6000, -5000)   # map dates with an inventory window (±250)
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 if len(args) != 2:
@@ -131,7 +145,7 @@ def calibrate(age, err, south):
     if not m: return '', '', ''
     nums = [int(x.replace(' ', '')) for x in re.findall(r'\d[\d ]*\d|\d', m.group(1))]
     a, b, med = -(max(nums) - 1950), -(min(nums) - 1950), -(int(m.group(2).replace(' ', '')) - 1950)
-    wins = ', '.join(str(y) for y in WINDOWS if a <= y + 250 and b >= y - 250)
+    wins = ', '.join(map(str, windows_of(a, b)))
     return f'{a} … {b}', str(med), wins
 
 # ---------- item С-28: a ready calibrated range, half-life 5730 ----------
@@ -169,7 +183,7 @@ def given_cal(text):
     ys = [conv(v) for v in nums]
     a, b = min(ys), max(ys)
     med = conv(med_given) if med_given is not None and a <= conv(med_given) <= b else round((a + b) / 2)
-    wins = ', '.join(str(y) for y in WINDOWS if a <= y + 250 and b >= y - 250)
+    wins = ', '.join(map(str, windows_of(a, b)))
     return f'{a} … {b}' + (' ' + note.strip() if note.strip() else ''), str(med), wins
 
 P5730 = re.compile(r'±\s*\d+\s*(?:BP|л\.\s*н\.)?\s*\(\s*5730\s*\)|период\w*\s+(?:полураспада\s+)?5730|half[- ]?life\s+(?:of\s+)?5730|T\s*1/2\s*=?\s*5730', re.I)
@@ -189,7 +203,8 @@ for l in inv_text.split('\n')[1:]:
     for p in parts(f[H['В базе']]):
         for k in ('ошибка базы:', 'место неточно:'):
             if p.startswith(k): KNOWN[norm(f[H['Лаб. номер']])].setdefault(k, p)
-stamps = {l.rstrip('\r').split('\t')[H['Записано']] for l in inv_text.split('\n')[1:] if l.count('\t') >= H['Записано']}
+stamps = {x.removeprefix('дописано ') for l in inv_text.split('\n')[1:] if l.count('\t') >= H['Записано']
+          for x in l.rstrip('\r').split('\t')[H['Записано']].split(' · ')}
 if STAMP in stamps and not FORCE:
     sys.exit(f'rows with the stamp "{STAMP}" are already in the inventory (use --force to add more)')
 
@@ -280,15 +295,122 @@ for x in rows_in:
     if given: row[H['В базе']] = ' · '.join(sorted(have, key=lambda p: next((i for i, k in enumerate(KINDS) if p.startswith(k)), 9)))
     out.append(row)
 
-# ---------- output ----------
-# Coordinates in «Район»: the same rule as coordsOf() in tools/c14-load.mjs
-COORD = re.compile(r'([−-]?\d{1,3}[.,]\d+)\s*/\s*([−-]?\d{1,3}[.,]\d+)')
-def coords_of(text):
-    m = COORD.search(text or '')
-    if not m: return None
-    lat, lon = (float(v.replace('−', '-').replace(',', '.')) for v in m.groups())
-    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
+# ---------- the same date from a second publication (item С-30 п. 5) ----------
+INV_LINES = [l.rstrip('\r') for l in inv_text.split('\n')]
+OLD = {n: f for n, f in ((n, l.split('\t')) for n, l in enumerate(INV_LINES[1:], 2)) if len(f) == len(header)}
+lab_key = lambda s: norm(s) if re.search(r'\d', s or '') and not re.search(r'[;…&]|,\s', s) else ''   # one number, not a list
+OLD_LAB, OLD_AGE, OLD_CAL = (collections.defaultdict(list) for _ in range(3))
+for n, f in OLD.items():
+    if lab_key(f[H['Лаб. номер']]): OLD_LAB[lab_key(f[H['Лаб. номер']])].append(n)
+    v = age_err(f[H['Дата как в источнике']])
+    if v: OLD_AGE[round(v[0])].append((n, v))
+    elif cal_range(f[H['Калиброванная, до н. э.']]): OLD_CAL[cal_range(f[H['Калиброванная, до н. э.']])].append(n)
+TR = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 'a b v g d e e zh z i i k l m n o p r s t u f kh ts ch sh sh  y  e iu ia'.split(' ')))
+def words(s):   # a site's name as Latin words of 4+ letters (Cyrillic — transliterated)
+    s = ''.join(TR.get(c, c) for c in (s or '').split(',')[0].lower())
+    return [w for w in re.findall(r'[^\W\d_]+', s) if len(w) >= 4]
+def same_place(a, b):
+    p, q = coords_of(a[H['Район']]), coords_of(b[H['Район']])
+    if p and q:
+        r = math.pi / 180
+        h = math.sin((q[0] - p[0]) * r / 2) ** 2 + math.cos(p[0] * r) * math.cos(q[0] * r) * math.sin((q[1] - p[1]) * r / 2) ** 2
+        if 12742 * math.asin(math.sqrt(h)) <= 30: return True
+    return any(difflib.SequenceMatcher(None, u, v).ratio() >= 0.75 for u in words(a[H['Стоянка, слой']]) for v in words(b[H['Стоянка, слой']]))
+def look_alike(row):
+    """Lines of the inventory that look like this row: no lab number on one side at least."""
+    v = age_err(row[H['Дата как в источнике']]); r = cal_range(row[H['Калиброванная, до н. э.']])
+    if v: cand = [n for d in (-1, 0, 1) for n, w in OLD_AGE.get(round(v[0]) + d, []) if abs(w[0] - v[0]) <= 1 and abs(w[1] - v[1]) <= 1]
+    else: cand = OLD_CAL.get(r, []) if r else []
+    k = lab_key(row[H['Лаб. номер']])
+    # «6797 ± 71»: neither number is round — an exact match is no accident, the spelling of the site may differ
+    odd = v and v[0] % 10 and v[1] % 5
+    return [n for n in cand if not (k and lab_key(OLD[n][H['Лаб. номер']])) and (odd or same_place(row, OLD[n]))]
+files_of = lambda s: {m.strip().lower() for m in re.findall(r'[^/\\;()]+\.(?:pdf|docx?|xlsx?|html?|txt)\b', s or '', re.I)}
+def same_source(f, src):
+    """Is src already the source of this old row — its own or an added one («также: …»)? By the text or the file name."""
+    have = [f[H['Источник']]] + [p[7:] for p in f[H['Оценка']].split(' · ') if p.startswith('также: ')]
+    return any(h == src or h.startswith(src + ' — ') or files_of(h) & files_of(src) for h in have)
+def other_age(f, row):
+    a, b = age_err(f[H['Дата как в источнике']]), age_err(row[H['Дата как в источнике']])
+    return bool(b) and (not a or abs(a[0] - b[0]) > 1 or abs(a[1] - b[1]) > 1)
+def merge(n, row):
+    """Add a row to line n: (filled cells, differing cells, the old row changed?)."""
+    f = OLD[n]; filled, differ = [], []
+    note = f[H['Оценка']]
+    if same_source(f, row[H['Источник']]): return [], [], False
+    other = other_age(f, row)
+    if other: differ.append(f'дата: «{f[H["Дата как в источнике"]]}» / «{row[H["Дата как в источнике"]]}»')
+    for c in ('Район', 'Лаб. номер', 'Материал', 'Культура', 'В базе', 'Учтено'):
+        x, y = f[H[c]].strip(), row[H[c]].strip()
+        if y and not x: f[H[c]] = y; filled.append(f'{c} = {y}')
+        elif c == 'Лаб. номер':
+            if y and norm(x) != norm(y): differ.append(f'{c}: «{x}» / «{y}»')
+        elif c == 'Район' or (c == 'Учтено' and y.startswith('не ')): pass   # the place — by coordinates, below; «не сверено …» says nothing new
+        elif y and x != y: differ.append(f'{c}: «{x}» / «{y}»')
+    p, q = coords_of(f[H['Район']]), coords_of(row[H['Район']])
+    if p and q and not same_place(f, row): differ.append(f'место: {p} / {q}')
+    if q and not p and row[H['Район']] != f[H['Район']]: differ.append('координаты есть только у второй публикации — дописать в «Район» руками')
+    if not f[H['Калиброванная, до н. э.']].strip() and row[H['Калиброванная, до н. э.']] and not other:
+        for c in ('Калиброванная, до н. э.', 'Медиана', 'Окна карт'): f[H[c]] = row[H[c]]
+        filled.append(f'Калиброванная = {row[H["Калиброванная, до н. э."]]}')
+    own = row[H['Оценка']].replace(' · ', '; ')
+    if re.search('не в проверки', own, re.I):
+        differ.append(f'оценка «{own}» — в старую строку не перенесена, решить руками'); own = ''
+    tail = '; '.join(x for x in ((f'там: {row[H["Дата как в источнике"]]}' if other else ''), own) if x)
+    f[H['Оценка']] = ' · '.join(x for x in (note, f'также: {row[H["Источник"]]}' + (f' — {tail}' if tail else '')) if x)
+    f[H['Записано']] += f' · дописано {STAMP}'
+    return filled, differ, True
 
+merged, skipped_same, alike, MERGED, new_out, new_given = [], [], [], set(), [], set()
+for i, (x, row) in enumerate(zip(rows_in, out), 1):
+    want = (x.get('Строка') or '').strip()
+    k = lab_key(row[H['Лаб. номер']])
+    n = None
+    if re.fullmatch(r'\d+', want):
+        n = int(want)
+        if n not in OLD: sys.exit(f'вход, строка {i}: «Строка» = {want} — такой строки в описи нет')
+    elif not want and k and OLD_LAB.get(k):
+        # several old rows with this number (before С-30): the one with the same age, else the first
+        v = age_err(row[H['Дата как в источнике']])
+        n = min(OLD_LAB[k], key=lambda m: (not (v and (w := age_err(OLD[m][H['Дата как в источнике']])) and abs(w[0] - v[0]) <= 1), m))
+        # one source, one number, two different dates (two fractions, a misprint): a row of its own, as before С-30
+        if same_source(OLD[n], row[H['Источник']]) and other_age(OLD[n], row): n = None
+    elif want and not re.match('нов', want, re.I):
+        sys.exit(f'вход, строка {i}: «Строка» = «{want}» — нужно число или «новая»')
+    if n is not None:
+        filled, differ, changed = merge(n, row)
+        if changed:
+            MERGED.add(n)
+            merged.append((n, row, filled, differ, [m for m in OLD_LAB.get(k, []) if m != n] if k else []))
+        else: skipped_same.append((n, row))
+        continue
+    new_out.append(row)
+    if i in GIVEN: new_given.add(len(new_out))
+    if not want:
+        hit = look_alike(row)
+        if hit: alike.append((i, row, hit))
+ALL_IN, out, GIVEN = len(out), new_out, new_given
+
+def old_rows_report():
+    short = lambda r: f'{r[H["Стоянка, слой"]][:50]} | {r[H["Дата как в источнике"]][:40]} | {r[H["Лаб. номер"]] or "—"}'
+    if merged:
+        print(f'Дописать в старые строки — {len(merged)} (новых строк для них нет; «!» — поля расходятся, старое оставлено):')
+        for n, row, filled, differ, more in merged:
+            print(f'{"!" if differ else " "} строка {n}: {OLD[n][H["Стоянка, слой"]][:50]} ← {short(row)}')
+            if filled: print('       заполнено: ' + '; '.join(filled))
+            if differ: print('       расходится (в описи / во входе): ' + '; '.join(differ))
+            if more: print(f'       тот же номер ещё в строках {", ".join(map(str, more))} — не тронуты')
+    if skipped_same:
+        print(f'Уже в описи из этого же источника — {len(skipped_same)}, пропущены: ' + ', '.join(f'{r[H["Лаб. номер"]] or "без номера"} (строка {n})' for n, r in skipped_same))
+    if alike:
+        print(f'Похоже на строки описи — {len(alike)}, решить (столбец «Строка»: номер — дописать туда, «новая» — завести):')
+        for i, row, hit in alike:
+            print(f'? вход {i}: {short(row)}')
+            for n in hit[:4]: print(f'       похоже на строку {n}: {short(OLD[n])} | {OLD[n][H["Источник"]][:60]}')
+def old_rows_summary():
+    return f'старые строки: дописано {len(merged)}, пропущено (тот же источник) {len(skipped_same)}, похожих без решения {len(alike)}; всего во входе {ALL_IN}'
+
+# ---------- output ----------
 def summary(rows):
     # «итог»: verdicts, rows without coordinates, map windows, sources
     c = collections.Counter()
@@ -315,7 +437,9 @@ if not DRY or FULL:
         print('discrepancies with p3k14c (put them into the chat write-up):'); print('\n'.join(diffs))
 if DRY and FULL:
     for r in out: print('\t'.join(r))
-    print(summary(out))
+    for n, *_ in merged: print(f'[строка {n}]\t' + '\t'.join(OLD[n]))
+    old_rows_report()
+    print(summary(out)); print(old_rows_summary())
     sys.exit()
 if DRY:
     srcs = {}
@@ -350,11 +474,29 @@ if DRY:
             if full: cells += [f'{k}: {r[H[c]]}' for k, c in (('материал', 'Материал'), ('оценка', 'Оценка')) if r[H[c]]]
             print(('  ! ' if why else '    ') + f'{i}. ' + ' | '.join(cells))
             if why: print(f'       в базе: {v}')
-    print(summary(out))
+    old_rows_report()
+    print(summary(out)); print(old_rows_summary())
     sys.exit()
-NL = '\r\n' if '\r\n' in inv_text else '\n'
-with open(INV, 'a', encoding='utf-8', newline='') as f:
-    if not inv_text.endswith(('\n', '\r\n')): f.write(NL)
-    f.write(NL.join('\t'.join(r) for r in out) + NL)
+if alike:
+    old_rows_report()
+    sys.exit('НЕ ЗАПИСАНО: у похожих строк нет решения — заполни во входе столбец «Строка» (номер строки описи или «новая»)')
+raw = open(INV, encoding='utf-8', newline='').read()   # with the BOM and line ends as they are
+NL = '\r\n' if '\r\n' in raw else '\n'
+if MERGED:
+    os.makedirs(os.path.join(ROOT, 'tools', '.cache'), exist_ok=True)
+    shutil.copyfile(INV, os.path.join(ROOT, 'tools', '.cache', 'source-dates.bak.tsv'))
+    lines = raw.split('\n')
+    for n in MERGED: lines[n - 1] = '\t'.join(OLD[n]) + ('\r' if lines[n - 1].endswith('\r') else '')
+    raw = '\n'.join(lines)
+if out:
+    if not raw.endswith('\n'): raw += NL
+    raw += NL.join('\t'.join(r) for r in out) + NL
+if MERGED:
+    with open(INV, 'w', encoding='utf-8', newline='') as f: f.write(raw)
+elif out:
+    with open(INV, 'a', encoding='utf-8', newline='') as f:
+        if not inv_text.endswith('\n'): f.write(NL)
+        f.write(NL.join('\t'.join(r) for r in out) + NL)
 print(f'written: {len(out)} rows → corrections/source-dates.tsv')
-print(summary(out))
+old_rows_report()
+print(summary(out)); print(old_rows_summary())

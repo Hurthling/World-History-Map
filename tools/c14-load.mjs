@@ -17,12 +17,14 @@
 //      age — both shown with ⚠ (CONFLICT; to be sorted out by the first publication).
 //      The databank's own calibrated ranges are not used: the 14C age is calibrated here;
 //   4. the date inventory (corrections/source-dates.tsv) — dates read in our own
-//      sources: rows with one measurement («A ± E») or a lab number AND a
-//      calibrated range in «Калиброванная, до н. э.» (the range is taken as it is:
-//      it was computed when the row was written; marine / OSL rows keep the
-//      inventory's own range or are skipped when it has none). Dropped: «= база»,
-//      rows whose lab number is in p3k14c / NERD / China with the same value, group rows
-//      (several «±» or «…»), author's estimates without a measurement.
+//      sources: EVERY row with «Калиброванная, до н. э.» filled (item С-29, owner
+//      16.12.2026: the default is «take») — with or without «A ± E» and a lab number,
+//      the author's estimates and group rows too (the range is taken as it is: it was
+//      computed when the row was written; a single year — a point). Dropped only:
+//      «= база»; rows whose lab number(s) are in p3k14c / NERD / China with the same
+//      value; rows marked «не в проверки: <reason>, <item>» in «Оценка». Such a date
+//      without a measurement carries the note «по автору», a group row — «сводная
+//      строка»: a group row that decides something goes to the owner (mark it or split it).
 //      Site name: «Стоянка, слой» up to the first comma outside brackets (item С-28 п. 2(б)).
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
 //      in p3k14c / NERD («место — по базе»); none at all — no coordinates (the
@@ -73,6 +75,15 @@ export function coordsOf(text) {
   const lat = num(m[1]), lon = num(m[2]);
   return Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? [lat, lon] : null;
 }
+// every «A ± E» of a cell (a group row has several)
+const agesErr = s => [...String(s || '').matchAll(/(\d[\d\s  ]*)\s*±\s*(\d+)/g)].map(m => [Number(m[1].replace(/\D/g, '')), Number(m[2])]);
+// «Калиброванная, до н. э.»: «-A … -B» (a note after it is allowed) or a single year «≈ -5300» -> [old, young]
+const calOf = s => {
+  const t = String(s || '').replace(/−/g, '-');
+  const m = /(-?\d+)\s*…\s*(-?\d+)/.exec(t); if (m) return [Number(m[1]), Number(m[2])];
+  const p = /^\s*[≈~]?\s*(-?\d{1,6})\s*$/.exec(t); return p ? [Number(p[1]), Number(p[1])] : null;
+};
+const SKIP = /не в проверки/i;   // the mark in «Оценка» (item С-29)
 const ageErr = s => { const m = /(\d[\d\s  ]*)\s*±\s*(\d+)/.exec(s || ''); return m ? [Number(m[1].replace(/\D/g, '')), Number(m[2])] : null; };
 // The site's name in the inventory: up to the first comma OUTSIDE brackets (item С-28 п. 2(б)):
 // «Xinglong (Hebei, Kangbao), layer 2» -> «Xinglong (Hebei, Kangbao)», not «Xinglong (Hebei».
@@ -115,7 +126,7 @@ export function loadDates(o = {}) {
     }
   }
   const stats = { p3k14c: base.length, nerd: 0, nerdDup: 0, china: 0, chinaDup: 0, chinaDupNear: 0, chinaAmbig: 0, chinaConflict: 0,
-    opis: 0, opisNoPlace: 0, opisDup: 0, moved: 0 };
+    opis: 0, opisNoPlace: 0, opisDup: 0, opisAuthor: 0, opisGroup: 0, opisSkip: 0, moved: 0 };
   const extra = [], MOVE = new Map(), CONFLICT = new Map();
   if (!useNerd && !useOpis && !useChina) return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
   const stamp = [join(DIR, 'p3k14c.csv.gz'), join(DIR, 'nerd.csv.gz'), join(DIR, 'china.csv.gz'), INV, SELF].map(f => statSync(f).mtimeMs + ':' + statSync(f).size).join(';') + ';' + useNerd + useOpis + useChina;
@@ -230,15 +241,21 @@ export function loadDates(o = {}) {
     for (const f of inv) {
       const g = h => (f[I[h]] || '').trim();
       const ds = g('Дата как в источнике'), vb = g('В базе'), labRaw = g('Лаб. номер');
-      const cal = /(-?\d+)\s*…\s*(-?\d+)/.exec(g('Калиброванная, до н. э.'));
+      const cal = calOf(g('Калиброванная, до н. э.'));
       const k = labKey(labRaw), ae = ageErr(ds), own = coordsOf(g('Район'));
       const hits = k ? byLab.get(k) || [] : [];
       // «место неточно» with our own coordinates: move the base date
       if (k && own && /место неточно/.test(vb) && hits.length && !MOVE.has(k)) { MOVE.set(k, own); stats.moved++; }
       if (vb.startsWith('= база')) continue;
-      const nPm = (ds.match(/±/g) || []).length;
-      if (!cal || nPm > 1 || /…/.test(ds) || (!nPm && !k)) continue;
+      if (!cal) continue;
+      if (SKIP.test(g('Оценка'))) { stats.opisSkip++; continue; }
+      const all = agesErr(ds), group = all.length > 1 && !/в источнике[^)]*5730/.test(ds) || /±.*…|…\s*\d[\d\s]*±/.test(ds);
       const errata = /ошибка базы/.test(vb);
+      // a group row whose lab numbers are all in the base with these values: the base has the dates
+      if (group && !errata) {
+        const ks = labRaw.split(/[;,]/).map(labKey).filter(Boolean);
+        if (ks.length && ks.every(q => (byLab.get(q) || []).some(h => all.some(x => Math.abs(h.age - x[0]) <= 1)))) { stats.opisDup++; continue; }
+      }
       if (hits.length && !errata && (!ae || hits.some(h => Math.abs(h.age - ae[0]) <= 1 && Math.abs(h.err - ae[1]) <= 1))) { stats.opisDup++; continue; }
       const id = k || g('Стоянка, слой') + '|' + ds;
       if (seen.has(id)) { stats.opisDup++; continue; }
@@ -247,12 +264,14 @@ export function loadDates(o = {}) {
       let lat = NaN, lon = NaN, key; const note = [];
       if (own) { [lat, lon] = own; }
       else if (hits.length) { lat = hits[0].lat; lon = hits[0].lon; key = hits[0].key; note.push('место — по базе'); }
-      if (own && !k && ae && sameValNear(ae[0], ae[1], lat, lon)) { stats.opisDup++; continue; }
+      if (own && !k && ae && (group ? all : [ae]).every(x => sameValNear(x[0], x[1], lat, lon))) { stats.opisDup++; continue; }
       if (errata) note.push('ошибка базы — верная дата (опись)');
       else if (/расхождение с базой/.test(vb)) note.push('расхождение с базой');
       if (/место неточно/.test(vb) && !own) note.push('⚠ место неточно (опись)');
       if (/OSL|ОСЛ|\bTL\b/.test(ds)) note.push('OSL/TL');
-      const a = Number(cal[1]), b = Number(cal[2]);
+      if (group) { note.push('⚠ сводная строка'); stats.opisGroup++; }
+      else if (!ae && !k) { note.push('по автору — без ± и номера'); stats.opisAuthor++; }
+      const [a, b] = cal;
       const old = toBP(Math.min(a, b)), young = toBP(Math.max(a, b));
       const med = /^-?\d+$/.test(g('Медиана')) ? toBP(Number(g('Медиана'))) : Math.round((old + young) / 2);
       if (!isFinite(lat)) stats.opisNoPlace++;

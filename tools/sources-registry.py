@@ -105,7 +105,8 @@ def opis_index():
     with open(OPIS, encoding='utf-8-sig') as f:
         r = csv.DictReader(f, delimiter='\t')
         for row in r:
-            src = row.get('Источник') or ''
+            # the source, plus the second publications of the same date («также: …» in «Оценка», item С-30 п. 5)
+            src = '; '.join([row.get('Источник') or ''] + [p[7:] for p in (row.get('Оценка') or '').split(' · ') if p.startswith('также: ')])
             for seg in re.split(r'[;()]|, (?=[^,]*\.(?:pdf|txt|docx?|xlsx?|html?|csv)\b)', src):
                 seg = seg.strip().strip('`«»"')
                 if not re.search(r'\.(pdf|txt|docx?|xlsx?|html?|csv)$', seg, re.I):
