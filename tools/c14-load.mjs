@@ -63,7 +63,18 @@ export function parseCSV(text) {
 }
 
 // old normalisation (kept for the errata register, as in c14.mjs before С-21)
-export const normLab = s => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
+// a Russian lab code is read as Latin, «Ле-5387» = «Le-5387» (item С-32) — the same as lab_norm() in tools/opis_common.py
+const CYR = Object.fromEntries([...'АБВГДЕЁЖЗИІЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'].map((c, i) => [c, 'A B V G D E E ZH Z I I I K L M N O P R S T U F KH TS CH SH SH  Y  E IU IA'.split(' ')[i]]));
+const LOOK = Object.fromEntries([...'АВЕКМНОРСТУХІ'].map((c, i) => [c, 'ABEKMHOPCTYXI'[i]]));
+const ONE_LAB = /^\s*[A-ZА-ЯЁІ][A-ZА-ЯЁІ.\s/–—-]{0,14}\d+[\s–—-]*[A-ZА-ЯЁІ]?\s*$/;
+export const normLab = v => {
+  let s = String(v).toUpperCase();
+  if (/[А-ЯЁІ]/.test(s) && ONE_LAB.test(s)) {
+    const t = /[A-Z]/.test(s.match(/^\D*/)[0]) ? LOOK : CYR;
+    s = [...s].map(c => t[c] ?? CYR[c] ?? c).join('');
+  }
+  return s.replace(/[^A-Z0-9]/g, '');
+};
 // for matching between sources: a number without digits ("AAR-", "RT-") is no number
 const labKey = s => { const n = normLab(s || ''); return /\d/.test(n) ? n : ''; };
 const toBP = y => (y < 0 ? 1950 - y - 1 : 1950 - y);           // year (BC negative) -> cal BP

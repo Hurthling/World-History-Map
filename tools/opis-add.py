@@ -89,9 +89,9 @@
 # calibrate: marine shell etc.), else SHCal20 south of the equator (base
 # latitude), else IntCal20.
 # =============================================================================
-import csv, difflib, gzip, math, os, re, shutil, subprocess, sys, collections
+import csv, difflib, gzip, json, math, os, re, shutil, subprocess, sys, time, collections
 sys.dont_write_bytecode = True   # no __pycache__ in the project folder
-from opis_common import WINDOWS, coords_of, cal_range, windows_of   # map windows — one place (item С-30 п. 4)
+from opis_common import WINDOWS, coords_of, cal_range, windows_of, lab_norm as norm   # map windows — one place (item С-30 п. 4)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
@@ -102,7 +102,6 @@ if len(args) != 2:
 SRC, STAMP = args
 DRY, FORCE, FULL = '--dry' in sys.argv, '--force' in sys.argv, '--full' in sys.argv
 
-norm = lambda s: re.sub(r'[^A-Z0-9]', '', s.upper())
 base = collections.defaultdict(list)
 for r in csv.DictReader(gzip.open(os.path.join(ROOT, 'tools/c14-data/p3k14c.csv.gz'), 'rt', encoding='utf-8')):
     try:
@@ -138,7 +137,25 @@ def age_err(text):
     if not m: return None
     return float(re.sub(r'\D', '', m.group(1))), float(m.group(2))
 
+# calibrated dates are kept in tools/.cache/cal.json (item С-32): ≈ 4 dates a second, a table of
+# 1300 dates does not fit into one run of 180 s; --dry fills the file, the writing run reads it
+CAL_F = os.path.join(ROOT, 'tools/.cache/cal.json')
+CAL_STAMP = [round(os.stat(os.path.join(ROOT, p)).st_mtime) for p in ('tools/c14.mjs', 'tools/c14-data/intcal20.14c', 'tools/c14-data/shcal20.14c')]
+try: CAL = json.load(open(CAL_F, encoding='utf-8'))
+except (OSError, ValueError): CAL = {}
+if CAL.get('stamp') != CAL_STAMP: CAL = {'stamp': CAL_STAMP}
+T0 = time.time()
+def cal_save():
+    os.makedirs(os.path.dirname(CAL_F), exist_ok=True)
+    json.dump(CAL, open(CAL_F, 'w', encoding='utf-8'))
 def calibrate(age, err, south):
+    k = f'{age:.0f},{err:.0f},{"S" if south else "N"}'
+    if k not in CAL:
+        if time.time() - T0 > 140:
+            cal_save(); sys.exit(f'калибровка не закончена (готово {len(CAL) - 1}) — запустить ту же команду ещё раз; ничего не записано')
+        CAL[k] = calibrate_one(age, err, south)
+    return tuple(CAL[k])
+def calibrate_one(age, err, south):
     out = subprocess.run(['node', os.path.join(ROOT, 'tools/c14.mjs'), '--test', f'{age:.0f},{err:.0f}' + (',S' if south else '')],
                          capture_output=True, text=True).stdout.strip().split('\n')[-1]
     m = re.search(r'95 %: (.+?); медиана (\d[\d ]*)', out)
@@ -294,6 +311,8 @@ for x in rows_in:
         if p not in have: have.append(p)
     if given: row[H['В базе']] = ' · '.join(sorted(have, key=lambda p: next((i for i, k in enumerate(KINDS) if p.startswith(k)), 9)))
     out.append(row)
+
+cal_save()
 
 # ---------- the same date from a second publication (item С-30 п. 5) ----------
 INV_LINES = [l.rstrip('\r') for l in inv_text.split('\n')]

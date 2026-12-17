@@ -33,3 +33,17 @@ def cal_range(text):
 def windows_of(a, b):
     """Map years whose window (±HALF) the range a … b touches."""
     return [y for y in WINDOWS if a <= y + HALF and b >= y - HALF]
+
+# Lab numbers as a key for comparing (item С-32): letters and digits only; a Russian lab code is
+# read as Latin («Ле-5387» = «Le-5387», «ГИН-6177» = «GIN-6177»). Only a cell that IS one lab
+# number is transliterated («Beta (погр. …)» stays as before). A code that mixes both alphabets has
+# look-alike letters typed by mistake («Тln-546» = «Tln-546»). The same reading — normLab() in tools/c14-load.mjs.
+CYR = dict(zip('АБВГДЕЁЖЗИІЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ', 'A B V G D E E ZH Z I I I K L M N O P R S T U F KH TS CH SH SH  Y  E IU IA'.split(' ')))
+LOOK = dict(zip('АВЕКМНОРСТУХІ', 'ABEKMHOPCTYXI'))
+ONE_LAB = re.compile(r'\s*[A-ZА-ЯЁІ][A-ZА-ЯЁІ.\s/–—-]{0,14}\d+[\s–—-]*[A-ZА-ЯЁІ]?\s*')
+def lab_norm(s):
+    s = (s or '').upper()
+    if re.search('[А-ЯЁІ]', s) and ONE_LAB.fullmatch(s):
+        t = LOOK if re.search('[A-Z]', re.match(r'\D*', s).group(0)) else CYR
+        s = ''.join(t.get(c, CYR.get(c, c)) for c in s)
+    return re.sub(r'[^A-Z0-9]', '', s)

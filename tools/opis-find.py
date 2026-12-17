@@ -43,7 +43,7 @@
 # =============================================================================
 import os, re, sys, unicodedata, collections
 sys.dont_write_bytecode = True   # no __pycache__ in the project folder
-from opis_common import WINDOWS, HALF, coords_of, cal_range, windows_of
+from opis_common import WINDOWS, HALF, coords_of, cal_range, windows_of, lab_norm as norm_lab
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
@@ -69,7 +69,6 @@ if not words and not set(opt) - {'max', 'full', 'range'}:
 def fold(s):
     s = unicodedata.normalize('NFKD', (s or '').lower().replace('ё', 'е'))
     return ''.join(c for c in s if not unicodedata.combining(c))
-norm_lab = lambda s: re.sub(r'[^A-Z0-9]', '', (s or '').upper())
 def wins_of(cell, column=''):
     """Map years, as text: from «Калиброванная, до н. э.»; no range there — what the column
     «Окна карт» says (old summary rows: the windows were written by hand)."""
