@@ -6221,10 +6221,9 @@
   },
   {
     "id": "m6-hoabinhian",
-    "why": "Map 6000*: carried from map 8000 (m8-hoabinhian, shared outline); items 6-312, 6-313, 6-318 (a, 19.11): a group with areas, own card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*: carried from map 8000 (m8-hoabinhian, shared outline); items 6-312, 6-313, 6-318 (a, 19.11): a group with areas, own card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-284 (a): on 5000 replaced by m5-hoabinhian. Applied 17.12.2026 (stage 80).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "hoabinhian",
@@ -6234,6 +6233,22 @@
       "GROUP": "Hoabinhian",
       "NOTE": "hoabinhian-6000",
       "SOURCES": "https://rasmishoocongdej.com/wp-content/uploads/2025/08/2021-Hoabinhianoxfordhb-chapter-6_2-finalproof.pdf | https://www.researchgate.net/publication/355165732_Re-evaluating_Pleistocene-Holocene_occupation_of_cave_sites_in_north-west_Thailand_new_radiocarbon_and_luminescence_dating | https://doi.org/10.1093/oxfordhb/9780199355358.013.15 | https://en.wikipedia.org/wiki/B%E1%BA%AFc_S%C6%A1n_culture"
+    }
+  },
+  {
+    "id": "m5-hoabinhian",
+    "why": "Map 5000, item 5000bc-284 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "hoabinhian-5000",
+    "properties": {
+      "NAME": "Hoabinhian",
+      "AREA": "Mainland Southeast Asia",
+      "GROUP": "Hoabinhian",
+      "NOTE": "hoabinhian-5000",
+      "SOURCES": "Conrad C. 2015. Archaeozoology in Mainland Southeast Asia: Changing Methodology and Pleistocene to Holocene Forager Subsistence Patterns in Thailand and Peninsular Malaysia. Open Quaternary — https://doi.org/10.5334/oq.af | https://doi.org/10.1093/oxfordhb/9780199355358.013.15 | https://en.wikipedia.org/wiki/B%E1%BA%AFc_S%C6%A1n_culture"
     }
   },
   {
@@ -11193,10 +11208,9 @@
   },
   {
     "id": "m6-jomon",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-jomon) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-jomon) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-278 (a): on 5000 replaced by m5-jomon. Applied 17.12.2026 (stage 80).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "jomon",
@@ -11204,6 +11218,20 @@
       "NAME": "Jōmon",
       "NOTE": "jomon-6000",
       "SOURCES": "https://en.wikipedia.org/wiki/J%C5%8Dmon_pottery"
+    }
+  },
+  {
+    "id": "m5-jomon",
+    "why": "Map 5000, item 5000bc-278 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "jomon",
+    "properties": {
+      "NAME": "Jōmon",
+      "NOTE": "jomon-5000",
+      "SOURCES": "Uchiyama J. et al. 2023. Disaster, survival and recovery: the resettlement of Tanegashima Island following the Kikai-Akahoya super-eruption, 7.3ka cal BP. Antiquity — https://doi.org/10.15184/aqy.2023.31 | https://en.wikipedia.org/wiki/J%C5%8Dmon_pottery"
     }
   },
   {
@@ -11233,6 +11261,20 @@
       "NAME": "Hunter-gatherers of Hokkaido",
       "NOTE": "hokkaido-6000",
       "SOURCES": "https://www.mdpi.com/2571-550X/3/3/21 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-hokkaido",
+    "why": "Map 5000, item 5000bc-279 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "hokkaido",
+    "properties": {
+      "NAME": "Hunter-gatherers of Hokkaido",
+      "NOTE": "hokkaido-5000",
+      "SOURCES": "Robson H.K. et al. 2020. Walnuts, salmon and sika deer: exploring the evolution and diversification of Jōmon “culinary” traditions in prehistoric Hokkaidō. Journal of Anthropological Archaeology — https://doi.org/10.1016/j.jaa.2020.101225 | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -14260,6 +14302,17 @@
     }
   },
   {
+    "id": "m5-remove-dapenkeng",
+    "why": "Map 5000, item 5000bc-287 (a) (owner 16.12.2026): the Dapenkeng culture begins c. 3550 BC; Taiwan is \"no data\". Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Dapenkeng culture"
+    }
+  },
+  {
     "id": "m5-remove-dravidians",
     "why": "Map 5000, item 5000bc-12 (a, 21.11.2026): a language family without finds (like Khoisan).",
     "years": [
@@ -14407,22 +14460,6 @@
     "set": {
       "NAME": "Cardial Ware culture",
       "COLOR": 19
-    }
-  },
-  {
-    "id": "m5-name-dapenkeng",
-    "why": "Map 5000, item 5000bc-12 (a, 21.11.2026): SUBJECTO / PARTOF 'Dakapeng culture' (misspelt) -> the zone's own name, so the card does not say 'ruled by'. Colour set by hand (no same colour closer than 2000 km; 5000bc-13).",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "Dapenkeng culture"
-    },
-    "set": {
-      "SUBJECTO": "Dapenkeng culture",
-      "PARTOF": "Dapenkeng culture",
-      "COLOR": 6
     }
   },
   {
@@ -14754,6 +14791,120 @@
       "GROUP": "Early hearth camps of Ladakh",
       "NOTE": "ladakh-5000",
       "SOURCES": "Broglia de Moura S. 2022. Les productions céramiques du Ladakh (nord de l’Inde). Thèse, École Pratique des Hautes Études | Sharma R. et al. 2020. Inter-University Accelerator Centre, New Delhi (IUACD) Radiocarbon Date list I. Radiocarbon 62(5) — https://doi.org/10.1017/RDC.2020.44"
+    }
+  },
+  {
+    "id": "m5-yunggimun",
+    "why": "Map 5000, item 5000bc-280 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-yunggimun",
+    "properties": {
+      "NAME": "Yunggimun tradition (southern coast of Korea)",
+      "NOTE": "yunggimun-5000",
+      "SOURCES": "Lee G.-A. 2011. The Transition from Foraging to Farming in Prehistoric Korea. Current Anthropology 52(S4): S307–S329 — https://doi.org/10.1086/658488 | Kwak S., Obata H., Lee G.-A. 2022. Broad-spectrum foodways in southern coastal Korea in the Holocene. The Journal of Island and Coastal Archaeology 17(1): 97–125 — https://doi.org/10.1080/15564894.2020.1776427"
+    }
+  },
+  {
+    "id": "m5-jeju",
+    "why": "Map 5000, item 5000bc-281 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-jeju",
+    "properties": {
+      "NAME": "Yunggimun tradition (southern coast of Korea)",
+      "AREA": "Jeju (Gosan-ri)",
+      "NOTE": "jeju-5000",
+      "SOURCES": "Ким Кёнджу 2019 (김경주). 신석기시대 고산리유적과 주민집단의 성격 — http://jst.re.kr/upload/pdf/RC00090367.pdf"
+    }
+  },
+  {
+    "id": "m5-tsushima",
+    "why": "Map 5000, item 5000bc-290 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-tsushima",
+    "properties": {
+      "NAME": "Yunggimun tradition (southern coast of Korea)",
+      "AREA": "Tsushima (Koshitaka)",
+      "NOTE": "tsushima-5000",
+      "SOURCES": "熊本大学文学部考古学研究室 2019. 越高遺跡A地点 (考古学研究室報告 54) — https://kumadai.repo.nii.ac.jp/record/31653/files/001-028.pdf"
+    }
+  },
+  {
+    "id": "m5-ryukyu",
+    "why": "Map 5000, item 5000bc-283 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "central-ryukyu",
+    "properties": {
+      "NAME": "Early Shellmidden Period of the Central Ryukyus",
+      "NOTE": "ryukyu-5000",
+      "SOURCES": "Takamiya H. 2022. Early Shell Midden Period of the Ryukyus. South Pacific Studies 42: 49–72 — http://cpi.kagoshima-u.ac.jp/publications/southpacificstudies/sps/sps42-12/SouthPacificStudies42-12-pp49-72.pdf"
+    }
+  },
+  {
+    "id": "m5-dabut",
+    "why": "Map 5000, item 5000bc-285 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-dabut",
+    "properties": {
+      "NAME": "Đa Bút culture",
+      "NOTE": "dabut-5000",
+      "SOURCES": "Nguyen Viet 2005. The Da But culture: evidence for cultural development in Vietnam during the middle Holocene. Bulletin of the Indo-Pacific Prehistory Association 25: 89–93 | Oxenham M. et al. 2018. Between foraging and farming: strategic responses to the Holocene Thermal Maximum in Southeast Asia. Antiquity 92(364): 940–957 — https://doi.org/10.15184/aqy.2018.69"
+    }
+  },
+  {
+    "id": "m6-chusang",
+    "why": "Map 6000, item 6-462 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-chusang",
+    "properties": {
+      "NAME": "Foragers of the central Tibetan Plateau (Chusang)",
+      "NOTE": "chusang-6000",
+      "SOURCES": "https://doi.org/10.1126/science.aag0357 | https://doi.org/10.1007/s12520-025-02181-y"
+    }
+  },
+  {
+    "id": "m6-gosanri",
+    "why": "Map 6000, item 6-463 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-gosanri",
+    "properties": {
+      "NAME": "Gosan-ri (Initial Chulmun, Jeju)",
+      "NOTE": "gosanri-6000",
+      "SOURCES": "Ким Кёнджу 2019 (김경주). 신석기시대 고산리유적과 주민집단의 성격 — http://jst.re.kr/upload/pdf/RC00090367.pdf"
+    }
+  },
+  {
+    "id": "m6-okinawa",
+    "why": "Map 6000, item 6-464 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-okinawa",
+    "properties": {
+      "NAME": "Early pottery foragers of Okinawa",
+      "NOTE": "okinawa-6000",
+      "SOURCES": "Takamiya H. 2022. Early Shell Midden Period of the Ryukyus. South Pacific Studies 42: 49–72 — http://cpi.kagoshima-u.ac.jp/publications/southpacificstudies/sps/sps42-12/SouthPacificStudies42-12-pp49-72.pdf"
     }
   }
 ]
