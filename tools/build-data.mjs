@@ -383,7 +383,7 @@ if (ONLY) {
 } else {
   fs.rmSync(COAST_DIR, { recursive: true, force: true });
 }
-const coasts = await buildCoasts({ root: ROOT, levels, lakes: seaLevels.lakes, local: seaLevels.local, basins: seaLevels.basins, landGeoJson: land, outDir: COAST_DIR, only: ONLY });
+const coasts = await buildCoasts({ root: ROOT, levels, lakes: seaLevels.lakes, local: seaLevels.local, basins: seaLevels.basins, restore: seaLevels.restore, landGeoJson: land, outDir: COAST_DIR, only: ONLY });
 const reviewedAreas = await buildReviewedAreas(reviewed.regions || {}, coasts, land);
 const riversExt = await buildHydro({ root: ROOT, levels, basins: seaLevels.basins, outDataDir: path.join(ROOT, 'data'), coastDir: COAST_DIR, only: ONLY });
 const years = await buildBorders(coasts, land, riversExt);

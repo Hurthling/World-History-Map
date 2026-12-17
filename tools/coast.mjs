@@ -37,6 +37,11 @@
 // inside "area"; of it, cells deeper than the basin's "level" stay water and the rest
 // becomes land (e.g. the dry northern Caspian). Other low cells inside the area that
 // are not today's sea (Caspian lowland, Karagiye) are dry land as well.
+// Today's outline of small islands ("restore" in the same file, item 6-465 of map 6000):
+// the simplification of the coast can cut off a large part of a small island (Okinawa on
+// map 6000: ≈ 460 km² left of ≈ 1310, the south was lost). Inside a given area (lon/lat
+// polygon, drawn through the sea around the island) the simplified land is replaced by
+// today's outline, as it is in Natural Earth. Nothing outside the area changes.
 // =============================================================================
 
 import fs from 'node:fs';
@@ -234,8 +239,27 @@ async function lakesOnlyLand({ root, year, lakes, landGeoJson, outDir }) {
   return { file: `coast/land_${year}.json`, geojson: topojson.feature(topo, topo.objects.land), level: null };
 }
 
+// Today's land inside the "restore" areas of one year (see the header), written to a file;
+// returns the file with the areas and the file with today's land in them
+async function restorePieces({ year, areas, landGeoJson, outDir }) {
+  const areaFile = path.join(outDir, `_restore_area_${year}.geojson`);
+  const landFile = path.join(outDir, `_restore_land_${year}.geojson`);
+  const asGeoJson = { type: 'FeatureCollection', features: areas.map(a => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [a.area] } })) };
+  const out = await mapshaper.applyCommands(
+    '-i in.json -clip area.json -explode -o format=geojson geojson-type=FeatureCollection out.json',
+    { 'in.json': landGeoJson, 'area.json': asGeoJson },
+  );
+  const fc = JSON.parse(Buffer.from(out['out.json']).toString('utf8'));
+  fc.features = fc.features.filter(f => f.geometry);
+  if (!fc.features.length) throw new Error(`sea-levels.json, restore ${year}: no land of today inside the areas`);
+  fs.writeFileSync(areaFile, JSON.stringify(asGeoJson));
+  fs.writeFileSync(landFile, JSON.stringify(fc));
+  for (const a of areas) console.log(`  coast ${year}: today's outline restored — ${a.name}`);
+  return { areaFile, landFile };
+}
+
 // only — a Set of years for a partial build (YEARS in build-data.mjs, С-18); null = every year
-export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins = {}, landGeoJson, outDir, only = null }) {
+export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins = {}, restore = {}, landGeoJson, outDir, only = null }) {
   const wanted = (y) => !only || only.has(y);
   const years = Object.keys(levels).map(Number).filter(wanted);
   const lakeYears = Object.keys(lakes).map(Number).filter(y => wanted(y) && !(String(y) in levels) && lakes[y].length);
@@ -297,6 +321,8 @@ export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins
     fs.writeFileSync(tmpAncient, JSON.stringify({ type: 'FeatureCollection', features: [ancient] }));
     fs.writeFileSync(tmpModern, JSON.stringify(landGeoJson));
     const outFile = path.join(outDir, `land_${year}.json`);
+    const restoreAreas = restore[String(year)] || [];
+    const pieces = restoreAreas.length ? await restorePieces({ year, areas: restoreAreas, landGeoJson, outDir }) : null;
     await mapshaper.runCommands([
       `-i "${tmpModern}" "${tmpAncient}" combine-files`,
       `-merge-layers force name=land`,
@@ -309,8 +335,15 @@ export async function buildCoasts({ root, levels, lakes = {}, local = {}, basins
       // The sea on today's land (sea-*, tools/sea-inland.py) is already simplified: it is
       // erased after the simplification, so that the coast elsewhere stays as it was
       ...(lakes[year] || []).filter(name => name.startsWith('sea-')).map(name => `-erase "${path.join(root, 'corrections', 'lakes', name + '.geojson')}"`),
+      // Small islands spoiled by the simplification: today's outline instead ("restore")
+      ...(pieces ? [
+        `-erase "${pieces.areaFile}"`,
+        `-i "${pieces.landFile}" name=restored`,
+        `-merge-layers target=land,restored force name=land`,
+      ] : []),
       `-o "${outFile}" format=topojson quantization=100000`,
     ].join(' '));
+    if (pieces) { fs.rmSync(pieces.areaFile); fs.rmSync(pieces.landFile); }
     // Also keep a GeoJSON copy for clipping culture zones during the build
     const topo = JSON.parse(fs.readFileSync(outFile, 'utf8'));
     result[year] = { file: `coast/land_${year}.json`, geojson: topojson.feature(topo, topo.objects.land), level };
