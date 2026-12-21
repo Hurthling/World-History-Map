@@ -1,7 +1,7 @@
 // =============================================================================
 // c14-load.mjs — one source of radiocarbon dates for the project's scripts
 // (items С-21, С-22, owner 08.12.2026; С-24, 09.12.2026). Used by tools/c14.mjs (and
-// through it by check-anchors.mjs, zone-dates.mjs, "Claude outputs/c14-outside.mjs" etc.).
+// through it by check-anchors.mjs, zone-dates.mjs, tools/c14-outside.mjs etc.).
 //
 // Four sources, in this order (a later one never repeats an earlier one):
 //   1. p3k14c 2025.07 (tools/c14-data/p3k14c.csv.gz) — as before;

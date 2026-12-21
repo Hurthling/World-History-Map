@@ -13,7 +13,7 @@
     "sites": "Стоянки"
   },
   "label": "Азия-{n}",
-  "grid": "Claude outputs/as-5000/sub-as.mjs",
+  "grid": "tools/grids/sub-as.mjs",
   "part": "Азия",
   "boxes": {
     "1": [

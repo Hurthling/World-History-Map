@@ -7,7 +7,7 @@
 //            maps: [-5000, -6000],                         -> answer.maps[year]: named zones touching subs
 //            outside: "<c14-outside list>", year: -5000 }  -> answer.outside: its points in subs
 // The grid module must export sub([lon, lat]) -> subregion number (0 = none); keep it fast
-// (a bounding-box prefilter before d3.geoContains, as in Claude outputs/as-5000/sub-as.mjs).
+// (a bounding-box prefilter before d3.geoContains, as in tools/grids/sub-as.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -76,7 +76,7 @@ if (req.maps) {
   }
 }
 
-// Ready "outside zones" list of the part-of-world prep (output of Claude outputs/c14-outside.mjs, a leading
+// Ready "outside zones" list of the part-of-world prep (output of tools/c14-outside.mjs, a leading
 // "A<n>\t" allowed): not recomputed, only sorted into subregions and checked against the current map.
 if (req.outside) {
   const F = (features(req.year) || []).filter(f => !isNoData(f.properties));
