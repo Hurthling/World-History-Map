@@ -7870,7 +7870,7 @@
   },
   {
     "id": "m6-butovo",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-134: the 8000 contour without the Serteya zone (6-133: Berendeevo 2a is already inside). Until 06.11 the 6000* map used m8-butovo.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-134: the 8000 contour without the Serteya zone (6-133: Berendeevo 2a is already inside). Until 06.11 the 6000* map used m8-butovo. Item 6-470 (a): own card. Applied 22.12.2026 (stage 88).",
     "years": [
       -6000
     ],
@@ -7878,8 +7878,8 @@
     "shape": "m6-butovo",
     "properties": {
       "NAME": "Butovo culture",
-      "NOTE": "butovo",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+      "NOTE": "butovo-6000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Выборнов А. А., Кудашов, Кулькова М. А. 2025. Самарский научный вестник 14(2): 63–69 — https://doi.org/10.55355/snv2025142201"
     }
   },
   {
@@ -8447,10 +8447,9 @@
   },
   {
     "id": "m6-middle-don",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-132 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-132 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-306 (a): map -5000 has its own rule m5-middle-don. Applied 22.12.2026 (stage 88).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-middle-don",
@@ -8474,7 +8473,7 @@
   },
   {
     "id": "m6-elshanka",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-135 (a).",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-135 (a). Item 6-472 (1, 2): Ivanovskaya removed, the Sura group added. Applied 22.12.2026 (stage 88).",
     "years": [
       -6000
     ],
@@ -8483,7 +8482,7 @@
     "properties": {
       "NAME": "Elshanka culture",
       "NOTE": "elshanka-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Elshanka_culture"
+      "SOURCES": "https://en.wikipedia.org/wiki/Elshanka_culture | Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
     }
   },
   {
@@ -8502,10 +8501,9 @@
   },
   {
     "id": "m6-orlovka",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-138 (two separate zones). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-138 (two separate zones). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-315 (a): removed from map -5000. Item 6-474 (a): outline by the Great Uzen sites. Applied 22.12.2026 (stage 88).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-orlovka",
@@ -14477,20 +14475,6 @@
     }
   },
   {
-    "id": "m5-color-early-combware",
-    "why": "Map 5000, step 5 (5000bc-13, 21.11.2026): source candidate shown until the review of its part of the world; colour 16 so that no zone of the same colour is closer than 2000 km.",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "Early combware"
-    },
-    "set": {
-      "COLOR": 16
-    }
-  },
-  {
     "id": "m5-zhaobaogou",
     "why": "Map 5000, item 5000bc-243 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
     "years": [
@@ -14905,6 +14889,308 @@
       "NAME": "Early pottery foragers of Okinawa",
       "NOTE": "okinawa-6000",
       "SOURCES": "Takamiya H. 2022. Early Shell Midden Period of the Ryukyus. South Pacific Studies 42: 49–72 — http://cpi.kagoshima-u.ac.jp/publications/southpacificstudies/sps/sps42-12/SouthPacificStudies42-12-pp49-72.pdf"
+    }
+  },
+  {
+    "id": "m5-remove-early-combware",
+    "why": "Map 5000, item 5000bc-304 (a): source zone removed. Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Early combware"
+    }
+  },
+  {
+    "id": "m5-remove-volga-kamm",
+    "why": "Map 5000, item 5000bc-309 (a): source zone removed. Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Volga-Kamm"
+    }
+  },
+  {
+    "id": "m5-sperrings",
+    "why": "Map 5000, item 5000bc-297 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sperrings-5000",
+    "properties": {
+      "NAME": "Sperrings culture",
+      "NOTE": "sperrings-5000",
+      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Piezonka H. et al. 2016. Radiocarbon 58(2): 267–289 — https://doi.org/10.1017/rdc.2016.13 | Филатова В. Ф. Оленеостровский могильник в системе мезолитических поселений Карелии. Кижский вестник 7 — https://site.kizhi.karelia.ru/library/vestnik-7/292.html"
+    }
+  },
+  {
+    "id": "m5-saraisniemi",
+    "why": "Map 5000, item 5000bc-298 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "saraisniemi-5000",
+    "properties": {
+      "NAME": "Säräisniemi 1 culture",
+      "NOTE": "saraisniemi1-5000",
+      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Киселёва 2020. Труды VI (XXII) Всероссийского археологического съезда, т. 1: 149–150 — https://archaeolog.ru/media/periodicals/arheologicheskie%20syezdi/vi/VAS_2020_1.pdf"
+    }
+  },
+  {
+    "id": "m5-upper-sukhona",
+    "why": "Map 5000, item 5000bc-301 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-sukhona-5000",
+    "properties": {
+      "NAME": "Early Neolithic of the Upper Sukhona (Veksa)",
+      "NOTE": "upper-sukhona-5000",
+      "SOURCES": "Piezonka H. et al. 2016. Radiocarbon 58(2): 267–289 — https://doi.org/10.1017/rdc.2016.13"
+    }
+  },
+  {
+    "id": "m5-lower-sukhona",
+    "why": "Map 5000, item 5000bc-302 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lower-sukhona",
+    "properties": {
+      "NAME": "Early Neolithic of the Lower Sukhona (Berezovaya Slobodka)",
+      "NOTE": "berezovaya-slobodka-5000",
+      "SOURCES": "Иванищева М. В., Кулькова М. А. 2017. Культурные процессы в циркумбалтийском пространстве в раннем и среднем голоцене (СПб.: МАЭ РАН): 59–62 — http://www.kunstkamera.ru/lib/rubrikator/05/978-5-00105-138-1/"
+    }
+  },
+  {
+    "id": "m5-upper-volga",
+    "why": "Map 5000, item 5000bc-303 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-volga-5000",
+    "properties": {
+      "NAME": "Upper Volga culture",
+      "NOTE": "upper-volga-5000",
+      "SOURCES": "Выборнов А. А., Кудашов, Кулькова М. А. 2025. Самарский научный вестник 14(2): 63–69 — https://doi.org/10.55355/snv2025142201 | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза | Смольянинов Р. В. 2025. Неолит – энеолит Верхнего Дона по данным раскопок поселения Ксизово 6"
+    }
+  },
+  {
+    "id": "m5-rudnya",
+    "why": "Map 5000, item 5000bc-305 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "rudnya-5000",
+    "properties": {
+      "NAME": "Rudnya culture",
+      "NOTE": "rudnya-5000",
+      "SOURCES": "Мазуркевич А. Н., Долбунова Е. В. 2017. Самарский научный вестник 6(3): 123–130 | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m5-middle-don",
+    "why": "Map 5000, item 5000bc-306 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "middle-don-5000",
+    "properties": {
+      "NAME": "Middle Don culture",
+      "NOTE": "middle-don-5000",
+      "SOURCES": "Смольянинов Р. В., Бессуднов А. Н. 2017. Самарский научный вестник 6(3): 131–143 — https://doi.org/10.17816/snv201763209 | Смольянинов Р. В. 2025. Неолит – энеолит Верхнего Дона по данным раскопок поселения Ксизово 6 | Сурков 2019"
+    }
+  },
+  {
+    "id": "m5-rakushechny-yar",
+    "why": "Map 5000, item 5000bc-307 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "rakushechny-yar-5000",
+    "properties": {
+      "NAME": "Rakushechny Yar culture",
+      "NOTE": "rakushechny-yar-5000",
+      "SOURCES": "Белановская Т. Д., Тимофеев В. И. 2003. Неолит – энеолит Юга и неолит Севера Восточной Европы (СПб.: ИИМК РАН): 14–21 | Цыбрий В. В. 2007. О древнейших археологических памятниках округи станицы Раздорской — https://museum-razdory.ru/arch-006.pdf | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m5-rassypnaya-vi",
+    "why": "Map 5000, item 5000bc-308 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "rassypnaya-vi-5000",
+    "properties": {
+      "NAME": "Rassypnaya VI type sites",
+      "NOTE": "rassypnaya-vi-5000",
+      "SOURCES": "Цыбрий А. В. 2003. Неолит – энеолит Юга и неолит Севера Восточной Европы (СПб.: ИИМК РАН): 41–55 | Цыбрий А. В. 2005. Автореферат диссертации | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m5-volga-kama",
+    "why": "Map 5000, item 5000bc-309 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "volga-kama-5000",
+    "properties": {
+      "NAME": "Volga–Kama and Kama cultures",
+      "NOTE": "volga-kama-5000",
+      "SOURCES": "Лычагина Е. Л. 2013. Археология, этнография и антропология Евразии: 50–57 — https://sciup.org/14523015 | Гусенцова 2024. Археология евразийских степей 4: 175–183 — https://doi.org/10.24852/2587-6112.2024.4.175.183 | Лычагина Е. Л., Зарецкая Н. Е. 2015. Вестник Пермского университета — https://sciup.org/147203872 | Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
+    }
+  },
+  {
+    "id": "m5-dubovka-otary",
+    "why": "Map 5000, item 5000bc-310 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "dubovka-otary-5000",
+    "properties": {
+      "NAME": "Dubovka–Otary culture",
+      "NOTE": "dubovka-otary-5000",
+      "SOURCES": "Выборнов А. А., Кудашов, Кулькова М. А. 2025. Самарский научный вестник 14(2): 63–69 — https://doi.org/10.55355/snv2025142201 | Андреев К. М., Кулькова М. А., Петрожицкий 2024. Археология евразийских степей 6: 29–42 — https://doi.org/10.24852/2587-6112.2024.6.29.42 | Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
+    }
+  },
+  {
+    "id": "m5-middle-volga",
+    "why": "Map 5000, item 5000bc-311, 312 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "middle-volga-5000",
+    "properties": {
+      "NAME": "Middle Volga culture",
+      "NOTE": "middle-volga-5000",
+      "SOURCES": "Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77 | Сомов, Шалапинин 2019. Самарский научный вестник — https://doi.org/10.24411/2309-4370-2019-12219 | Андреев К. М., Кулькова М. А., Петрожицкий 2024. Археология евразийских степей 6: 29–42 — https://doi.org/10.24852/2587-6112.2024.6.29.42"
+    }
+  },
+  {
+    "id": "m5-imerka",
+    "why": "Map 5000, item 5000bc-314 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "imerka-5000",
+    "properties": {
+      "NAME": "Neolithic of the Moksha basin (Lake Imerka)",
+      "NOTE": "imerka-5000",
+      "SOURCES": "Ставицкий В. В. 2020. Вестник НИИ гуманитарных наук при Правительстве Республики Мордовия 2: 144–148 — https://www.niign.ru/nauchnie-jurnaly/vestnik-niign-2%2C2020.pdf | Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
+    }
+  },
+  {
+    "id": "m5-prikaspiyskaya",
+    "why": "Map 5000, item 5000bc-315 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "prikaspiyskaya-5000",
+    "properties": {
+      "NAME": "Prikaspiyskaya (Caspian) culture",
+      "NOTE": "prikaspiyskaya-5000",
+      "SOURCES": "Дога 2019. Самарский научный вестник — https://doi.org/10.24411/2309-4370-2019-12209 | Моргунова Н. Л., Выборнов А. А., Ковалюх Н. Н., Скрипкин В. В. 2010. Российская археология 4: 18–27 | Барацков и др. 2020 | Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
+    }
+  },
+  {
+    "id": "m6-middle-volga",
+    "why": "Map 6000, item 6-472 (3) (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-middle-volga",
+    "properties": {
+      "NAME": "Middle Volga culture",
+      "NOTE": "middle-volga-6000",
+      "SOURCES": "Выборнов А. А., Андреев К. М., Кулькова М. А., Филиппсен Б. 2018. Уральский исторический вестник 3(60): 66–77 — https://doi.org/10.30759/1728-9718-2018-3(60)-66-77"
+    }
+  },
+  {
+    "id": "m6-onega",
+    "why": "Map 6000, item 6-466 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "onega-6000",
+    "properties": {
+      "NAME": "Onega Mesolithic culture",
+      "NOTE": "onega-mesolithic-6000",
+      "SOURCES": "Филатова В. Ф. Оленеостровский могильник в системе мезолитических поселений Карелии. Кижский вестник 7 — https://site.kizhi.karelia.ru/library/vestnik-7/292.html"
+    }
+  },
+  {
+    "id": "m6-vis",
+    "why": "Map 6000, item 6-467 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "vis-6000",
+    "properties": {
+      "NAME": "Vis Mesolithic",
+      "NOTE": "vis-mesolithic-6000",
+      "SOURCES": "Волокитин А. В., Волокитина Н. А., Родов 2023. Известия Коми научного центра 1(59) — https://doi.org/10.19110/1994-5655-2023-1-204-210"
+    }
+  },
+  {
+    "id": "m6-lower-sukhona",
+    "why": "Map 6000, item 6-468 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "lower-sukhona",
+    "properties": {
+      "NAME": "Early Neolithic of the Lower Sukhona (Berezovaya Slobodka)",
+      "NOTE": "berezovaya-slobodka-6000",
+      "SOURCES": "Иванищева М. В., Кулькова М. А. 2017. Культурные процессы в циркумбалтийском пространстве в раннем и среднем голоцене (СПб.: МАЭ РАН): 59–62 — http://www.kunstkamera.ru/lib/rubrikator/05/978-5-00105-138-1/ | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m8-ne-europe",
+    "why": "Map 8000, item 3-371 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "ne-europe-8000",
+    "properties": {
+      "NAME": "Mesolithic of the European North-East (Parch and Kama traditions)",
+      "NOTE": "ne-europe-mesolithic-8000",
+      "SOURCES": "Волокитин А. В., Панин А. В., Зарецкая Н. Е. 2019. В сб. «Археология поймы». М.: ИА РАН | Волокитин А. В., Волокитина Н. А. 2022. Труды КАЭЭ ПГГПУ 20: 49–57 — https://doi.org/10.24412/2658-7637-2022-20-49-57"
+    }
+  },
+  {
+    "id": "m8-lower-sukhona",
+    "why": "Map 8000, item 3-372 (a). Applied 22.12.2026 (stage 88).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "lower-sukhona",
+    "properties": {
+      "NAME": "Mesolithic of the Lower Sukhona (Berezovaya Slobodka)",
+      "NOTE": "berezovaya-slobodka-8000",
+      "SOURCES": "Иванищева М. В., Кулькова М. А. 2017. Культурные процессы в циркумбалтийском пространстве в раннем и среднем голоцене (СПб.: МАЭ РАН): 59–62 — http://www.kunstkamera.ru/lib/rubrikator/05/978-5-00105-138-1/ | Иванищева 2018"
     }
   }
 ]
