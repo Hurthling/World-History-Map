@@ -9853,10 +9853,9 @@
   },
   {
     "id": "m6-trans-urals",
-    "why": "Map 6000*, item 6-166 (12.11, variant a): replaces the Late Mesolithic zone of the Gorbunovo bog (m6-shigir); Mergen 6 placed by item 6-181. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-166 (12.11, variant a): replaces the Late Mesolithic zone of the Gorbunovo bog (m6-shigir); Mergen 6 placed by item 6-181. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 5000bc-317: removed from map -5000. Item 6-475 (a): south-east corner. Applied 23.12.2026 (stage 89).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-trans-urals",
@@ -9946,7 +9945,7 @@
   },
   {
     "id": "m6-ws-satyga",
-    "why": "Map 6000*, items 6-168, 6-171 ... 6-174, 6-180 (12.11, variant a): group of the Early Neolithic taiga (replaces the Late Mesolithic of the Konda, m6-konda).",
+    "why": "Map 6000*, items 6-168, 6-171 ... 6-174, 6-180 (12.11, variant a): group of the Early Neolithic taiga (replaces the Late Mesolithic of the Konda, m6-konda). Item 6-476 (a): second circle. Applied 23.12.2026 (stage 89).",
     "years": [
       -6000
     ],
@@ -15041,7 +15040,7 @@
   },
   {
     "id": "m5-volga-kama",
-    "why": "Map 5000, item 5000bc-309 (a). Applied 22.12.2026 (stage 88).",
+    "why": "Map 5000, item 5000bc-309 (a). Applied 22.12.2026 (stage 88). Item 5000bc-321 (a): Mullino II. Applied 23.12.2026 (stage 89).",
     "years": [
       -5000
     ],
@@ -15191,6 +15190,114 @@
       "NAME": "Mesolithic of the Lower Sukhona (Berezovaya Slobodka)",
       "NOTE": "berezovaya-slobodka-8000",
       "SOURCES": "Иванищева М. В., Кулькова М. А. 2017. Культурные процессы в циркумбалтийском пространстве в раннем и среднем голоцене (СПб.: МАЭ РАН): 59–62 — http://www.kunstkamera.ru/lib/rubrikator/05/978-5-00105-138-1/ | Иванищева 2018"
+    }
+  },
+  {
+    "id": "m5-trans-urals",
+    "why": "Map 5000, item 5000bc-317 (a), 318 ... 320. Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "trans-urals-5000",
+    "properties": {
+      "NAME": "Late Neolithic of the Trans-Urals (Poludenka and Boborykino traditions)",
+      "NOTE": "trans-urals-5000",
+      "SOURCES": "Мосин В. С. 2024. Археология евразийских степей 4: 92–101 — https://doi.org/10.24852/2587-6112.2024.4.92.101 | Выборнов А. А., Мосин В. С., Епимахов А. В. 2014. Хронология уральского неолита | Мосин В. С., Бобров В. В., Марочкин А. Г. 2017. Археология, этнография и антропология Евразии 45(4): 65–73 — https://doi.org/10.17746/1563-0102.2017.45.4.065-073"
+    }
+  },
+  {
+    "id": "m5-ws-konda",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "konda-5000",
+    "properties": {
+      "NAME": "Middle Neolithic of the West Siberian taiga",
+      "AREA": "Konda (Umytya and Sumpanya types)",
+      "GROUP": "Middle Neolithic of the West Siberian taiga",
+      "NOTE": "wsib-taiga-5000",
+      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
+    }
+  },
+  {
+    "id": "m5-ws-sosva",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sosva-5000",
+    "properties": {
+      "NAME": "Middle Neolithic of the West Siberian taiga",
+      "AREA": "Northern Sosva (Ches-Tyi-Yag)",
+      "GROUP": "Middle Neolithic of the West Siberian taiga",
+      "NOTE": "wsib-taiga-5000",
+      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
+    }
+  },
+  {
+    "id": "m5-ws-surgut",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "surgut-5000",
+    "properties": {
+      "NAME": "Middle Neolithic of the West Siberian taiga",
+      "AREA": "Surgut Ob (Bystry Kulyogan, Barsova Gora)",
+      "GROUP": "Middle Neolithic of the West Siberian taiga",
+      "NOTE": "wsib-taiga-5000",
+      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
+    }
+  },
+  {
+    "id": "m5-ws-etto",
+    "why": "Map 5000, item 5000bc-323 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-etto",
+    "properties": {
+      "NAME": "Middle Neolithic of the West Siberian taiga",
+      "AREA": "Etto (Nadym — Pur)",
+      "GROUP": "Middle Neolithic of the West Siberian taiga",
+      "NOTE": "wsib-taiga-5000",
+      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
+    }
+  },
+  {
+    "id": "m5-ws-satyga",
+    "why": "Map 5000, item 5000bc-324 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-satyga",
+    "properties": {
+      "NAME": "Middle Neolithic of the West Siberian taiga",
+      "AREA": "Satyga type (Northern Trans-Urals)",
+      "GROUP": "Middle Neolithic of the West Siberian taiga",
+      "NOTE": "satyga-5000",
+      "SOURCES": "Чаиркина Н. М., Дубовцева Е. Н. 2016. Вестник археологии, антропологии и этнографии 1: 19–31 — https://doi.org/10.20874/2071-0437-2016-32-1-019-031 | Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44"
+    }
+  },
+  {
+    "id": "m5-baraba",
+    "why": "Map 5000, item 5000bc-325 (a). Applied 23.12.2026 (stage 89).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "baraba-5000",
+    "properties": {
+      "NAME": "Neolithic of Baraba (Vengerovo-2A, Protoka)",
+      "NOTE": "baraba-5000",
+      "SOURCES": "Молодин В. И., Мыльникова Л. Н., Нестерова М. С. 2016 | Мосин В. С., Бобров В. В., Марочкин А. Г. 2017. Археология, этнография и антропология Евразии 45(4): 65–73 — https://doi.org/10.17746/1563-0102.2017.45.4.065-073 | Молодин В. И., Мыльникова Л. Н., Нестерова М. С. и др. 2020. Вестник НГУ 19(7): 69–93 — https://doi.org/10.25205/1818-7919-2020-19-7-69-93"
     }
   }
 ]
