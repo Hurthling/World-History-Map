@@ -150,7 +150,7 @@
     "corrections/queue-map2.md",
     "corrections/queue-map1.md"
   ],
-  "part_words": "Росси[яиюей]|Кавказ|Сибир",
+  "part_words": "Росси[яиюей]|Кавказ|Сибир|РК",
   "out": "Claude outputs/ru-5000",
   "opis_range": 1000,
   "outside": "Claude outputs/ru-5000/outside.txt",

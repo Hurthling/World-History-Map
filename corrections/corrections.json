@@ -9975,10 +9975,9 @@
   },
   {
     "id": "m6-upper-angara",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-upper-angara) with a new name or note. Items 6-182 ... 6-185 (12.11): new card; own outline with the western Baikal shore, Tunka (Elovka-Nugan I) and the northern Angara (Ust-Yodarma II). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-upper-angara) with a new name or note. Items 6-182 ... 6-185 (12.11): new card; own outline with the western Baikal shore, Tunka (Elovka-Nugan I) and the northern Angara (Ust-Yodarma II). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Item 6-479 (a): eastern shore of Lake Baikal removed; map 5000 moved to m5-cis-baikal. Applied 24.12.2026 (stage 91).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-cis-baikal",
@@ -9986,6 +9985,20 @@
       "NAME": "Early Neolithic of Cis-Baikal (Ust-Khaita)",
       "NOTE": "cis-baikal-6000",
       "SOURCES": "https://doi.org/10.26516/2227-2380.2019.29.38 | https://doi.org/10.26516/2227-2380.2020.33.23 | https://doi.org/10.26516/2227-2380.2022.42.43"
+    }
+  },
+  {
+    "id": "m5-cis-baikal",
+    "why": "Map 5000, item 5000bc-340 (a): m6 outline plus south-western Baikal (Moty, Shamanka II), new card. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-cis-baikal",
+    "properties": {
+      "NAME": "Early Neolithic of Cis-Baikal (Ust-Khaita)",
+      "NOTE": "cis-baikal-5000",
+      "SOURCES": "https://doi.org/10.26516/2227-2380.2019.29.38 | https://doi.org/10.26516/2227-2380.2020.33.23 | https://doi.org/10.26516/2227-2380.2022.42.43 | Bourgeois R. L., Weber A. W., Bazaliiskii V. I. et al. 2022. Известия ИГУ. Геоархеология 39 — https://doi.org/10.26516/2227-2380.2022.39.14 | Weber A. W. et al. 2016. Biogeochemical data from the Shamanka II Early Neolithic cemetery on southwest Baikal: chronological and dietary patterns. Quaternary International — https://doi.org/10.1016/j.quaint.2016.01.031 | Лохов Д. Н., Липнина Е. А., Дударёк С. П. 2023. Известия ИГУ. Геоархеология 44: 20–86 — https://doi.org/10.26516/2227-2380.2023.44.20"
     }
   },
   {
@@ -15340,6 +15353,162 @@
       "NAME": "Early Ceramic Neolithic of the Elbrus region (Alebastroviy Zavod)",
       "NOTE": "alebastrovy-5000",
       "SOURCES": "Голованова Л. В., Дороничев В. Б. и др. 2023. Поволжская археология 3: 46–69 — https://doi.org/10.24852/pa2023.3.45.46.69"
+    }
+  },
+  {
+    "id": "m5-tytkesken",
+    "why": "Map 5000, item 5000bc-336. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tytkesken",
+    "properties": {
+      "NAME": "Developed Neolithic of the Middle Katun (Tytkesken)",
+      "NOTE": "tytkesken-5000",
+      "SOURCES": "Гайдученко Л. Л., Кирюшин К. Ю., Кирюшин Ю. Ф., Семибратов В. П. 2017. Теория и практика археологических исследований 4(20) — https://doi.org/10.14258/tpai(2017)4(20).-04 | История Алтая, т. 1: Древнейшая эпоха, древность и средневековье. 2019 (ред. Тишкин А. А.) | Кирюшин К. Ю. 2004. Культурно-хронологические комплексы поселения Тыткескень-2. Автореферат диссертации",
+      "GROUP": "Neolithic of the Middle Katun (Tytkesken)"
+    }
+  },
+  {
+    "id": "m6-tytkesken",
+    "why": "Map 6000, item 6-480. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "tytkesken",
+    "properties": {
+      "NAME": "Early Neolithic of the Middle Katun (Tytkesken)",
+      "NOTE": "tytkesken-6000",
+      "SOURCES": "История Алтая, т. 1: Древнейшая эпоха, древность и средневековье. 2019 (ред. Тишкин А. А.)",
+      "GROUP": "Neolithic of the Middle Katun (Tytkesken)"
+    }
+  },
+  {
+    "id": "m5-upper-ob",
+    "why": "Map 5000, item 5000bc-337. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-ob-5000",
+    "properties": {
+      "NAME": "Neolithic of the Upper Ob and Salair",
+      "NOTE": "upper-ob-5000",
+      "SOURCES": "Фрибус А. В., Грушин С. П. 2020. В кн.: Радиоуглерод в археологии и палеоэкологии: прошлое, настоящее, будущее | Kiryushin K. Y., Kiryushin Y. F., Solodovnikov K. N. et al. 2021. Archaeology, Ethnology and Anthropology of Eurasia 49(3): 24–31 — https://doi.org/10.17746/1563-0110.2021.49.3.024-031 | Мосин В. С., Бобров В. В., Марочкин А. Г. 2017. Археология, этнография и антропология Евразии 45(4): 65–73 — https://doi.org/10.17746/1563-0102.2017.45.4.065-073"
+    }
+  },
+  {
+    "id": "m5-yenisei",
+    "why": "Map 5000, item 5000bc-338. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-yenisei",
+    "properties": {
+      "NAME": "Neolithic of the Middle Yenisei (Eleneva Cave)",
+      "NOTE": "yenisei-5000",
+      "SOURCES": "Макаров Н. П. 2005. Хронология и периодизация эпохи неолита и бронзы Красноярской лесостепи. Известия Лаборатории древних технологий 3: 149–171 | Гурулёв 2025. Теория и практика археологических исследований 37(1) — https://doi.org/10.14258/tpai(2025)37(1).-02"
+    }
+  },
+  {
+    "id": "m5-sayan-canyon",
+    "why": "Map 5000, item 5000bc-339. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sayan-canyon-5000",
+    "properties": {
+      "NAME": "Aceramic Neolithic of the Sayan Canyon",
+      "NOTE": "sayan-canyon-5000",
+      "SOURCES": "Vasil'ev S. A., Semenov V. A. 1993. Prehistory of the Upper Yenisei Area (Southern Siberia). Journal of World Prehistory 7(2)"
+    }
+  },
+  {
+    "id": "m5-fofanovo",
+    "why": "Map 5000, item 5000bc-342. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "fofanovo",
+    "properties": {
+      "NAME": "Early Neolithic of the lower Selenga (Fofanovo)",
+      "NOTE": "fofanovo-5000",
+      "SOURCES": "White et al. 2021. Turning eastward: New radiocarbon and stable isotopic data for Middle Holocene hunter-gatherers from Fofanovo, Trans-Baikal, Siberia. Archaeological Research in Asia — https://doi.org/10.1016/j.ara.2021.100323 | Цыденова Н. В. 2021. Неолит — бронзовый век Западного Забайкалья (диссертация) — https://archaeology.nsc.ru/wp-content/uploads/2021/11/Tsydenova_NV_dissert.pdf"
+    }
+  },
+  {
+    "id": "m6-fofanovo",
+    "why": "Map 6000, item 6-478. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "fofanovo",
+    "properties": {
+      "NAME": "Early Neolithic of the lower Selenga (Fofanovo)",
+      "NOTE": "fofanovo-6000",
+      "SOURCES": "White et al. 2021. Turning eastward: New radiocarbon and stable isotopic data for Middle Holocene hunter-gatherers from Fofanovo, Trans-Baikal, Siberia. Archaeological Research in Asia — https://doi.org/10.1016/j.ara.2021.100323"
+    }
+  },
+  {
+    "id": "m5-yeravna-ingoda",
+    "why": "Map 5000, item 5000bc-343. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "yeravna-ingoda-5000",
+    "properties": {
+      "NAME": "Neolithic of the Yeravna lakes and the Ingoda (Kharga I, Dvortsy)",
+      "NOTE": "yeravna-ingoda-5000",
+      "SOURCES": "Цыденова Н. В. 2021. Неолит — бронзовый век Западного Забайкалья (диссертация) — https://archaeology.nsc.ru/wp-content/uploads/2021/11/Tsydenova_NV_dissert.pdf | Svyatko et al. 2022"
+    }
+  },
+  {
+    "id": "m5-turuka",
+    "why": "Map 5000, item 5000bc-347. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "turuka-5000",
+    "properties": {
+      "NAME": "Early Neolithic of the Lena at Ust-Kut (Turuka)",
+      "NOTE": "turuka-5000",
+      "SOURCES": "Schulting R. J. et al. 2015. Radiocarbon 57(4): 581–593 — https://doi.org/10.2458/azu_rc.57.18458 | Weber A. W., Beukens R. P., Bazaliiskii V. I. et al. 2006. Radiocarbon 48(1): 127–166 — http://hdl.handle.net/10150/653682"
+    }
+  },
+  {
+    "id": "m5-upper-lena",
+    "why": "Map 5000, item 5000bc-348. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-lena-5000",
+    "properties": {
+      "NAME": "Khin burials of the upper Lena (Popovskii Lug, Makrushina)",
+      "NOTE": "upper-lena-5000",
+      "SOURCES": "Weber A. W. et al. 2021. Middle Holocene hunter–gatherers of Cis-Baikal, Eastern Siberia: Chronology and dietary trends. Archaeological Research in Asia 25: 100234 — https://doi.org/10.1016/j.ara.2020.100234 | Weber A. W., Beukens R. P., Bazaliiskii V. I. et al. 2006. Radiocarbon 48(1): 127–166 — http://hdl.handle.net/10150/653682"
+    }
+  },
+  {
+    "id": "m6-upper-lena",
+    "why": "Map 6000, item 6-482. Applied 24.12.2026 (stage 91).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "upper-lena-6000",
+    "properties": {
+      "NAME": "Khin burials of the upper Lena (Popovskii Lug, Makrushina)",
+      "NOTE": "upper-lena-6000",
+      "SOURCES": "Schulting R. J. et al. 2015. Radiocarbon 57(4): 581–593 — https://doi.org/10.2458/azu_rc.57.18458 | Weber A. W. et al. 2021. Middle Holocene hunter–gatherers of Cis-Baikal, Eastern Siberia: Chronology and dietary trends. Archaeological Research in Asia 25: 100234 — https://doi.org/10.1016/j.ara.2020.100234"
     }
   }
 ]
