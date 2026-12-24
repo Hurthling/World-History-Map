@@ -9881,18 +9881,18 @@
   },
   {
     "id": "m6-ws-konda",
-    "why": "Map 6000*, items 6-168, 6-171 ... 6-174, 6-180 (12.11, variant a): group of the Early Neolithic taiga (replaces the Late Mesolithic of the Konda, m6-konda).",
+    "why": "Map 6000*, items 6-168, 6-171 ... 6-174, 6-180 (12.11, variant a): group of the Early Neolithic taiga (replaces the Late Mesolithic of the Konda, m6-konda). Item 6-483 (a): one outline with the Satyga type. Applied 24.12.2026 (stage 93).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-konda",
+    "shape": "konda-satyga-6000",
     "properties": {
       "NAME": "Early Neolithic of the West Siberian taiga",
-      "AREA": "Konda (Umytya, Leushi)",
+      "AREA": "Konda and Northern Trans-Urals (Mulymya and Satyga types)",
       "GROUP": "Early Neolithic of the West Siberian taiga",
-      "NOTE": "wsib-taiga-6000",
-      "SOURCES": "https://doi.org/10.24411/2309-4370-2020-11202"
+      "NOTE": "konda-satyga-6000",
+      "SOURCES": "Чаиркина Н. М., Дубовцева Е. Н. 2016. Вестник археологии, антропологии и этнографии 1: 19–31 — https://doi.org/10.20874/2071-0437-2016-32-1-019-031 | Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Клементьева Т. Ю. 2023. Диссертация | https://doi.org/10.24411/2309-4370-2020-11202"
     }
   },
   {
@@ -9941,22 +9941,6 @@
       "GROUP": "Early Neolithic of the West Siberian taiga",
       "NOTE": "wsib-taiga-6000",
       "SOURCES": "https://doi.org/10.15184/aqy.2023.164"
-    }
-  },
-  {
-    "id": "m6-ws-satyga",
-    "why": "Map 6000*, items 6-168, 6-171 ... 6-174, 6-180 (12.11, variant a): group of the Early Neolithic taiga (replaces the Late Mesolithic of the Konda, m6-konda). Item 6-476 (a): second circle. Applied 23.12.2026 (stage 89).",
-    "years": [
-      -6000
-    ],
-    "action": "add",
-    "shape": "m6-satyga",
-    "properties": {
-      "NAME": "Early Neolithic of the West Siberian taiga",
-      "AREA": "Satyga type (Northern Trans-Urals)",
-      "GROUP": "Early Neolithic of the West Siberian taiga",
-      "NOTE": "satyga-6000",
-      "SOURCES": "https://doaj.org/article/0eb180e972864fb89967ae4fbf59316a"
     }
   },
   {
@@ -10031,10 +10015,9 @@
   },
   {
     "id": "m6-sakhalin",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-sakhalin) with a new name or note. Item 6-201 (12.11, variant a): whole island except the far north, new name and card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-sakhalin) with a new name or note. Item 6-201 (12.11, variant a): whole island except the far north, new name and card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-sakhalin (item 5000bc-357). Applied 24.12.2026 (stage 93).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-sakhalin",
@@ -10042,6 +10025,20 @@
       "NAME": "Neolithic of Sakhalin",
       "NOTE": "sakhalin-6000",
       "SOURCES": "https://doi.org/10.1017/S0033822200039655 | https://repository.arizona.edu/handle/10150/655086"
+    }
+  },
+  {
+    "id": "m5-sakhalin",
+    "why": "Map 5000, item 5000bc-357: own outline and card. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m5-sakhalin",
+    "properties": {
+      "NAME": "Neolithic of Sakhalin",
+      "NOTE": "sakhalin-5000",
+      "SOURCES": "Василевский А. А., Грищенко В. А., Орлова Л. А. 2010. Периодизация, рубежи и контактные зоны эпохи неолита в островном мире дальневосточных морей | Kuzmin Y. V. 2012. Radiocarbon chronology for prehistoric complexes of the Russian Far East: 15 years later"
     }
   },
   {
@@ -10060,7 +10057,7 @@
   },
   {
     "id": "m5-lower-amur",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-lower-amur) by the zone registry — same outline, name and colour; own card lower-amur-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-lower-amur) by the zone registry — same outline, name and colour; own card lower-amur-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-355 (a): new card and sources. Applied 24.12.2026 (stage 93).",
     "years": [
       -5000
     ],
@@ -10069,15 +10066,14 @@
     "properties": {
       "NAME": "Middle Neolithic of the Lower Amur",
       "NOTE": "lower-amur-5000",
-      "SOURCES": "https://lib.kunstkamera.ru/files/lib/978-5-88431-190-9/978-5-88431-190-9_05.pdf"
+      "SOURCES": "Медведев В. Е., Волков П. В. 2015. Планиграфический анализ жилищ малышевской культуры. Вестник НГУ. Серия: История, филология 14(3): 49–62 | Габрильчук 2018 | Kunikita D. 2021. アムール川下流域における新石器文化の年代研究. 北海道大学考古学研究室研究紀要 1: 27–40 — https://doi.org/10.14943/105601"
     }
   },
   {
     "id": "m6-rudnaya",
-    "why": "Item 6-202 (12.11, accepted). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Item 6-202 (12.11, accepted). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-rudnaya (item 5000bc-358). Applied 24.12.2026 (stage 93).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-rudnaya",
@@ -10085,6 +10081,20 @@
       "NAME": "Rudnaya culture",
       "NOTE": "rudnaya-6000",
       "SOURCES": "https://zenon.dainst.org/Record/001240590"
+    }
+  },
+  {
+    "id": "m5-rudnaya",
+    "why": "Map 5000, item 5000bc-358: own outline and card. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "rudnaya-5000",
+    "properties": {
+      "NAME": "Rudnaya culture",
+      "NOTE": "rudnaya-5000",
+      "SOURCES": "Батаршев С. В., Морева О. Л., Кузьмин Я. В. 2010. Руднинская неолитическая культура в Приморье: проблемы периодизации и хронологии. Российская археология 4: 5–17 | Kuzmin Y. V. 2012. Radiocarbon chronology for prehistoric complexes of the Russian Far East: 15 years later"
     }
   },
   {
@@ -14263,16 +14273,16 @@
   },
   {
     "id": "m8-kamchatka",
-    "why": "Item 3-302 (12.11, variant a; revises 3-129): same outline as the -10000 Ushki zone.",
+    "why": "Item 3-302 (12.11, variant a; revises 3-129): same outline as the -10000 Ushki zone. Item 3-374 (a): renamed, Mesolithic. Applied 24.12.2026 (stage 93).",
     "years": [
       -8000
     ],
     "action": "add",
     "shape": "ushki",
     "properties": {
-      "NAME": "Initial Neolithic of Kamchatka (Ushki, Anavgai)",
+      "NAME": "Mesolithic of Kamchatka (Ushki, Anavgai)",
       "NOTE": "kamchatka-8000",
-      "SOURCES": "https://journal.archaeology.nsc.ru/jour/article/download/892/698"
+      "SOURCES": "https://journal.archaeology.nsc.ru/jour/article/download/892/698 | Понкратова И. Ю. 2022. Диссертация"
     }
   },
   {
@@ -15221,18 +15231,18 @@
   },
   {
     "id": "m5-ws-konda",
-    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89). Item 5000bc-349 (a): one outline with the Satyga type. Applied 24.12.2026 (stage 93).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "konda-5000",
+    "shape": "konda-satyga-5000",
     "properties": {
       "NAME": "Middle Neolithic of the West Siberian taiga",
-      "AREA": "Konda (Umytya and Sumpanya types)",
+      "AREA": "Konda and Northern Trans-Urals (Umytya, Sumpanya and Satyga types)",
       "GROUP": "Middle Neolithic of the West Siberian taiga",
-      "NOTE": "wsib-taiga-5000",
-      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
+      "NOTE": "konda-satyga-5000",
+      "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация | Чаиркина Н. М., Дубовцева Е. Н. 2016. Вестник археологии, антропологии и этнографии 1: 19–31 — https://doi.org/10.20874/2071-0437-2016-32-1-019-031"
     }
   },
   {
@@ -15281,22 +15291,6 @@
       "GROUP": "Middle Neolithic of the West Siberian taiga",
       "NOTE": "wsib-taiga-5000",
       "SOURCES": "Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44 | Дубовцева 2022 | Клементьева Т. Ю. 2023. Диссертация"
-    }
-  },
-  {
-    "id": "m5-ws-satyga",
-    "why": "Map 5000, item 5000bc-324 (a). Applied 23.12.2026 (stage 89).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-satyga",
-    "properties": {
-      "NAME": "Middle Neolithic of the West Siberian taiga",
-      "AREA": "Satyga type (Northern Trans-Urals)",
-      "GROUP": "Middle Neolithic of the West Siberian taiga",
-      "NOTE": "satyga-5000",
-      "SOURCES": "Чаиркина Н. М., Дубовцева Е. Н. 2016. Вестник археологии, антропологии и этнографии 1: 19–31 — https://doi.org/10.20874/2071-0437-2016-32-1-019-031 | Дубовцева Е. Н. 2025. Археология евразийских степей 1: 32–44 — https://doi.org/10.24852/2587-6112.2025.1.32.44"
     }
   },
   {
@@ -15509,6 +15503,134 @@
       "NAME": "Khin burials of the upper Lena (Popovskii Lug, Makrushina)",
       "NOTE": "upper-lena-6000",
       "SOURCES": "Schulting R. J. et al. 2015. Radiocarbon 57(4): 581–593 — https://doi.org/10.2458/azu_rc.57.18458 | Weber A. W. et al. 2021. Middle Holocene hunter–gatherers of Cis-Baikal, Eastern Siberia: Chronology and dietary trends. Archaeological Research in Asia 25: 100234 — https://doi.org/10.1016/j.ara.2020.100234"
+    }
+  },
+  {
+    "id": "m5-sumnagin",
+    "why": "Map 5000, item 5000bc-350. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sumnagin-5000",
+    "properties": {
+      "NAME": "Sumnagin culture",
+      "NOTE": "sumnagin-5000",
+      "SOURCES": "Алексеев А. Н., Дьяконов В. М. 2009. Радиоуглеродная хронология культур неолита и бронзового века Якутии | Слободин С. Б. 2024. Исследования стоянки Бурхала и некоторые вопросы мезолита Колымы и севера Дальнего Востока — https://doi.org/10.24412/2658-5960-2024-43-13-32",
+      "AREA": "Aldan"
+    }
+  },
+  {
+    "id": "m5-taimyr",
+    "why": "Map 5000, item 5000bc-351. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "taimyr-tagenar",
+    "properties": {
+      "NAME": "Mesolithic of Taimyr (Tagenar VI)",
+      "NOTE": "taimyr-5000",
+      "SOURCES": "Хлобыстин Л. П. 1998. Древняя история Таймырского Заполярья и вопросы формирования культур Севера Евразии. СПб. | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m5-upper-kolyma",
+    "why": "Map 5000, item 5000bc-352. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-kolyma-5000",
+    "properties": {
+      "NAME": "Early Neolithic of the Upper Kolyma",
+      "NOTE": "upper-kolyma-5000",
+      "SOURCES": "Слободин С. Б. 2024. Исследования стоянки Бурхала и некоторые вопросы мезолита Колымы и севера Дальнего Востока — https://doi.org/10.24412/2658-5960-2024-43-13-32 | Тимофеев В. И., Зайцева Г. И., Долуханов П. М., Шукуров А. М. 2004. Радиоуглеродная хронология неолита Северной Евразии. СПб.: Теза"
+    }
+  },
+  {
+    "id": "m5-kamchatka",
+    "why": "Map 5000, item 5000bc-353. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kamchatka-5000",
+    "properties": {
+      "NAME": "Early Neolithic of Kamchatka",
+      "NOTE": "kamchatka-5000",
+      "SOURCES": "Понкратова И. Ю. 2020. Ранний неолит полуострова Камчатка. Гуманитарные науки в Сибири 27(1): 15–22 — https://doi.org/10.15372/HSS20200102 | Понкратова И. Ю. 2022. Диссертация"
+    }
+  },
+  {
+    "id": "m5-boisman",
+    "why": "Map 5000, item 5000bc-359. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "boisman",
+    "properties": {
+      "NAME": "Boisman culture",
+      "NOTE": "boisman-5000",
+      "SOURCES": "Морева О. Л. 2005 | Kunikita D., Popov A. N., Lazin B. V. et al. 2017. Dating and stable isotope analysis of charred residues from Neolithic sites in the Primorye, Russian Far East. Radiocarbon — https://doi.org/10.1017/RDC.2016.122"
+    }
+  },
+  {
+    "id": "m5-vetka",
+    "why": "Map 5000, item 5000bc-360. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vetka",
+    "properties": {
+      "NAME": "Vetka culture",
+      "NOTE": "vetka-5000",
+      "SOURCES": "Батаршев С. В., Дорофеева Н. А., Морева О. Л. 2017. Веткинская археологическая культура среднего неолита в Приморье | Kunikita D., Popov A. N., Lazin B. V. et al. 2017. Dating and stable isotope analysis of charred residues from Neolithic sites in the Primorye, Russian Far East. Radiocarbon — https://doi.org/10.1017/RDC.2016.122"
+    }
+  },
+  {
+    "id": "m6-shikotan",
+    "why": "Map 6000, item 6-484. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "shikotan",
+    "properties": {
+      "NAME": "Early Jōmon-type foragers of Shikotan (Malokurilskoye 1)",
+      "NOTE": "shikotan-6000",
+      "SOURCES": "Василевский А. А., Потапова Н. В. 2017. Очерки истории Курильских островов | Кузьмин Я. В. 2023. Мои работы с Ю. В. Кнорозовым и значение его исследований 1979–1990 гг. для археологии Курильских островов. Кунсткамера 2(20): 96–109 — https://doi.org/10.31250/2618-8619-2023-2(20)-96-109"
+    }
+  },
+  {
+    "id": "m6-lower-amur-bidzhan",
+    "why": "Map 6000, item 6-485. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "bidzhan",
+    "properties": {
+      "NAME": "Middle Neolithic of the Lower Amur",
+      "NOTE": "bidzhan-6000",
+      "SOURCES": "Kunikita D. 2021. アムール川下流域における新石器文化の年代研究. 北海道大学考古学研究室研究紀要 1: 27–40 — https://doi.org/10.14943/105601",
+      "AREA": "Bidzhan"
+    }
+  },
+  {
+    "id": "m8-yamikhta",
+    "why": "Map 8000, item 3-373. Applied 24.12.2026 (stage 93).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "yamikhta",
+    "properties": {
+      "NAME": "Yamikhta culture",
+      "NOTE": "yamikhta-8000",
+      "SOURCES": "Kunikita D. 2021. アムール川下流域における新石器文化の年代研究. 北海道大学考古学研究室研究紀要 1: 27–40 — https://doi.org/10.14943/105601"
     }
   }
 ]
