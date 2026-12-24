@@ -1,0 +1,299 @@
+﻿Единица	Название NE	Образование	Территория разбора	Отметка	Примечание
+AFG	Afghanistan	afghanistan	Афганистан		
+GEA	Ajaria	georgia	Грузия	на проверку	тип NE: Geo unit; страна NE: Georgia
+WSB	Akrotiri Sovereign Base Area	akrotiri	Акротири		
+ALD	Aland	aland-islands	Аландские острова		
+ALB	Albania	albania	Албания		
+DZA	Algeria	algeria	Алжир		
+ASM	American Samoa	american-samoa	Американское Самоа		
+AND	Andorra	andorra	Андорра		
+AGO	Angola	angola	Ангола		
+AIA	Anguilla	anguilla	Ангилья		
+ATA	Antarctica	none	Антарктида	на проверку	тип NE: Indeterminate; страна NE: Antarctica
+ACA	Antigua	antigua-and-barbuda	Антигуа и Барбуда	на проверку	тип NE: Geo unit; страна NE: Antigua and Barbuda
+ARG	Argentina	argentina	Аргентина		
+ARM	Armenia	armenia	Армения		
+ABW	Aruba	aruba	Аруба		
+ATC	Ashmore and Cartier Islands	ashmore-and-cartier-islands	Острова Ашмор и Картье		
+AUS	Australia	australia	Австралия		
+AUT	Austria	austria	Австрия		
+AZE	Azerbaijan	azerbaijan	Азербайджан		
+PAZ	Azores	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
+BHR	Bahrain	bahrain	Бахрейн		
+BJN	Bajo Nuevo Bank (Petrel Is.)	bajo-nuevo-bank-petrel-islands	Бахо-Нуэво	на проверку	тип NE: Indeterminate; страна NE: Bajo Nuevo Bank (Petrel Is.)
+FQI	Baker Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+BGD	Bangladesh	bangladesh	Бангладеш		
+BRB	Barbados	barbados	Барбадос		
+ACB	Barbuda	antigua-and-barbuda	Антигуа и Барбуда	на проверку	тип NE: Geo unit; страна NE: Antigua and Barbuda
+KAB	Baykonur Cosmodrome	baikonur-cosmodrome	Байконур	на проверку	тип NE: Lease; страна NE: Baykonur Cosmodrome
+BLR	Belarus	belarus	Белоруссия		
+BLZ	Belize	belize	Белиз		
+BEN	Benin	benin	Бенин		
+BMU	Bermuda	bermuda	Бермудские Острова		
+BTN	Bhutan	bhutan	Бутан		
+BRT	Bir Tawil	bir-tawil	Бир-Тавиль	на проверку	тип NE: Indeterminate; страна NE: Bir Tawil
+BOL	Bolivia	bolivia	Боливия		
+BHF	Bosnia and Herzegovina	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
+BWA	Botswana	botswana	Ботсвана		
+PNB	Bougainville	papua-new-guinea	Папуа — Новая Гвинея	на проверку	тип NE: Geo unit; страна NE: Papua New Guinea
+BVT	Bouvet Island	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+BRA	Brazil	brazil	Бразилия		
+BRI	Brazilian Island	brazilian-island	остров Бразилера	на проверку	тип NE: Indeterminate; страна NE: Brazilian Island
+BHB	Brcko District	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
+IOT	British Indian Ocean Territory	british-indian-ocean-territory	Британская территория в Индийском океане	на проверку	тип NE: Disputed; страна NE: British Indian Ocean Territory
+VGB	British Virgin Islands	british-virgin-islands	Британские Виргинские острова		
+BRN	Brunei	brunei-darussalam	Бруней		
+BCR	Brussels Capital Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
+BGR	Bulgaria	bulgaria	Болгария		
+BFA	Burkina Faso	burkina-faso	Буркина-Фасо		
+BDI	Burundi	burundi	Бурунди		
+CPV	Cabo Verde	republic-of-cabo-verde	Кабо-Верде		
+KHM	Cambodia	cambodia	Камбоджа		
+CMR	Cameroon	cameroon	Камерун		
+CAN	Canada	canada	Канада		
+NLY	Caribbean Netherlands	netherlands	Нидерланды	на проверку	тип NE: Geo unit; страна NE: Netherlands
+CYM	Cayman Islands	cayman-islands	острова Кайман		
+CAF	Central African Republic	central-african-republic	Центральноафриканская Республика		
+TCD	Chad	chad	Чад		
+CHL	Chile	chile	Чили		
+CHN	China	china	Китайская Народная Республика		
+CXR	Christmas Island	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories
+CLP	Clipperton Island	clipperton-island	Клиппертон		
+CCK	Cocos (Keeling) Islands	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories
+COL	Colombia	colombia	Колумбия		
+COM	Comoros	comoros	Коморы		
+COK	Cook Islands	cook-islands	Острова Кука		
+CSI	Coral Sea Islands	coral-sea-islands	Территория островов Кораллового моря		
+CRI	Costa Rica	costa-rica	Коста-Рика		
+HRV	Croatia	croatia	Хорватия		
+CUB	Cuba	cuba	Куба		
+CUW	Curaçao	curacao	Кюрасао		
+CYP	Cyprus	cyprus	Кипр		
+CNM	Cyprus No Mans Area	cyprus-u-n-buffer-zone	Зелёная линия	на проверку	тип NE: Indeterminate; страна NE: Cyprus No Mans Area
+CZE	Czechia	czech-republic	Чехия		
+COD	Democratic Republic of the Congo	democratic-republic-of-the-congo	Демократическая Республика Конго		
+DNK	Denmark	denmark	Дания		
+ESB	Dhekelia Sovereign Base Area	dhekelia	Декелия		
+DJI	Djibouti	djibouti	Джибути		
+DMA	Dominica	dominica	Доминика		
+DOM	Dominican Republic	dominican-republic	Доминиканская Республика		
+TLS	East Timor	timor-leste	Восточный Тимор		
+ECU	Ecuador	ecuador	Эквадор		
+EGY	Egypt	egypt	Египет		
+SLV	El Salvador	el-salvador	Сальвадор		
+ENG	England	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
+GNQ	Equatorial Guinea	equatorial-guinea	Экваториальная Гвинея		
+ERI	Eritrea	eritrea	Эритрея		
+EST	Estonia	estonia	Эстония		
+ETH	Ethiopia	ethiopia	Эфиопия		
+FLK	Falkland Islands	falkland-islands-malvinas	Фолклендские острова	на проверку	тип NE: Disputed; страна NE: Falkland Islands
+FRO	Faroe Islands	faeroe-islands	Фарерские острова		
+FSM	Federated States of Micronesia	federated-states-of-micronesia	Микронезия		
+FJI	Fiji	fiji	Фиджи		
+FIN	Finland	finland	Финляндия		
+BFR	Flemish Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
+FXX	France	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+GUF	French Guiana	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+PYF	French Polynesia	french-polynesia	Французская Полинезия		
+ATF	French Southern and Antarctic Lands	french-southern-and-antarctic-lands	Французские Южные и Антарктические территории		
+GAB	Gabon	gabon	Габон		
+GMB	Gambia	the-gambia	Гамбия		
+GAZ	Gaza	palestine	Палестина	на проверку	тип NE: Geo unit; страна NE: Palestine
+GEG	Georgia	georgia	Грузия	на проверку	тип NE: Geo unit; страна NE: Georgia
+DEU	Germany	germany	Германия		
+GHA	Ghana	ghana	Гана		
+GIB	Gibraltar	gibraltar	Гибралтар	на проверку	тип NE: Disputed; страна NE: Gibraltar
+GRC	Greece	greece	Греция		
+GRL	Greenland	greenland	Гренландия		
+GRD	Grenada	grenada	Гренада		
+GLP	Guadeloupe	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+GUM	Guam	guam	Гуам		
+GTM	Guatemala	guatemala	Гватемала		
+GGY	Guernsey	guernsey	Гернси		
+GIN	Guinea	guinea	Гвинея		
+GNB	Guinea-Bissau	guinea-bissau	Гвинея-Бисау		
+GUY	Guyana	guyana	Гайана		
+HTI	Haiti	haiti	Республика Гаити		
+HMD	Heard Island and McDonald Islands	heard-i-and-mcdonald-islands	Остров Херд и острова Макдональд		
+HND	Honduras	honduras	Гондурас		
+HKG	Hong Kong S.A.R.	hong-kong	Гонконг		
+HQI	Howland Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+HUN	Hungary	hungary	Венгрия		
+ISL	Iceland	iceland	Исландия		
+IND	India	india	Индия		
+IDN	Indonesia	indonesia	Индонезия		
+IRN	Iran	iran	Иран		
+IRR	Iraq	iraq	Ирак	на проверку	тип NE: Geo unit; страна NE: Iraq
+IRK	Iraqi Kurdistan	iraq	Ирак	на проверку	тип NE: Geo unit; страна NE: Iraq
+IRL	Ireland	ireland	Ирландия		
+IMN	Isle of Man	isle-of-man	остров Мэн		
+ISR	Israel	israel	Израиль	на проверку	тип NE: Disputed; страна NE: Israel
+ITA	Italy	italy	Италия		
+CIV	Ivory Coast	cote-d-ivoire	Кот-д’Ивуар		
+JAM	Jamaica	jamaica	Ямайка		
+NJM	Jan Mayen	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+JPN	Japan	japan	Япония		
+DQI	Jarvis Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+JEY	Jersey	jersey	Джерси		
+JQI	Johnston Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+JOR	Jordan	jordan	Иордания		
+KAZ	Kazakhstan	kazakhstan	Казахстан		
+KEN	Kenya	kenya	Кения		
+KQI	Kingman Reef	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+KIR	Kiribati	kiribati	Кирибати		
+KNZ	Korean Demilitarized Zone (north)	dem-rep-korea	КНДР	на проверку	тип NE: Overlay; страна NE: North Korea
+KNX	Korean Demilitarized Zone (south)	republic-of-korea	Республика Корея	на проверку	тип NE: Overlay; страна NE: South Korea
+KOS	Kosovo	kosovo	Республика Косово	на проверку	тип NE: Disputed; страна NE: Kosovo
+KWT	Kuwait	kuwait	Кувейт		
+KGZ	Kyrgyzstan	kyrgyzstan	Киргизия		
+LAO	Laos	lao-pdr	Лаос		
+LVA	Latvia	latvia	Латвия		
+LBN	Lebanon	lebanon	Ливан		
+LSO	Lesotho	lesotho	Лесото		
+LBR	Liberia	liberia	Либерия		
+LBY	Libya	libya	Ливия		
+LIE	Liechtenstein	liechtenstein	Лихтенштейн		
+LTU	Lithuania	lithuania	Литва		
+LUX	Luxembourg	luxembourg	Люксембург		
+MAC	Macao S.A.R	macao	Макао		
+MDG	Madagascar	madagascar	Мадагаскар		
+PMD	Madeira	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
+MWI	Malawi	malawi	Малави		
+MYS	Malaysia	malaysia	Малайзия		
+MDV	Maldives	maldives	Мальдивы		
+MLI	Mali	mali	Мали		
+MLT	Malta	malta	Мальта		
+MHL	Marshall Islands	marshall-islands	Маршалловы Острова		
+MTQ	Martinique	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+MRT	Mauritania	mauritania	Мавритания		
+MUS	Mauritius	mauritius	Маврикий		
+MYT	Mayotte	france	Франция	на проверку	тип NE: Disputed; страна NE: France
+MEX	Mexico	mexico	Мексика		
+MQI	Midway Islands	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+MDA	Moldova	moldova	Молдавия		
+MCO	Monaco	monaco	Монако		
+MNG	Mongolia	mongolia	Монголия		
+MNE	Montenegro	montenegro	Черногория		
+MSR	Montserrat	montserrat	Монтсеррат		
+MAR	Morocco	morocco	Марокко		
+MOZ	Mozambique	mozambique	Мозамбик		
+MMR	Myanmar	myanmar	Мьянма		
+NAM	Namibia	namibia	Намибия		
+NRU	Nauru	nauru	Науру		
+BQI	Navassa Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+NPL	Nepal	nepal	Непал		
+NLX	Netherlands	netherlands	Нидерланды	на проверку	тип NE: Geo core; страна NE: Netherlands
+NCL	New Caledonia	new-caledonia	Новая Каледония		
+NZL	New Zealand	new-zealand	Новая Зеландия		
+NIC	Nicaragua	nicaragua	Никарагуа		
+NER	Niger	niger	Нигер		
+NGA	Nigeria	nigeria	Нигерия		
+NIU	Niue	niue	Ниуэ		
+NFK	Norfolk Island	norfolk-island	Норфолк		
+PRK	North Korea	dem-rep-korea	КНДР		
+MKD	North Macedonia	north-macedonia	Северная Македония		
+CYN	Northern Cyprus	northern-cyprus	Турецкая Республика Северного Кипра		
+NIR	Northern Ireland	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
+MNP	Northern Mariana Islands	northern-mariana-islands	Северные Марианские острова		
+NOW	Norway	norway	Норвегия	на проверку	тип NE: Country; страна NE: Norway
+OMN	Oman	oman	Оман		
+PAK	Pakistan	pakistan	Пакистан		
+PLW	Palau	palau	Палау		
+LQI	Palmyra Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+PAN	Panama	panama	Панама		
+PNX	Papua New Guinea	papua-new-guinea	Папуа — Новая Гвинея	на проверку	тип NE: Geo unit; страна NE: Papua New Guinea
+PFA	Paracel Islands	china	Китайская Народная Республика	на проверку	тип NE: Geo unit; страна NE: China
+PRY	Paraguay	paraguay	Парагвай		
+PER	Peru	peru	Перу		
+PHL	Philippines	philippines	Филиппины		
+PCN	Pitcairn Islands	pitcairn-islands	Острова Питкэрн		
+POL	Poland	poland	Польша		
+PRX	Portugal	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
+PRI	Puerto Rico	puerto-rico	Пуэрто-Рико		
+SOP	Puntland	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia
+QAT	Qatar	qatar	Катар		
+BIS	Republic Srpska	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
+COG	Republic of the Congo	republic-of-the-congo	Республика Конго		
+REU	Reunion	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+ROU	Romania	romania	Румыния		
+RUS	Russia	russian-federation	Россия		
+RWA	Rwanda	rwanda	Руанда		
+BLM	Saint Barthelemy	saint-barthelemy	Сен-Бартелеми		
+SHN	Saint Helena	saint-helena	Остров Святой Елены		
+KNA	Saint Kitts and Nevis	saint-kitts-and-nevis	Сент-Китс и Невис		
+LCA	Saint Lucia	saint-lucia	Сент-Люсия		
+MAF	Saint Martin	saint-martin	Сен-Мартен		
+SPM	Saint Pierre and Miquelon	saint-pierre-and-miquelon	Сен-Пьер и Микелон		
+VCT	Saint Vincent and the Grenadines	saint-vincent-and-the-grenadines	Сент-Винсент и Гренадины		
+WSM	Samoa	samoa	Самоа		
+SMR	San Marino	san-marino	Сан-Марино		
+SAU	Saudi Arabia	saudi-arabia	Саудовская Аравия		
+SCR	Scarborough Reef	scarborough-reef	Скарборо-Шол	на проверку	тип NE: Indeterminate; страна NE: Scarborough Reef
+SCT	Scotland	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
+SEN	Senegal	senegal	Сенегал		
+SRS	Serbia	serbia	Сербия	на проверку	тип NE: Geo unit; страна NE: Republic of Serbia
+SER	Serranilla Bank	serranilla-bank	Серранилья-Банк	на проверку	тип NE: Indeterminate; страна NE: Serranilla Bank
+SYC	Seychelles	seychelles	Сейшельские Острова		
+KAS	Siachen Glacier	siachen-glacier	Сиачен	на проверку	тип NE: Indeterminate; страна NE: Siachen Glacier
+SLE	Sierra Leone	sierra-leone	Сьерра-Леоне		
+SGP	Singapore	singapore	Сингапур		
+SXM	Sint Maarten	sint-maarten	Синт-Мартен		
+SVK	Slovakia	slovakia	Словакия		
+SVN	Slovenia	slovenia	Словения		
+SLB	Solomon Islands	solomon-islands	Соломоновы Острова		
+SOX	Somalia	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia
+SOL	Somaliland	somaliland	Сомалиленд		
+ZAF	South Africa	south-africa	ЮАР		
+SGS	South Georgia and the Islands	south-georgia-and-the-islands	Южная Георгия и Южные Сандвичевы острова		
+KOR	South Korea	republic-of-korea	Республика Корея		
+SDS	South Sudan	south-sudan	Южный Судан		
+SPI	Southern Patagonian Ice Field	southern-patagonian-ice-field	Южное Патагонское ледниковое плато	на проверку	тип NE: Indeterminate; страна NE: Southern Patagonian Ice Field
+ESP	Spain	spain	Испания		
+PGA	Spratly Islands	spratly-islands	Уэйк	на проверку	тип NE: Indeterminate; страна NE: Spratly Islands
+LKA	Sri Lanka	sri-lanka	Шри-Ланка		
+SDN	Sudan	sudan	Судан		
+SUR	Suriname	suriname	Суринам		
+NSV	Svalbard	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+SWE	Sweden	sweden	Швеция		
+CHE	Switzerland	switzerland	Швейцария		
+SYX	Syria	syria	Сирия	на проверку	тип NE: Geo unit; страна NE: Syria
+STP	São Tomé and Principe	sao-tome-and-principe	Сан-Томе и Принсипи		
+TWN	Taiwan	taiwan	Тайвань		
+TJK	Tajikistan	tajikistan	Таджикистан		
+TZA	Tanzania	tanzania	Танзания		
+THA	Thailand	thailand	Таиланд		
+BHS	The Bahamas	bahamas	Багамские Острова		
+TGO	Togo	togo	Того		
+TKL	Tokelau	new-zealand	Новая Зеландия	на проверку	тип NE: Geo unit; страна NE: New Zealand
+TON	Tonga	tonga	Тонга		
+TTO	Trinidad and Tobago	trinidad-and-tobago	Тринидад и Тобаго		
+TUN	Tunisia	tunisia	Тунис		
+TUR	Turkey	turkey	Турция		
+TKM	Turkmenistan	turkmenistan	Туркмения		
+TCA	Turks and Caicos Islands	turks-and-caicos-islands	Тёркс и Кайкос		
+TUV	Tuvalu	tuvalu	Тувалу		
+SYU	UNDOF	syria	Сирия	на проверку	тип NE: Overlay; страна NE: Syria
+USG	US Naval Base Guantanamo Bay	us-naval-base-guantanamo-bay	Военная база Гуантанамо	на проверку	тип NE: Lease; страна NE: US Naval Base Guantanamo Bay
+UGA	Uganda	uganda	Уганда		
+UKR	Ukraine	ukraine	Украина		
+ARE	United Arab Emirates	united-arab-emirates	Объединённые Арабские Эмираты		
+VIR	United States Virgin Islands	united-states-virgin-islands	Американские Виргинские острова		
+USA	United States of America	united-states	США		
+URY	Uruguay	uruguay	Уругвай		
+UZB	Uzbekistan	uzbekistan	Узбекистан		
+VUT	Vanuatu	vanuatu	Вануату		
+VAT	Vatican	vatican	Ватикан		
+VEN	Venezuela	venezuela	Венесуэла		
+VNM	Vietnam	vietnam	Вьетнам		
+SRV	Vojvodina	serbia	Сербия	на проверку	тип NE: Geo unit; страна NE: Republic of Serbia
+WQI	Wake Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+WLS	Wales	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
+WLF	Wallis and Futuna	wallis-and-futuna-islands	Уоллис и Футуна		
+BWR	Walloon Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
+WEB	West Bank	palestine	Палестина	на проверку	тип NE: Geo unit; страна NE: Palestine
+SAH	Western Sahara	western-sahara	Западная Сахара	на проверку	тип NE: Indeterminate; страна NE: Western Sahara
+YEM	Yemen	yemen	Йемен		
+ZMB	Zambia	zambia	Замбия		
+TZZ	Zanzibar	tanzania	Танзания	на проверку	тип NE: Geo unit; страна NE: United Republic of Tanzania
+ZWE	Zimbabwe	zimbabwe	Зимбабве		
+SWZ	eSwatini	kingdom-of-eswatini	Эсватини		

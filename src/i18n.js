@@ -21,6 +21,9 @@ let uiFallback = {};  // English interface texts (used for missing keys)
 let names = {};       // current name translations
 let notes = {};       // current notes for culture zones
 let notesFallback = {};
+let extraFiles = {};  // names and card texts of the historical maps: { lang: file }
+let extra = { names: {}, notes: {} };
+let defaults = { lastYear: '…' }; // values for {placeholders} known only after the data are loaded
 let currentLang = CONFIG.fallbackLanguage;
 let languages = [];
 
@@ -61,8 +64,22 @@ export async function setLanguage(lang) {
   } catch {
     notes = {};
   }
+  await loadExtra(lang);
   currentLang = lang;
   document.documentElement.lang = lang;
+}
+
+async function loadExtra(lang) {
+  extra = { names: {}, notes: {} };
+  if (!extraFiles[lang]) return;
+  try { extra = { ...extra, ...await loadJson(extraFiles[lang]) }; } catch { /* English names are shown */ }
+}
+
+// After data/index.json is loaded: the last year of the timeline and the texts of historical maps
+export async function setDataTexts({ lastYear, files }) {
+  defaults = { lastYear };
+  extraFiles = files;
+  await loadExtra(currentLang);
 }
 
 export function getLanguage() {
@@ -72,23 +89,23 @@ export function getLanguage() {
 // Interface text by key, with {placeholders}
 export function t(key, params = {}) {
   const text = ui[key] ?? uiFallback[key] ?? key;
-  return text.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? `{${k}}`));
+  return text.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? defaults[k] ?? `{${k}}`));
 }
 
 // Country / region name in the current language (falls back to English)
 export function placeName(englishName) {
   if (!englishName) return '';
-  return names[englishName] || englishName;
+  return extra.names[englishName] || names[englishName] || englishName;
 }
 
 // Note text for a culture zone (falls back to English; empty if none)
 export function note(key) {
   if (!key) return '';
-  return notes[key] || notesFallback[key] || '';
+  return extra.notes[key] || notes[key] || notesFallback[key] || '';
 }
 
 export function hasTranslatedName(englishName) {
-  return Boolean(names[englishName]);
+  return Boolean(extra.names[englishName] || names[englishName]);
 }
 
 // Year as text: -500 -> "500 BC", 1492 -> "1492 AD" (format comes from ui file)

@@ -1,6 +1,6 @@
 {
   "appTitle": "World History Map",
-  "appSubtitle": "Borders of the world, 123,000 BC – 2010 AD",
+  "appSubtitle": "Borders of the world, 123,000 BC – {lastYear} AD",
   "yearBC": "{n} BC",
   "yearAD": "{n} AD",
   "yearBCShort": "{n} BC",
@@ -25,6 +25,9 @@
   "notOnThisMap": "Not on the map for {year}. Move the slider to find it.",
   "hint": "Drag to pan · scroll or pinch to zoom · click a country",
   "dataCredit": "Borders: historical-basemaps (GPL-3.0) · Land: Natural Earth",
+  "dataCreditHistorical": "Borders and land: Natural Earth 5.1.2, changes over time from the project's own registers of events and sources (GPL-3.0)",
+  "mapDate": "As of 31 December; valid until the next map",
+  "preliminary": "Preliminary: today's borders, the year may still change them",
   "approxNote": "Ancient borders are approximate.",
   "loadError": "Map data didn't load. Check your connection and reload the page.",
   "wikipediaHost": "en.wikipedia.org",

@@ -31,11 +31,16 @@ async function start() {
   const languages = await i18n.loadLanguages();
   const lang = i18n.pickInitialLanguage(storage.get('lang'));
   await i18n.setLanguage(lang);
-  i18n.applyToDocument();
   buildLanguageSwitch(languages);
 
   // --- 2. Data index ----------------------------------------------------------
-  const years = await data.loadIndex();
+  let years;
+  try {
+    years = await data.loadIndex();
+    await i18n.setDataTexts({ lastYear: years[years.length - 1].year, files: data.historicalTexts() });
+  } finally {
+    i18n.applyToDocument(); // after the index: the subtitle names the last year
+  }
 
   // --- 3. UI parts --------------------------------------------------------------
   const map = createMap($('#map'), $('#tooltip'), {
@@ -76,6 +81,7 @@ async function start() {
       map.setFeatures(features);
       showSeaLevel(year);
       showRiversNote(year);
+      showCredit(year);
       showLegend(mode, year);
       refreshPanel();
       data.prefetchYear(timeline.nextYear(year));
@@ -180,12 +186,13 @@ function markActiveLanguage(code) {
 // Small note under the year: the ancient coastline's sea level, or a note
 // about the coastline (e.g. map 1: "the coastline is today's"). Further notes go on
 // lines of their own: more coastline notes (a list of keys in index.json) and, on a
-// map still being reviewed, "Draft: reviewed …" (item 5000bc-1)
+// map still being reviewed, "Draft: reviewed …" (item 5000bc-1). A historical map says which
+// day of the year it shows and that it holds until the next one
 function showSeaLevel(year) {
   const el = $('#sea-level');
   const extra = $('#coast-note');
   const level = data.seaLevelFor(year);
-  const notes = [].concat(data.coastNoteFor(year) || []);
+  const notes = [].concat(data.coastNoteFor(year) || [], data.isHistorical(year) && !data.draftNoteFor(year) ? 'mapDate' : []);
   const draft = data.draftNoteFor(year);
   if (level == null && !notes.length && !draft) { el.hidden = true; extra.hidden = true; return; }
   const lines = notes.map(k => i18n.t(k));
@@ -237,6 +244,13 @@ function showRiversNote(year) {
   if (year >= 0) { el.hidden = true; return; }
   el.textContent = i18n.t(data.seaLevelFor(year) != null ? 'riversModernExtended' : 'riversModern');
   el.hidden = false;
+}
+
+// Where the borders come from: historical maps are built from Natural Earth and our registers
+function showCredit(year) {
+  const el = $('#data-credit');
+  el.dataset.i18n = data.isHistorical(year) ? 'dataCreditHistorical' : 'dataCredit'; // re-read on a language change
+  el.textContent = i18n.t(el.dataset.i18n);
 }
 
 function showError(err) {

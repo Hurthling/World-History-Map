@@ -12,8 +12,8 @@
 
 import { formatYear, formatYearShort, t } from './i18n.js';
 
-// Years that get a printed label under the slider (nearest map is used)
-const LANDMARKS = [-10000, -3000, -1, 500, 1000, 1500, 1800, 2010];
+// Years that get a printed label under the slider (nearest map is used); the last map always gets one
+const LANDMARKS = [-10000, -3000, -1, 500, 1000, 1500, 1800];
 
 export function createTimeline(root, years, { onChange, onTogglePlay }) {
   const slider = root.querySelector('#year-slider');
@@ -50,7 +50,7 @@ export function createTimeline(root, years, { onChange, onTogglePlay }) {
   // One small mark per available map + labels for landmark years
   function drawTicks() {
     const last = list.length - 1;
-    const labelIdx = new Set(LANDMARKS.map(y => nearestIndex(y)));
+    const labelIdx = new Set([...LANDMARKS.map(y => nearestIndex(y)), last]);
     ticks.innerHTML = '';
     list.forEach((year, i) => {
       const mark = document.createElement('span');

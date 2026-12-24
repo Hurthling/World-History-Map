@@ -34,6 +34,8 @@
 #   bash tools/build-local.sh -5000 -6000  — build only these maps (the package's years, any number)
 #   bash tools/build-local.sh --full       — full build: every map and the shared files (when
 #                                            something shared changed: palette, map code, rivers)
+#   bash tools/build-local.sh --historical — only the historical maps (tools/historical/), when their
+#                                            periods are in corrections/historical/publish.json
 #   bash tools/build-local.sh --copy-only  — only step 1 (e.g. at the start of a session)
 #   --no-cache  — build without the zone cache (to check that it gives the same files)
 #   --copy-all  — copy node_modules and the source cache even if their stamp is the same
@@ -50,18 +52,20 @@ SRC="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${MAPW:-$HOME/mapw}"
 STAMP="$(date +%Y-%m-%d_%H%M%S)"
 LOG="${LOG:-$SRC/Claude outputs/build-local/build-$STAMP.log}"
-COPY_ONLY=0; FULL=0; NOCACHE=0; COPY_ALL=0
+COPY_ONLY=0; FULL=0; HIST=0; NOCACHE=0; COPY_ALL=0
 EXPECTED=()
 for a in "$@"; do
   case "$a" in
     --copy-only) COPY_ONLY=1 ;;
     --full) FULL=1 ;;
+    --historical) HIST=1 ;;
     --no-cache) NOCACHE=1 ;;
     --copy-all) COPY_ALL=1 ;;
     *) if [[ "$a" =~ ^-?[0-9]+$ ]]; then EXPECTED+=("$a"); else echo "STOP: unknown argument: $a"; exit 1; fi ;;
   esac
 done
-if [ $COPY_ONLY -eq 0 ] && [ $FULL -eq 0 ] && [ ${#EXPECTED[@]} -eq 0 ]; then
+if [ $HIST -eq 1 ] && { [ $FULL -eq 1 ] || [ ${#EXPECTED[@]} -gt 0 ]; }; then echo "STOP: --historical goes alone (--full makes the historical maps too)"; exit 1; fi
+if [ $COPY_ONLY -eq 0 ] && [ $FULL -eq 0 ] && [ $HIST -eq 0 ] && [ ${#EXPECTED[@]} -eq 0 ]; then
   echo "STOP: give the years of the package (e.g. bash tools/build-local.sh -5000 -6000),"
   echo "      or --full for the full build (every map and the shared files)."
   exit 1
@@ -147,8 +151,8 @@ summary() {
 #    changed), the zones made so far are kept in the cache, data/ in the project stays as it
 #    was, and the script ends with code 2: run the same command again — it is faster each time.
 #    Two stops in a row without new zones in the cache — STOP (stop rule).
-FP=$(cd "$DEST" && { cat .heavy-stamp 2>/dev/null; echo "nocache=$NOCACHE full=$FULL"; find corrections tools src translations package.json -type f ! -path 'tools/.cache/*' -print0 | sort -z | xargs -0 md5sum; } | md5sum | cut -d' ' -f1)
-ARGS="${EXPECTED[*]} full=$FULL"
+FP=$(cd "$DEST" && { cat .heavy-stamp 2>/dev/null; echo "nocache=$NOCACHE full=$FULL hist=$HIST"; find corrections tools src translations package.json -type f ! -path 'tools/.cache/*' -print0 | sort -z | xargs -0 md5sum; } | md5sum | cut -d' ' -f1)
+ARGS="${EXPECTED[*]} full=$FULL hist=$HIST"
 STATE="$DEST/.build-state"
 STOPS=0; LASTZONES=-1
 if [ -f "$STATE" ] && [ "$(sed -n 1p "$STATE")" = "$ARGS" ] && [ "$(sed -n 2p "$STATE")" = "$FP" ]; then
@@ -157,8 +161,9 @@ fi
 count_zones() { cat "$DEST"/tools/.cache/zone-clips/*.json 2>/dev/null | grep -o '"[0-9a-f]\{40\}":' | wc -l; }
 LEFT=$(( CALL_LIMIT - $(elapsed) )); [ $LEFT -lt 20 ] && LEFT=20
 if [ $FULL -eq 1 ]; then YEARS_ENV=""; echo "build: FULL (every map and the shared files), limit $LEFT s"
+elif [ $HIST -eq 1 ]; then YEARS_ENV=""; echo "build: historical maps only, limit $LEFT s"
 else YEARS_ENV="$(IFS=,; echo "${EXPECTED[*]}")"; echo "build: maps $YEARS_ENV, limit $LEFT s"; fi
-( cd "$DEST" && YEARS="$YEARS_ENV" NO_ZONE_CACHE="$NC_ENV" timeout -k 5 "$LEFT" node tools/build-data.mjs ) > "$LOG" 2>&1
+( cd "$DEST" && HISTORICAL="$HIST" YEARS="$YEARS_ENV" NO_ZONE_CACHE="$NC_ENV" timeout -k 5 "$LEFT" node tools/build-data.mjs ) > "$LOG" 2>&1
 STATUS=$?
 T2=$(date +%s)
 echo "build: $((T2 - T1)) s, exit code $STATUS; full output: ${LOG#$SRC/}"
@@ -201,6 +206,15 @@ if [ -z "$CHANGED" ]; then echo "data/: no changes"; exit 0; fi
 echo "--- data/ changed ---"
 echo "$CHANGED" | sed 's/^/  /'
 [ $FULL -eq 1 ] && exit 0
+if [ $HIST -eq 1 ]; then
+  # Years before the published periods must not change in a build of historical maps
+  FROM=$(node -e 'console.log(Math.min(...JSON.parse(require("fs").readFileSync("data/index.json","utf8")).years.filter(e=>e.historical).map(e=>e.year)))')
+  while IFS= read -r f; do
+    y=$(echo "$f" | sed -nE 's#^data/(borders/world|coast/[a-z_]+)_(-?[0-9]+)\.json$#\2#p')
+    [ -n "$y" ] && [ "$y" -lt "$FROM" ] && echo "UNEXPECTED: $f changed — find out why before the version"
+  done <<< "$CHANGED"
+  exit 0
+fi
 UNEXP=""
 while IFS= read -r f; do
   y=$(echo "$f" | sed -nE 's#^data/(borders/world|coast/[a-z_]+)_(-?[0-9]+)\.json$#\2#p')

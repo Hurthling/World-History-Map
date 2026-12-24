@@ -6,7 +6,10 @@
 //                           Ice-age maps have their own land with the ancient
 //                           coastline (index.json: "land"); others use today's.
 //   loadYear(year)       -> array of GeoJSON features (countries) for that year
-//   nearestYear(y)       -> the available year closest to y
+//   nearestYear(y)       -> the available year closest to y; from the first historical map on —
+//                           the last map not later than y (it is valid until the next one)
+//   isHistorical(year)   -> map built from our registers of events (tools/historical/)
+//   historicalTexts()    -> { lang: file } — names and card texts of those maps, or {}
 //   loadHydro()          -> { rivers, lakes } — today's rivers and lakes (all maps)
 //   loadRiversExt(year)  -> river extensions over the exposed sea floor for
 //                           maps with a lower sea level (index.json: "riversExt"), or []
@@ -176,7 +179,19 @@ export function prefetchYear(year) {
   if (year != null) loadYear(year).catch(() => {});
 }
 
+export function isHistorical(year) {
+  return Boolean(index.years.find(y => y.year === year)?.historical);
+}
+
+export function historicalTexts() {
+  return Object.fromEntries(Object.entries(index.historicalTexts || {}).map(([lang, f]) => [lang, CONFIG.paths.dataRoot + f]));
+}
+
 export function nearestYear(target) {
+  // A historical map shows 31 December and holds until the next one: never open a later map,
+  // it would show what had not happened yet
+  const first = index.years.find(y => y.historical);
+  if (first && target >= first.year) return index.years.filter(y => y.year <= target).pop().year;
   let best = index.years[0].year;
   for (const { year } of index.years) {
     if (Math.abs(year - target) < Math.abs(best - target)) best = year;

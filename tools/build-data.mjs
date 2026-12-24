@@ -21,6 +21,8 @@
 //   9. On "probability" maps (map 1) cuts out places where zones of different
 //      species or cultures overlap (see tools/overlaps.mjs), and trims source
 //      shapes to today's land (their coast is glacial; item 1-30).
+//  10. Historical maps (tools/historical/) replace the source maps of the periods named in
+//      corrections/historical/publish.json. While that list is empty, nothing is done.
 //
 // Run:   npm install        (once)
 //        npm run build-data
@@ -35,6 +37,8 @@
 //                years in data/index.json are taken from the previous index.json. The registry
 //                checks run as always (every map); colour checks — for the maps being built.
 //                Without YEARS — the full build. Used by tools/build-local.sh.
+//   HISTORICAL=1 only the historical maps (tools/historical/): no other map or shared file is rebuilt.
+//                The full build makes them too; a build with YEARS leaves them as they are
 //   NO_ZONE_CACHE=1  do not use the cache of finished zones (tools/.cache/zone-clips, С-19)
 // =============================================================================
 
@@ -52,6 +56,7 @@ import { checkColors } from './check-colors.mjs';
 import { checkZones } from './check-zones.mjs';
 import { checkRegistryColors } from './check-registry-colors.mjs';
 import { openZoneCache, sha1 } from './zone-cache.mjs';
+import { publishedFrom, buildPublished, mergeYears, TEXTS } from './historical/site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, 'tools', '.cache', 'historical-basemaps');
@@ -72,9 +77,13 @@ const INDEX = path.join(ROOT, 'data', 'index.json');
 const ZONE_CACHE_DIR = path.join(ROOT, 'tools', '.cache', 'zone-clips');
 const NO_ZONE_CACHE = /^(1|true|yes)$/i.test(process.env.NO_ZONE_CACHE || '');
 
+const HISTORICAL = /^(1|true|yes)$/i.test(process.env.HISTORICAL || '');
+const HIST_FROM = publishedFrom(); // first year of the published historical periods, or null
+if (HISTORICAL && HIST_FROM === null) { console.error('HISTORICAL: no periods in corrections/historical/publish.json'); process.exit(1); }
 // Partial build (YEARS, С-18): a Set of years, or null for the full build
 const ONLY = (() => {
   const v = (process.env.YEARS || '').trim();
+  if (HISTORICAL) { if (v) { console.error('HISTORICAL and YEARS: give one of them'); process.exit(1); } return new Set(); }
   if (!v) return null;
   const list = v.split(/[\s,]+/).filter(Boolean);
   const bad = list.filter(x => !/^-?\d+$/.test(x));
@@ -163,7 +172,8 @@ function allMaps() {
   for (const year of reviewed.noSource || []) {
     if (!files.some(x => x.year === year)) files.push({ file: null, year });
   }
-  return files.sort((a, b) => a.year - b.year);
+  // Years of the published historical periods: their maps come from tools/historical/
+  return files.filter(x => HIST_FROM === null || x.year < HIST_FROM).sort((a, b) => a.year - b.year);
 }
 
 async function buildBorders(coasts, land, riversExt) {
@@ -369,10 +379,11 @@ if (ONLY) {
   // Partial build: every year asked for must be a map, and the previous index.json must exist
   const known = new Set(allMaps().map(x => x.year));
   const unknown = [...ONLY].filter(y => !known.has(y));
-  if (unknown.length) { console.error(`YEARS: no such map: ${unknown.join(', ')}`); process.exit(1); }
+  if (unknown.length) { console.error(`YEARS: no such map: ${unknown.join(', ')}${HIST_FROM === null ? '' : ` (from ${HIST_FROM} on — historical maps: HISTORICAL=1)`}`); process.exit(1); }
   if (!fs.existsSync(INDEX)) { console.error('YEARS: no data/index.json from a previous build — run the full build'); process.exit(1); }
   oldIndex = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
-  console.log(`Partial build (YEARS): ${[...ONLY].sort((a, b) => a - b).join(', ')} — other maps and shared files kept`);
+  if (HISTORICAL) console.log('Partial build (HISTORICAL): only historical maps');
+  else console.log(`Partial build (YEARS): ${[...ONLY].sort((a, b) => a - b).join(', ')} — other maps and shared files kept`);
   // Coast files of the years being built are made anew (one no longer needed must not stay behind)
   if (fs.existsSync(COAST_DIR)) {
     for (const f of fs.readdirSync(COAST_DIR)) {
@@ -388,12 +399,18 @@ const reviewedAreas = await buildReviewedAreas(reviewed.regions || {}, coasts, l
 const riversExt = await buildHydro({ root: ROOT, levels, basins: seaLevels.basins, outDataDir: path.join(ROOT, 'data'), coastDir: COAST_DIR, only: ONLY });
 const years = await buildBorders(coasts, land, riversExt);
 if (!ONLY) copyLand();
+// Partial build: rows of other years — from the previous index.json
+let allYears = ONLY ? [...oldIndex.years.filter(e => !ONLY.has(e.year)), ...years].sort((a, b) => a.year - b.year) : years;
+if (HIST_FROM !== null) {
+  if (!ONLY || HISTORICAL) allYears = mergeYears(allYears, buildPublished(path.join(ROOT, 'data'), oldIndex?.years));
+  else if (!allYears.some(e => e.historical)) console.warn('  ! historical: publish.json names periods, but their maps are not built yet — HISTORICAL=1 or the full build');
+}
 const index = {
   generated: new Date().toISOString().slice(0, 10),
   source: 'historical-basemaps by A. Ourednik (GPL-3.0)',
   simplify: SIMPLIFY,
-  // Partial build: rows of other years — from the previous index.json
-  years: ONLY ? [...oldIndex.years.filter(e => !ONLY.has(e.year)), ...years].sort((a, b) => a.year - b.year) : years,
+  ...(allYears.some(e => e.historical) ? { historicalTexts: { ru: TEXTS } } : {}),
+  years: allYears,
 };
 fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
 // Zone registry (corrections/zones.tsv, zone-maps.tsv) against corrections.json — warnings only
@@ -405,6 +422,6 @@ if (!registryWarnings.length) console.log('  registry: matches corrections.json'
 const registryColourWarnings = checkRegistryColors(ROOT);
 for (const line of registryColourWarnings) console.warn(`  ! ${line}`);
 if (!registryColourWarnings.length) console.log('  registry colour: matches on every reviewed map');
-console.log(ONLY
+console.log(HISTORICAL ? `\nDone: historical maps -> data/borders/, index -> data/index.json` : ONLY
   ? `\nDone: ${years.length} of ${index.years.length} maps rebuilt (YEARS) -> data/borders/, index -> data/index.json`
   : `\nDone: ${years.length} maps -> data/borders/, index -> data/index.json`);

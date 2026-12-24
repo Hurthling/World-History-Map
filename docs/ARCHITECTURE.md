@@ -10,7 +10,8 @@
 History World Map/
 ├── PROGRESS.md          журнал: где проект сейчас, что дальше (читать первым)
 ├── README.md            как запустить, простыми словами
-├── CLAUDE.md            короткая памятка для ИИ-помощника
+├── CLAUDE.md            короткая памятка для Claude (доисторические карты, код)
+├── AGENTS.md            инструкции для GPT в Codex (исторические карты); правит только он с одобрения владельца
 ├── index.html           разметка страницы (без логики)
 ├── start-windows.bat    запуск на Windows двойным кликом
 ├── package.json         команды для инструментов (npm run …)
@@ -44,10 +45,13 @@ History World Map/
 │   ├── reviewed.json    годы, проверенные по источникам: «по находкам» (штриховка «Нет данных») и «по вероятности» (карта 1)
 │   ├── regions/         контуры разобранных частей света для карты, разобранной частично (сейчас таких нет)
 │   ├── lakes/           исчезнувшие озёра и «море на нынешней суше» (sea-*-<год>, tools/sea-inland.py)
+│   ├── historical/      реестры исторических карт: события, переходы земли, состояния (docs/historical/formats.md);
+│   │                    publish.json — какие периоды показывает сайт; packages/ — пакеты
 │   ├── queue-*.md       очереди: queue-map<карта>.md (1 — 123 000, 2 — 10 000, 8000, 6000, 5000, 1000) и queue-site.md (сайт, пункты «С-N»)
 │   └── archive/         применённые и закрытые пункты очередей (искать по номеру)
 │
-├── data/                готовые данные (создаются сборкой, руками не править)
+├── data/                готовые данные (создаются сборкой, руками не править); с первого опубликованного
+│   │                    исторического периода — ещё historical-ru.json и coast/land_hist_<период>.json
 │   ├── index.json       список доступных лет
 │   ├── land.json        контур суши (фон, современный)
 │   ├── hydro.json       реки и озёра (современные, Natural Earth)
@@ -102,8 +106,11 @@ History World Map/
 │   ├── start-chat-geo.mjs география для start-chat.py: точка → субрегион по сетке, зоны карты в субрегионах, готовый список «вне зон»
 │   ├── start-chat/      настройки частей света для start-chat.py (<часть>-<год>.json: таблица, столбцы, сетка, рамки, слова, чаты)
 │   ├── grids/           сетки субрегионов частей света (sub-as.mjs — Азия, sub-ru.mjs — Россия и Кавказ): sub(), part(), NAMES
+│   │  — исторические карты (docs/historical/formats.md) —
+│   ├── historical/      build.mjs — предпросмотр и карты; clip.mjs — обрезка контура; apply-package.mjs — пакет в реестры;
+│   │                    site.mjs — подключение к сборке сайта; test*.mjs — проверки; остальное — их части
 │   │  — прочее —
-│   └── serve.mjs        локальный веб-сервер для просмотра
+│   └── serve.mjs        локальный веб-сервер для просмотра; --preview — с предпросмотром исторических карт
 │
 ├── Sources/             скачанные владельцем статьи и книги, по картам и частям света: -5k/Asia, -6k/Africa … (папки по-английски);
 │                        опись файлов — corrections/sources.tsv (ИИ читает только по указанию)
@@ -111,6 +118,9 @@ History World Map/
 ├── Claude outputs/      рабочие файлы Claude (не в git; нужное сайту и правилам здесь не держать — только в tools/ и docs/)
 │
 └── docs/
+    ├── common-rules.md  общие правила обоих направлений (читать первым после PROGRESS.md)
+    ├── historical/      исторические карты: progress.md — журнал, queue-<год>.md — очереди периодов,
+    │                    formats.md — таблицы и команды, cases.md — спорные случаи, history.md — архив
     ├── ARCHITECTURE.md  этот файл
     ├── arch-build.md    сборка данных: древний берег, реки, кэш зон, build-local.sh
     ├── arch-page.md     как страница рисует карту
@@ -162,6 +172,9 @@ History World Map/
 | `SPECIES`, `CULTURE` | карта 1: вид человека и археологическая культура |
 | `KIND` | `"overlap"` — пересечение двух зон (поле `PARTS` — ключи обеих), `"uninhabited"` — незаселённая территория |
 
+Поля исторических карт (`tools/historical/`): `ID` — образование, `POWER` — верховная власть (по ней `COLOR`), `NOTE` — ключ текста
+в `data/historical-ru.json`; у года в `index.json` — `historical: true`.
+
 Поля года в `data/index.json`: `land`, `seaLevel`, `riversExt`, `vanishedLakes` (сборка, `docs/arch-build.md`); `reviewed`, `reviewedArea`,
 `reviewedNote`, `mode: "probability"`, `coastNote`, `draftNote` (что с ними делает страница — `docs/arch-page.md`).
 Ошибки в данных исправляются только через `corrections/corrections.json`, не правкой `data/`.
@@ -186,6 +199,8 @@ History World Map/
 | Море выше нынешнего (поднятие суши после ледника, вершина Персидского залива) | `tools/sea-inland.py` → `corrections/lakes/sea-*-<год>.geojson`, имя — в `lakes` в `corrections/sea-levels.json` |
 | Подпись «Черновик: разобраны …» под годом | ключ в `corrections/reviewed.json` → `draftNotes`, текст — в `translations/ui/` |
 | Убрать только часть фигуры исходника (лишний кусок) | правило `remove` с `dropParts` в `corrections/corrections.json` |
+| Исправить или добавить событие на исторической карте | пакет для реестров `corrections/historical/`, не `corrections.json` (`docs/historical/formats.md`) |
+| Показать на сайте разобранный исторический период | `corrections/historical/publish.json`, затем `bash tools/build-local.sh --historical` |
 | Карта разобрана не целиком | контур разобранных частей в `corrections/regions/`, запись в `regions` в `corrections/reviewed.json` |
 | Сколько рек видно при каком масштабе, их толщина и цвет | `src/config.js` (`rivers`), `src/styles.css` (`.river`, `--river`) |
 | Новая карта (год) в описи дат | `WINDOWS` в `tools/opis_common.py` |
