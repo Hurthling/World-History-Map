@@ -16,8 +16,18 @@ export const CONFIG = {
     notes: (lang) => `translations/notes/${lang}.json`, // notes for culture zones
   },
 
-  // Year shown when the page opens (the nearest available map is used)
+  // Year shown when the page opens (or the last map before it)
   defaultYear: 1500,
+
+  // Epochs in the list of maps: each lasts until the next one begins.
+  // Names: translations/ui/<lang>.json
+  epochs: [
+    { key: 'epochPrehistory', from: -Infinity },
+    { key: 'epochAncient', from: -3000 },
+    { key: 'epochMedieval', from: 476 },
+    { key: 'epochModern', from: 1492 },
+    { key: 'epochContemporary', from: 1914 },
+  ],
 
   // Language used when the browser language is not available
   fallbackLanguage: 'en',

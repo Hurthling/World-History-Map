@@ -2,7 +2,7 @@
    styles.css — all visual styling.
 
    Layout concept: a full-bleed atlas sheet; the controls read like the
-   printed margins of an atlas page — a title block above, a year ruler below.
+   printed margins of an atlas page — a title block above, the year and its controls below.
 
    Colours are defined ONCE as tokens below (light theme), then redefined for
    the dark theme. Change colours here, nowhere else.
@@ -20,6 +20,7 @@
   --rule: #c3cfd2;
   --accent: #2b55a8;          /* controls, current year */
   --accent-ink: #ffffff;      /* text on accent */
+  --error: #a8321f;           /* wrong year typed */
   --select: #14212a;          /* outline of the clicked country */
   --halo: #f5f7f6;            /* glow behind map labels */
   --hatch: #b9b6a6;           /* "No data" hatching lines */
@@ -61,7 +62,7 @@
     --ocean: #0e1b23;  --graticule: #1a2d38;  --land-unclaimed: #252f30;
     --border-line: #0e1b23b3;  --paper: #13212a;  --ink: #e2e9eb;
     --ink-muted: #93a4aa;  --rule: #2c3f49;  --accent: #86a8f2;
-    --accent-ink: #0e1b23;  --select: #f3f6f7;  --halo: #13212a;
+    --accent-ink: #0e1b23;  --error: #f0988a;  --select: #f3f6f7;  --halo: #13212a;
     --hatch: #3a4546;  --uninhabited: #56666d;  --river: #2f5466;
     --polity-0: #886461;  --polity-1: #633326;  --polity-2: #794b33;  --polity-3: #8f7747;  --polity-4: #4e420b;  --polity-5: #706330;
     --polity-6: #5f7f55;  --polity-7: #3e623e;  --polity-8: #234d2d;  --polity-9: #408886;  --polity-10: #1e6a6c;  --polity-11: #004c52;
@@ -82,7 +83,7 @@
   --ocean: #0e1b23;  --graticule: #1a2d38;  --land-unclaimed: #252f30;
   --border-line: #0e1b23b3;  --paper: #13212a;  --ink: #e2e9eb;
   --ink-muted: #93a4aa;  --rule: #2c3f49;  --accent: #86a8f2;
-  --accent-ink: #0e1b23;  --select: #f3f6f7;  --halo: #13212a;
+  --accent-ink: #0e1b23;  --error: #f0988a;  --select: #f3f6f7;  --halo: #13212a;
     --hatch: #3a4546;  --uninhabited: #56666d;  --river: #2f5466;
   --polity-0: #886461;  --polity-1: #633326;  --polity-2: #794b33;  --polity-3: #8f7747;  --polity-4: #4e420b;  --polity-5: #706330;
   --polity-6: #5f7f55;  --polity-7: #3e623e;  --polity-8: #234d2d;  --polity-9: #408886;  --polity-10: #1e6a6c;  --polity-11: #004c52;
@@ -361,13 +362,13 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 }
 .info a:hover { text-decoration: underline; }
 
-/* ---- Year ruler (timeline) --------------------------------------------------------- */
+/* ---- Bottom panel: year, buttons, list of maps ------------------------------------- */
 .timeline {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 4px 20px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;      /* the buttons keep their place when the notes under the year change */
+  gap: 6px 20px;
   padding-block: 10px 12px;
   padding-left: var(--gutter-l);
   padding-right: var(--gutter-r);
@@ -385,7 +386,6 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in-out infinite alternate; }
 @keyframes loading { from { left: 0; } to { left: 70%; } }
 
-.readout { display: flex; align-items: center; gap: 12px; }
 .controls { display: flex; align-items: center; gap: 2px; }
 .icon-btn { border-radius: var(--radius); }
 .icon-btn:disabled { opacity: 0.35; cursor: default; }
@@ -396,8 +396,8 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
 .play-btn svg.i { fill: currentColor; stroke: none; }
 
 .year {
-  display: flex; flex-direction: column; min-width: 9.5ch;
-  max-width: 380px;   /* long notes under the year wrap instead of squeezing the ruler */
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 0;
+  max-width: 380px;   /* long notes under the year wrap */
 }
 #year-readout {
   font-family: var(--font-display);
@@ -418,40 +418,63 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
   font-size: 0.68rem; color: var(--ink-muted);
   letter-spacing: 0.02em;
 }
+/* "Map 12 of 55": opens the list of maps */
 #year-step {
-  font-size: 0.75rem; color: var(--ink-muted);
+  border: 0; background: transparent; padding: 3px 0; cursor: pointer;
+  font-size: 0.75rem; color: var(--accent); font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.08em;
 }
+#year-step::after {
+  content: ""; display: inline-block; margin-left: 6px; vertical-align: 1px;
+  border: 4px solid transparent; border-top-width: 0; border-bottom-color: currentColor;
+}
+#year-step[aria-expanded="true"]::after { transform: rotate(180deg); }
+#year-step:hover { text-decoration: underline; }
 
-.ruler { position: relative; padding-bottom: 20px; min-width: 0; }
-#year-slider {
-  -webkit-appearance: none; appearance: none;
-  width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer;
-  position: relative; z-index: 2;
+.map-list {
+  position: absolute;
+  left: var(--gutter-l); bottom: calc(100% + 8px);
+  width: min(460px, calc(100% - var(--gutter-l) - var(--gutter-r)));
+  box-sizing: border-box; padding: 4px 14px 12px;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+  z-index: 8;   /* above the country card */
 }
-#year-slider::-webkit-slider-runnable-track { height: 2px; background: var(--ink); border-radius: 1px; }
-#year-slider::-moz-range-track { height: 2px; background: var(--ink); border-radius: 1px; }
-#year-slider::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px;
-  border-radius: 50%; background: var(--accent); border: 3px solid var(--paper);
-  box-shadow: 0 0 0 1px var(--accent);
+.map-list h2 {
+  margin: 10px 0 4px;
+  color: var(--ink-muted); font-size: 0.75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
 }
-#year-slider::-moz-range-thumb {
-  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
-  border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--accent);
+.map-list-years { display: flex; flex-wrap: wrap; gap: 4px; }
+.map-list-years button {
+  min-height: 32px; padding: 4px 9px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 4px; background: transparent;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.map-list-years button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.map-list-years button[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.year-form { display: flex; align-items: stretch; gap: 6px; justify-self: end; height: 36px; }
+#year-input {
+  width: 6.5rem; min-width: 0; box-sizing: border-box; padding: 0 8px;
+  font: inherit; font-size: 16px;   /* smaller text makes iPhones zoom the page in */
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--ink-muted); border-radius: var(--radius);
+}
+#year-input::placeholder { color: var(--ink-muted); opacity: 1; }
+#year-input[aria-invalid] { border-color: var(--error); outline-color: var(--error); }
+.era-switch button { white-space: nowrap; letter-spacing: 0.02em; }
+.go-btn { border: 1px solid var(--rule); box-sizing: border-box; flex: none; }
+
+/* "No map for 1919 …" */
+.year-notice { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; }
+.year-notice.is-error { color: var(--error); }
+.year-notice button {
+  border: 0; background: transparent; padding: 2px 0; cursor: pointer;
+  color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
 }
 
-/* Tick marks: one per available map, inset by the thumb radius so they line up */
-.ticks { position: absolute; left: 9px; right: 9px; top: 18px; height: 22px; pointer-events: none; }
-.tick { position: absolute; top: 0; width: 1px; height: 5px; background: var(--ink-muted); transform: translateX(-0.5px); }
-.tick.has-label { height: 8px; background: var(--ink); }
-.tick.is-current { background: var(--accent); width: 2px; height: 8px; }
-.tick-label {
-  position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
-  font-size: 0.72rem; color: var(--ink-muted); white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.tick-label.is-hidden { visibility: hidden; }
 .credit {
   grid-column: 1 / -1;
   margin: 0;
@@ -460,21 +483,45 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
   display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: space-between;
 }
 
+@media (max-width: 1000px) {
+  .timeline { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; }
+  .year { grid-row: 2 / 4; }
+  .controls { grid-column: 3; grid-row: 3; }
+  .year-form { grid-column: 2; grid-row: 3; }
+  .year-notice { grid-row: 1; }
+  .credit { grid-row: 4; }
+  /* Long notes under the year: the field goes above the buttons (which stay), leaving the notes more room */
+  .timeline:has(#coast-note:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; }
+  .timeline:has(#coast-note:not([hidden])) .year-form { grid-row: 2; }
+  .timeline:has(#coast-note:not([hidden])) .controls { grid-column: 2; justify-self: end; }
+}
+
 /* ---- Phone width ------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .brand p, .hint { display: none; }
   .legend { bottom: 10px; }
   .brand h1 { font-size: 1.1rem; }
-  .timeline { grid-template-columns: 1fr; gap: 6px; }
-  .readout { justify-content: space-between; }
   #year-readout { font-size: 1.6rem; }
-  .tick-label.optional { display: none; }
   .info {
     top: auto; bottom: 10px;
     left: var(--gutter-l); right: var(--gutter-r);
     width: auto;
     max-height: 60%;
   }
+}
+
+/* The panel in one column: year with the list button, buttons, field */
+@media (max-width: 700px) {
+  .timeline, .timeline:has(#coast-note:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+  .timeline :is(.year-notice, .year, .controls, .year-form, .credit),
+  .timeline:has(#coast-note:not([hidden])) :is(.year-form, .controls) { grid-column: 1; grid-row: auto; }
+  .year { max-width: none; flex-flow: row wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; }
+  .year > :is(#sea-level, #coast-note, #rivers-note) { flex-basis: 100%; }
+  .timeline .controls, .timeline:has(#coast-note:not([hidden])) .controls { justify-self: stretch; }
+  .year-form { justify-self: stretch; }
+  #year-input { flex: 1; }
+  .controls { justify-content: space-between; }
+  .controls .icon-btn { width: 52px; height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

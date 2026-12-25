@@ -90,32 +90,46 @@
     </details>
   </main>
 
+  <!-- Bottom panel (src/timeline.js). The notice comes first and the buttons stay at the bottom edge,
+       so they do not move when the texts above them change -->
   <section id="timeline" class="timeline">
-    <div class="readout">
-      <div class="year">
-        <span id="year-readout" aria-live="polite">&nbsp;</span>
-        <span id="year-step">&nbsp;</span>
-        <span id="sea-level" hidden></span>
-        <span id="coast-note" hidden></span>
-        <span id="rivers-note" hidden></span>
-      </div>
-      <div class="controls">
-        <button type="button" id="btn-prev" class="icon-btn" data-i18n-label="previous">
-          <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
-        </button>
-        <button type="button" id="btn-play" class="icon-btn play-btn" data-i18n-label="play">
-          <svg class="i i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          <svg class="i i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        </button>
-        <button type="button" id="btn-next" class="icon-btn" data-i18n-label="next">
-          <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
-      </div>
+    <div id="map-list" class="map-list" role="dialog" data-i18n-label="mapList" hidden></div>
+    <p id="year-notice" class="year-notice" role="status" hidden></p>
+    <div class="year">
+      <span id="year-readout" aria-live="polite">&nbsp;</span>
+      <button type="button" id="year-step" data-i18n-label="mapList" aria-haspopup="dialog" aria-expanded="false" aria-controls="map-list">&nbsp;</button>
+      <span id="sea-level" hidden></span>
+      <span id="coast-note" hidden></span>
+      <span id="rivers-note" hidden></span>
     </div>
-    <div class="ruler">
-      <input type="range" id="year-slider" data-i18n-label="timeline">
-      <div id="timeline-ticks" class="ticks"></div>
+    <div class="controls">
+      <button type="button" id="btn-first" class="icon-btn" data-i18n-label="first">
+        <svg class="i" viewBox="0 0 24 24"><path d="M18 6l-6 6 6 6M7 6v12"/></svg>
+      </button>
+      <button type="button" id="btn-prev" class="icon-btn" data-i18n-label="previous">
+        <svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button type="button" id="btn-play" class="icon-btn play-btn" data-i18n-label="play">
+        <svg class="i i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        <svg class="i i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <button type="button" id="btn-next" class="icon-btn" data-i18n-label="next">
+        <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button type="button" id="btn-last" class="icon-btn" data-i18n-label="last">
+        <svg class="i" viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M17 6v12"/></svg>
+      </button>
     </div>
+    <form id="year-form" class="year-form" autocomplete="off">
+      <input type="text" id="year-input" inputmode="numeric" enterkeyhint="go" maxlength="9" data-i18n-label="yearInput">
+      <div class="lang-switch era-switch" role="group" data-i18n-label="era">
+        <button type="button" id="era-bc" data-i18n="eraBC"></button>
+        <button type="button" id="era-ad" data-i18n="eraAD"></button>
+      </div>
+      <button type="submit" class="icon-btn go-btn" data-i18n-label="openYear">
+        <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
     <p class="credit">
       <span data-i18n="approxNote"></span>
       <span id="data-credit" data-i18n="dataCredit"></span>

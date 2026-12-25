@@ -109,21 +109,23 @@ export function hasTranslatedName(englishName) {
 }
 
 // Year as text: -500 -> "500 BC", 1492 -> "1492 AD" (format comes from ui file)
-export function formatYear(year) {
+export function formatYear(year, form = '') {
   const abs = Math.abs(year);
   const n = abs >= 10000
     ? new Intl.NumberFormat(currentLang).format(abs)
     : String(abs);
-  return t(year < 0 ? 'yearBC' : 'yearAD', { n });
+  return t(`year${year < 0 ? 'BC' : 'AD'}${form}`, { n });
 }
 
-// Short form for timeline tick marks
+// Year inside a sentence, in the form its language needs (Russian cases):
+// form "For" -> "на 1919 год", "Of" -> "карта 1914 года"
+export function formatYearIn(year, form) {
+  return formatYear(year, form);
+}
+
+// Year without "AD", for the list of maps and "Next: 1920"
 export function formatYearShort(year) {
-  const abs = Math.abs(year);
-  const n = abs >= 10000
-    ? new Intl.NumberFormat(currentLang, { notation: 'compact' }).format(abs)
-    : String(abs);
-  return year < 0 ? t('yearBCShort', { n }) : n;
+  return year < 0 ? formatYear(year) : String(year);
 }
 
 // Fills every element that has data-i18n="key" with the translated text

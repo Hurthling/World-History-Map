@@ -12,7 +12,7 @@
 //   config.js    settings            state.js     current state + URL hash
 //   i18n.js      translations        data.js      loading map files
 //   map.js       drawing the map     labels.js    placing country names
-//   colors.js    country colours     timeline.js  year slider
+//   colors.js    country colours     timeline.js  bottom panel
 //   infopanel.js country card
 // =============================================================================
 
@@ -47,8 +47,10 @@ async function start() {
     onSelect: (name) => state.set({ selected: name }),
   });
   const timeline = createTimeline($('#timeline'), years, {
-    onChange: (year) => state.set({ year, playing: false }),
+    onChange: (year) => state.set({ year, asked: null, playing: false }),
+    onJump: (year) => state.set({ ...stateForYear(year), playing: false }),
     onTogglePlay: togglePlay,
+    onPause: () => { if (state.get().playing) state.set({ playing: false }); },
   });
   const panel = createInfoPanel($('#info'), {
     onClose: () => state.set({ selected: null }),
@@ -107,12 +109,9 @@ async function start() {
   }
 
   state.subscribe(async (now, prev) => {
-    if (now.year !== prev.year) {
-      writeYearToHash(now.year);
-      timeline.update(now.year, now.playing);
-      showYear(now.year);
-    }
-    if (now.playing !== prev.playing) timeline.update(now.year, now.playing);
+    if (now.year !== prev.year || now.asked !== prev.asked) writeYearToHash(now.asked ?? now.year);
+    if (now.year !== prev.year || now.asked !== prev.asked || now.playing !== prev.playing) timeline.update(now);
+    if (now.year !== prev.year) showYear(now.year);
     if (now.selected !== prev.selected) {
       map.setSelected(now.selected);
       refreshPanel();
@@ -123,7 +122,7 @@ async function start() {
       i18n.applyToDocument();
       markActiveLanguage(now.lang);
       timeline.refreshTexts();
-      timeline.update(now.year, now.playing);
+      timeline.update(state.get()); // the map may have changed while the texts were loading
       map.refreshLabels();
       refreshPanel();
       showSeaLevel(now.year);
@@ -137,7 +136,7 @@ async function start() {
   function togglePlay() {
     const { playing, year } = state.get();
     if (playing) { state.set({ playing: false }); return; }
-    if (year === timeline.lastYear) state.set({ year: timeline.firstYear });
+    if (year === timeline.lastYear) state.set({ year: timeline.firstYear, asked: null });
     state.set({ playing: true });
   }
   state.subscribe((now, prev) => {
@@ -147,17 +146,23 @@ async function start() {
     playTimer = setInterval(() => {
       const next = timeline.nextYear(state.get().year);
       if (next == null) { state.set({ playing: false }); return; }
-      state.set({ year: next, playing: true });
+      state.set({ year: next, asked: null, playing: true });
     }, CONFIG.playIntervalMs);
   });
 
   // --- Initial year: from the link (#y1492) or the default ----------------------
+  // The map to open for any year; `asked` keeps a year that has no map of its own, so the
+  // panel can say so and the address keeps it (item С-38)
+  function stateForYear(y) {
+    const year = data.mapForYear(y);
+    return { year, asked: year === y ? null : y };
+  }
   window.addEventListener('hashchange', () => {
     const y = readYearFromHash();
-    if (y != null) state.set({ year: data.nearestYear(y), playing: false });
+    if (y != null) state.set({ ...stateForYear(y), playing: false });
   });
-  const startYear = data.nearestYear(readYearFromHash() ?? CONFIG.defaultYear);
-  state.set({ lang, year: startYear });
+  const linked = readYearFromHash();
+  state.set({ lang, ...(linked != null ? stateForYear(linked) : { year: data.mapForYear(CONFIG.defaultYear) }) });
 }
 
 // --- Language switch (buttons generated from translations/languages.json) ---------
