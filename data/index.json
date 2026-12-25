@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "source": "historical-basemaps by A. Ourednik (GPL-3.0)",
   "simplify": "8%",
   "years": [
@@ -17,6 +17,9 @@
       "land": "coast/land_-10000.json",
       "seaLevel": -60,
       "riversExt": "coast/rivers_ext_-10000.json",
+      "lakes": [
+        "carpentaria"
+      ],
       "reviewed": true,
       "coastNote": "seaLevelsApprox"
     },
@@ -28,6 +31,10 @@
       "seaLevel": -40,
       "riversExt": "coast/rivers_ext_-8000.json",
       "vanishedLakes": "coast/lakes_-8000.json",
+      "lakes": [
+        "agassiz",
+        "mega-chad"
+      ],
       "reviewed": true,
       "coastNote": "seaLevelsApprox"
     },
@@ -39,6 +46,9 @@
       "seaLevel": -20,
       "riversExt": "coast/rivers_ext_-6000.json",
       "vanishedLakes": "coast/lakes_-6000.json",
+      "lakes": [
+        "mega-chad"
+      ],
       "reviewed": true,
       "coastNote": [
         "seaLevelsApprox",
@@ -51,7 +61,11 @@
       "count": 259,
       "land": "coast/land_-5000.json",
       "vanishedLakes": "coast/lakes_-5000.json",
+      "lakes": [
+        "mega-chad"
+      ],
       "reviewed": true,
+      "sourceZones": 4,
       "coastNote": "coast5000",
       "draftNote": "draft5000"
     },

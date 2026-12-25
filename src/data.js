@@ -140,6 +140,16 @@ export function draftNoteFor(year) {
   return index.years.find(y => y.year === year)?.draftNote ?? null;
 }
 
+// Names of the vanished lakes drawn on the map (index.json: "lakes"): text "lake-<name>" in translations/ui
+export function lakesFor(year) {
+  return index.years.find(y => y.year === year)?.lakes ?? [];
+}
+
+// Zones of the source still shown on a map drawn by us: how many (0 = none)
+export function sourceZonesFor(year) {
+  return index.years.find(y => y.year === year)?.sourceZones ?? 0;
+}
+
 export function seaLevelFor(year) {
   return index.years.find(y => y.year === year)?.seaLevel ?? null;
 }

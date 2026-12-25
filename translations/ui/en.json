@@ -49,6 +49,9 @@
   "notOnThisMap": "Not on the map for {year}. Browse the maps to find it.",
   "hint": "Drag to pan · scroll or pinch to zoom · click a country",
   "dataCredit": "Borders: historical-basemaps (GPL-3.0) · Land: Natural Earth",
+  "dataCreditOwn": "Zones: the project's own data, sources in the cards (GPL-3.0) · Land: Natural Earth",
+  "dataCreditAncientCoast": "Zones: the project's own data, sources in the cards (GPL-3.0) · Land: Natural Earth, ancient coastline: ETOPO1",
+  "dataCreditMixed": "Zones: the project's own data, sources in the cards; four zones in Europe: historical-basemaps (GPL-3.0) · Land: Natural Earth",
   "dataCreditHistorical": "Borders and land: Natural Earth 5.1.2, changes over time from the project's own registers of events and sources (GPL-3.0)",
   "about": "About this map",
   "aboutFinds": "This map is drawn from dated finds.",
@@ -73,7 +76,12 @@
   "uninhabited": "Uninhabited",
   "legendCulture": "Culture (approximate area)",
   "riversModern": "Rivers and lakes: today's",
-  "riversModernExtended": "Rivers and lakes: today's (extended over the dry sea floor)",
+  "riversModernExtended": "Rivers and lakes: today's (rivers extended over the dry sea floor)",
+  "riversModernLakes": "Rivers and lakes: today's, except the vanished ones:",
+  "riversModernExtendedLakes": "Rivers and lakes: today's (rivers extended over the dry sea floor), except the vanished ones:",
+  "lake-agassiz": "Agassiz (North America) — a meltwater lake at the edge of the Laurentide Ice Sheet. It drained into Hudson Bay around 6500–6200 BC. Outline approximate.",
+  "lake-mega-chad": "Mega-Chad (Africa) — Lake Chad in the Sahara's humid period, many times larger than today. It shrank quickly around 3000 BC. Outline approximate.",
+  "lake-carpentaria": "Carpentaria (between Australia and New Guinea) — a lake where today's gulf is. Outline approximate.",
   "lowProb": "Probability below 50 %",
   "lowProbText": "The probability that people lived here at this time ({year}; finds of 135–110 thousand years ago) is below 50 %: there are no dated finds, or they are disputed.",
   "coastModernHigher": "Coastline: today's (the sea was 6–9 m higher)",
@@ -93,5 +101,5 @@
   "seaLevelsApprox": "Caspian, Black Sea and Baltic levels are approximate",
   "coast5000": "Today's coastline, except the Gulf of Bothnia, Hudson Bay and the lower Tigris and Euphrates — there the ancient one, approximate; the White Sea as today",
   "seaInland6000": "Gulf of Bothnia and Hudson Bay — ancient coastline (approximate)",
-  "draft5000": "Draft: South and North America, Australia and Oceania, Asia (without its Russian part and the Caucasus) reviewed; elsewhere — zones carried over from the 6000 map and source zones"
+  "draft5000": "Draft: South and North America, Australia and Oceania, Asia and the European part of Russia reviewed; in the rest of Europe and in Africa — zones carried over from the 6000 map and source zones"
 }

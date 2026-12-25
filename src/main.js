@@ -219,10 +219,18 @@ function showLegend(mode, year) {
   prob.hidden = mode !== 'probability';
 }
 
-// Where the borders come from: historical maps are built from Natural Earth and our registers
+// Where the borders come from: historical maps are built from Natural Earth and our registers, prehistoric
+// ones from our zones (С-43; while zones of the source remain, it is named too), the rest is the source
+function creditKey(year) {
+  if (data.isHistorical(year)) return 'dataCreditHistorical';
+  if (!data.mapMode(year)) return 'dataCredit';
+  if (data.sourceZonesFor(year)) return 'dataCreditMixed';
+  return data.seaLevelFor(year) != null ? 'dataCreditAncientCoast' : 'dataCreditOwn';
+}
+
 function showCredit(year) {
   const el = $('#data-credit');
-  el.dataset.i18n = data.isHistorical(year) ? 'dataCreditHistorical' : 'dataCredit'; // re-read on a language change
+  el.dataset.i18n = creditKey(year); // re-read on a language change
   el.textContent = i18n.t(el.dataset.i18n);
 }
 

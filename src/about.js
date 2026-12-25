@@ -5,7 +5,7 @@
 //   historical map        the events that changed the map since the previous one
 //   finds / probability   that the map is drawn from finds / from probabilities
 //   map of the source     that it has not been checked and may be wrong
-// and then the notes: draft, day of the year, sea level, coastline, rivers.
+// and then the notes: draft, day of the year, sea level, coastline, rivers, vanished lakes.
 // The mark ("Draft", "Not checked", "Preliminary") keeps the warning visible when the panel is closed.
 //
 //   const about = createAboutPanel(panelElement, markElement)
@@ -53,7 +53,7 @@ function content(year) {
   const draft = data.draftNoteFor(year);
   const main = data.isHistorical(year) ? eventList(year)
     : [para(t(mode === 'finds' ? 'aboutFinds' : mode === 'probability' ? 'aboutProbability' : 'aboutSource'))];
-  return [...main, ...(draft ? [para(t(draft), 'about-draft')] : []), ...notes(year).map(text => para(text, 'about-note'))];
+  return [...main, ...(draft ? [para(t(draft), 'about-draft')] : []), ...notes(year).map(text => para(text, 'about-note')), ...lakeList(year)];
 }
 
 // What changed since the previous map. The earliest historical map has a map of the source
@@ -85,9 +85,23 @@ function notes(year) {
   if (data.isHistorical(year) && !data.draftNoteFor(year)) out.push(t('mapDate'));
   if (level != null) out.push(t('seaLevel', { m: Math.abs(level) }));
   for (const key of [].concat(data.coastNoteFor(year) || [])) out.push(t(key));
-  // Rivers and lakes are today's: say so on maps before our era
-  if (year < 0) out.push(t(level != null ? 'riversModernExtended' : 'riversModern'));
+  // Rivers and lakes are today's: say so on maps before our era. Vanished lakes follow as a list
+  if (year < 0) out.push(t(`riversModern${level != null ? 'Extended' : ''}${data.lakesFor(year).length ? 'Lakes' : ''}`));
   return out;
+}
+
+// Vanished lakes drawn on the map (item С-42), one line each
+function lakeList(year) {
+  const lakes = data.lakesFor(year);
+  if (!lakes.length) return [];
+  const ul = document.createElement('ul');
+  ul.className = 'about-lakes about-note';
+  for (const name of lakes) {
+    const li = document.createElement('li');
+    li.textContent = t(`lake-${name}`);
+    ul.append(li);
+  }
+  return [ul];
 }
 
 function para(text, cls = '') {

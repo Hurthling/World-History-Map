@@ -113,6 +113,9 @@ const KEEP_FIELDS = ['NAME', 'SUBJECTO', 'PARTOF', 'BORDERPRECISION', 'NOTE', 'S
 // Fields used only by some of our zones: dropped where empty
 const OPTIONAL_FIELDS = ['GROUP', 'AREA', 'SPECIES', 'CULTURE', 'PARTS', 'COLOR'];
 
+// Interface texts: the build checks that every vanished lake has one (С-42)
+const UI_TEXTS = Object.fromEntries(['ru', 'en'].map(l => [l, JSON.parse(fs.readFileSync(path.join(ROOT, 'translations', 'ui', `${l}.json`), 'utf8'))]));
+
 // Broken characters in the source data ("\uFFFD" = unreadable letter).
 // Add new pairs here if the build reports more of them.
 const TEXT_FIXES = {
@@ -285,9 +288,22 @@ async function buildBorders(coasts, land, riversExt) {
       fs.writeFileSync(path.join(ROOT, 'data', lakeFile), JSON.stringify({ type: 'FeatureCollection', features: lakeFeatures }));
       entry.vanishedLakes = lakeFile;
     }
+    // Names of the vanished lakes for the panel "About this map" (С-42): 'agassiz-8000' -> 'agassiz';
+    // sea-* is the sea, not a lake; "lakeNotes" — lakes drawn by a local sea level
+    const lakes = [...lakeNames.filter(n => !n.startsWith('sea-')).map(n => n.replace(/-\d+$/, '')), ...((seaLevels.lakeNotes || {})[year] || [])];
+    if (lakes.length) entry.lakes = lakes;
+    for (const n of lakes) for (const [lang, texts] of Object.entries(UI_TEXTS)) {
+      if (!texts[`lake-${n}`]) console.warn(`  ! lakes: no text "lake-${n}" in translations/ui/${lang}.json (map ${year})`);
+    }
     if (reviewedYears.includes(year)) entry.reviewed = true;
     if (reviewedAreas[year]) { entry.reviewedArea = reviewedAreas[year].file; entry.reviewedNote = reviewedAreas[year].note; }
     if (probabilityYears.includes(year)) entry.mode = 'probability';
+    // Zones of the source still shown on a map drawn by us: the line at the bottom must name the source (С-43)
+    const sourceZones = [...new Set(raw.features.map(f => (f.properties.NAME || '').trim()).filter(Boolean))].sort();
+    if ((reviewedYears.includes(year) || probabilityYears.includes(year)) && sourceZones.length) {
+      entry.sourceZones = sourceZones.length;
+      console.log(`          source zones left: ${sourceZones.join('; ')}`);
+    }
     if (coastNotes[year]) entry.coastNote = coastNotes[year];
     // A map still being reviewed (from map 5000): "Draft: reviewed …" under the year (item 5000bc-1)
     if (draftNotes[year]) entry.draftNote = draftNotes[year];
