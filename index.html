@@ -59,35 +59,45 @@
     <div id="error" role="alert" hidden></div>
     <p class="hint" data-i18n="hint"></p>
 
-    <!-- Legend of maps drawn from dated finds (map 2): collapsible, starts open (item С-3) -->
-    <details id="legend" class="legend legend-fold" open hidden>
-      <summary data-i18n="legendTitle"></summary>
-      <div class="legend-body">
-        <span class="legend-item"><span class="swatch swatch-zone"></span><span data-i18n="legendCulture"></span></span>
-        <span class="legend-item"><span class="swatch swatch-nodata"></span><span data-i18n="noData"></span></span>
-        <span class="legend-item"><span class="swatch swatch-uninhabited"></span><span data-i18n="uninhabited"></span></span>
-        <span id="legend-part" class="legend-part" hidden></span>
-      </div>
-    </details>
+    <!-- Left edge of the map: "About this map" at the top, the legend at the bottom. One column, so they
+         never cover each other: when there is little room, the panel gets shorter and scrolls -->
+    <div class="side">
+      <!-- How the map was made, its events and notes: src/about.js (item С-40) -->
+      <details id="about" class="about" hidden>
+        <summary data-i18n="about"></summary>
+        <div class="about-body"></div>
+      </details>
 
-    <!-- Legend of map 1 (species and cultures): collapsible, starts collapsed (item 1-27) -->
-    <details id="legend-prob" class="legend legend-fold" hidden>
-      <summary data-i18n="legendTitle"></summary>
-      <div class="legend-body">
-        <span class="legend-item"><span class="swatch sw-sapiens"></span><span data-i18n="spSapiens"></span></span>
-        <span class="legend-item"><span class="swatch sw-neanderthal"></span><span data-i18n="spNeanderthal"></span></span>
-        <span class="legend-item"><span class="swatch sw-denisovan"></span><span data-i18n="spDenisovan"></span></span>
-        <span class="legend-item"><span class="swatch sw-erectus"></span><span data-i18n="spErectus"></span></span>
-        <span class="legend-item"><span class="swatch sw-floresiensis"></span><span data-i18n="spFloresiensis"></span></span>
-        <span class="legend-item"><span class="swatch sw-luzonensis"></span><span data-i18n="spLuzonensis"></span></span>
-        <span class="legend-item"><span class="swatch sw-unknown"></span><span data-i18n="spUnknown"></span></span>
-        <span class="legend-item"><span class="swatch swatch-shades"></span><span data-i18n="legendShade"></span></span>
-        <span class="legend-item"><span class="swatch swatch-stripes"></span><span data-i18n="legendStripes"></span></span>
-        <span class="legend-item"><span class="swatch swatch-uninhabited"></span><span data-i18n="uninhabited"></span></span>
-        <span class="legend-item"><span class="swatch swatch-land"></span><span data-i18n="lowProb"></span></span>
-        <p class="legend-note" data-i18n="legendProbability"></p>
-      </div>
-    </details>
+      <!-- Legend of maps drawn from dated finds (map 2): collapsible, starts open (item С-3) -->
+      <details id="legend" class="legend legend-fold" open hidden>
+        <summary data-i18n="legendTitle"></summary>
+        <div class="legend-body">
+          <span class="legend-item"><span class="swatch swatch-zone"></span><span data-i18n="legendCulture"></span></span>
+          <span class="legend-item"><span class="swatch swatch-nodata"></span><span data-i18n="noData"></span></span>
+          <span class="legend-item"><span class="swatch swatch-uninhabited"></span><span data-i18n="uninhabited"></span></span>
+          <span id="legend-part" class="legend-part" hidden></span>
+        </div>
+      </details>
+
+      <!-- Legend of map 1 (species and cultures): collapsible, starts collapsed (item 1-27) -->
+      <details id="legend-prob" class="legend legend-fold" hidden>
+        <summary data-i18n="legendTitle"></summary>
+        <div class="legend-body">
+          <span class="legend-item"><span class="swatch sw-sapiens"></span><span data-i18n="spSapiens"></span></span>
+          <span class="legend-item"><span class="swatch sw-neanderthal"></span><span data-i18n="spNeanderthal"></span></span>
+          <span class="legend-item"><span class="swatch sw-denisovan"></span><span data-i18n="spDenisovan"></span></span>
+          <span class="legend-item"><span class="swatch sw-erectus"></span><span data-i18n="spErectus"></span></span>
+          <span class="legend-item"><span class="swatch sw-floresiensis"></span><span data-i18n="spFloresiensis"></span></span>
+          <span class="legend-item"><span class="swatch sw-luzonensis"></span><span data-i18n="spLuzonensis"></span></span>
+          <span class="legend-item"><span class="swatch sw-unknown"></span><span data-i18n="spUnknown"></span></span>
+          <span class="legend-item"><span class="swatch swatch-shades"></span><span data-i18n="legendShade"></span></span>
+          <span class="legend-item"><span class="swatch swatch-stripes"></span><span data-i18n="legendStripes"></span></span>
+          <span class="legend-item"><span class="swatch swatch-uninhabited"></span><span data-i18n="uninhabited"></span></span>
+          <span class="legend-item"><span class="swatch swatch-land"></span><span data-i18n="lowProb"></span></span>
+          <p class="legend-note" data-i18n="legendProbability"></p>
+        </div>
+      </details>
+    </div>
   </main>
 
   <!-- Bottom panel (src/timeline.js). The notice comes first and the buttons stay at the bottom edge,
@@ -98,9 +108,7 @@
     <div class="year">
       <span id="year-readout" aria-live="polite">&nbsp;</span>
       <button type="button" id="year-step" data-i18n-label="mapList" aria-haspopup="dialog" aria-expanded="false" aria-controls="map-list">&nbsp;</button>
-      <span id="sea-level" hidden></span>
-      <span id="coast-note" hidden></span>
-      <span id="rivers-note" hidden></span>
+      <span id="map-mark" hidden></span>
     </div>
     <div class="controls">
       <button type="button" id="btn-first" class="icon-btn" data-i18n-label="first">

@@ -265,12 +265,46 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
   pointer-events: none;
 }
 
-.legend {
+/* Left edge of the map: the panel "About this map" at the top, the legend at the bottom.
+   The panel gives way first when there is little room. The column itself lets clicks through to the map. */
+.side {
   position: absolute;
-  left: var(--gutter-l);
-  bottom: 40px;
-  display: flex; flex-wrap: wrap; gap: 6px 14px;
-  max-width: calc(100% - 32px);
+  top: 12px; bottom: 40px;
+  left: var(--gutter-l); right: var(--gutter-r);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  pointer-events: none;
+}
+.side > * { pointer-events: auto; box-sizing: border-box; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.about {
+  flex: 0 1000 auto;
+  min-height: 34px;
+  width: min(320px, 100% - 360px);   /* the rest: country card and zoom buttons */
+  padding: 0 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+}
+.about:not([open]) { width: auto; }
+.about summary {
+  position: sticky; top: 0;
+  padding: 6px 0; background: var(--paper);
+  cursor: pointer; font-weight: 600; letter-spacing: 0.04em;
+}
+.about-body { padding-bottom: 10px; overflow-wrap: anywhere; }
+.about p { margin: 0 0 6px; }
+.about p:last-child { margin-bottom: 0; }
+.about h2 { margin: 0 0 4px; font-size: 0.85rem; font-weight: 600; }
+.about-events { margin: 0 0 8px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.about-events strong { font-weight: 600; }
+.about .about-draft { font-style: italic; }
+.about .about-note { color: var(--ink-muted); font-size: 0.8rem; line-height: 1.35; }
+
+.legend {
+  flex: 0 1 auto;
+  margin-top: auto;
+  max-width: 100%;
   padding: 6px 10px;
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   border: 1px solid var(--rule);
@@ -292,7 +326,7 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 .sw-luzonensis { background: var(--sp-luzonensis-0); }
 .sw-unknown { background: var(--sp-unknown-0); }
 /* Legends are collapsible boxes (<details>): map 1 (item 1-27) and maps drawn from finds (item С-3) */
-.legend-fold { display: block; max-width: min(560px, calc(100% - 32px)); }
+.legend-fold { max-width: min(560px, 100%); }
 .legend-fold summary { cursor: pointer; font-weight: 600; letter-spacing: 0.04em; }
 .legend-fold[open] summary { margin-bottom: 4px; }
 .legend-body { display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -367,7 +401,7 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: end;      /* the buttons keep their place when the notes under the year change */
+  align-items: end;      /* the buttons keep their place when the texts under the year change */
   gap: 6px 20px;
   padding-block: 10px 12px;
   padding-left: var(--gutter-l);
@@ -397,7 +431,6 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
 
 .year {
   display: flex; flex-direction: column; align-items: flex-start; min-width: 0;
-  max-width: 380px;   /* long notes under the year wrap */
 }
 #year-readout {
   font-family: var(--font-display);
@@ -407,17 +440,8 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
-#sea-level, #coast-note {
-  font-size: 0.72rem; color: var(--accent);
-  letter-spacing: 0.04em;
-}
-#coast-note { font-size: 0.68rem; letter-spacing: 0.02em; }
-#coast-note .note-line { display: block; }
-#coast-note .note-line.draft { color: var(--ink-muted); font-style: italic; }
-#rivers-note {
-  font-size: 0.68rem; color: var(--ink-muted);
-  letter-spacing: 0.02em;
-}
+/* "Draft", "Not checked": the warning stays visible when the panel "About this map" is closed */
+#map-mark { font-size: 0.75rem; color: var(--ink-muted); font-style: italic; }
 /* "Map 12 of 55": opens the list of maps */
 #year-step {
   border: 0; background: transparent; padding: 3px 0; cursor: pointer;
@@ -485,21 +509,19 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
 
 @media (max-width: 1000px) {
   .timeline { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; }
-  .year { grid-row: 2 / 4; }
-  .controls { grid-column: 3; grid-row: 3; }
-  .year-form { grid-column: 2; grid-row: 3; }
   .year-notice { grid-row: 1; }
-  .credit { grid-row: 4; }
-  /* Long notes under the year: the field goes above the buttons (which stay), leaving the notes more room */
-  .timeline:has(#coast-note:not([hidden])) { grid-template-columns: minmax(0, 1fr) auto; }
-  .timeline:has(#coast-note:not([hidden])) .year-form { grid-row: 2; }
-  .timeline:has(#coast-note:not([hidden])) .controls { grid-column: 2; justify-self: end; }
+  .year { grid-row: 2; }
+  .year-form { grid-column: 2; grid-row: 2; }
+  .controls { grid-column: 3; grid-row: 2; }
+  .credit { grid-row: 3; }
 }
 
 /* ---- Phone width ------------------------------------------------------------------- */
 @media (max-width: 640px) {
   .brand p, .hint { display: none; }
-  .legend { bottom: 10px; }
+  .side { bottom: 10px; }
+  .about { width: calc(100% - 48px); }                                /* zoom buttons */
+  .stage:has(#info:not([hidden])) .about { max-height: calc(40% - 20px); }  /* the card takes up to 60 % */
   .brand h1 { font-size: 1.1rem; }
   #year-readout { font-size: 1.6rem; }
   .info {
@@ -511,14 +533,12 @@ body.is-loading .timeline::before { opacity: 1; animation: loading 900ms ease-in
 }
 
 /* The panel in one column: year with the list button, buttons, field */
-@media (max-width: 700px) {
-  .timeline, .timeline:has(#coast-note:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
-  .timeline :is(.year-notice, .year, .controls, .year-form, .credit),
-  .timeline:has(#coast-note:not([hidden])) :is(.year-form, .controls) { grid-column: 1; grid-row: auto; }
-  .year { max-width: none; flex-flow: row wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; }
-  .year > :is(#sea-level, #coast-note, #rivers-note) { flex-basis: 100%; }
-  .timeline .controls, .timeline:has(#coast-note:not([hidden])) .controls { justify-self: stretch; }
-  .year-form { justify-self: stretch; }
+@media (max-width: 720px) {
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .timeline :is(.year-notice, .year, .controls, .year-form, .credit) { grid-column: 1; grid-row: auto; }
+  .year { flex-flow: row wrap; justify-content: space-between; align-items: baseline; column-gap: 12px; }
+  #map-mark { flex-basis: 100%; }
+  .controls, .year-form { justify-self: stretch; }
   #year-input { flex: 1; }
   .controls { justify-content: space-between; }
   .controls .icon-btn { width: 52px; height: 40px; }

@@ -8,7 +8,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, REG, CACHE } from './paths.mjs';
 
-export const TEXTS = 'historical-ru.json';   // Russian names and card texts of the historical maps
+// Names, card texts and events of the historical maps, by language (index.json: historicalTexts)
+export const TEXTS = { ru: 'historical-ru.json', en: 'historical-en.json' };
 export const readPublish = (reg = REG) => { const f = path.join(reg, 'publish.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).periods || [] : []; };
 
 // The first year covered by the published periods, or null: from it on the site has no maps of the source
@@ -32,7 +33,7 @@ export function buildPublished(dataDir, oldYears = [], reg = REG) {
     execFileSync(process.execPath, [path.join(ROOT, 'tools', 'historical', 'build.mjs'), '--publish', '--reg', reg, '--out', out, '--site', 'none'], { stdio: 'inherit' });
   } catch { throw new Error('исторические карты не построены (причины — выше)'); }
   const part = JSON.parse(fs.readFileSync(path.join(out, 'index-part.json'), 'utf8'));
-  const files = new Set([...part.flatMap(e => [e.file, e.land]), TEXTS]), from = Math.min(...part.map(e => e.year));
+  const files = new Set([...part.flatMap(e => [e.file, e.land]), ...Object.values(TEXTS)]), from = Math.min(...part.map(e => e.year));
   for (const f of files) { fs.mkdirSync(path.dirname(path.join(dataDir, f)), { recursive: true }); fs.copyFileSync(path.join(out, f), path.join(dataDir, f)); }
   // maps that left the site: years of the source in the period and earlier historical ones
   for (const e of oldYears) if (e.historical || e.year >= from) for (const f of [e.file, e.land]) if (f && !files.has(f)) fs.rmSync(path.join(dataDir, f), { force: true });

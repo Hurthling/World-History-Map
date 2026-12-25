@@ -6,15 +6,17 @@
 // "Claude outputs/historical/preview"; look at it with: node tools/serve.mjs --preview
 // --publish — for the public site, called by tools/build-data.mjs only: just the periods of
 // publish.json; rows waiting for confirmation do not act; rows not agreed, an unchecked modern base,
-// unfinished territories or an undecided area at the threshold stop the build.
+// unfinished territories, an undecided area at the threshold or an event of a map without its
+// texts in both languages stop the build.
 // Writes: borders/world_<year>.json, coast/land_hist_<period>.json, index-part.json, index.json (preview),
-// historical-ru.json, colors.json, report.md, derived tables (event-maps, polity-maps, polity-events).
-// Any error in the registers stops the build before maps are written.
+// historical-ru.json and historical-en.json (names, card texts, events of each map), colors.json, report.md, derived tables (event-maps, polity-maps, polity-events).
+// Any error in the registers stops the build before maps are written (missing texts of an event — after them;
+// the site is not touched either way: site.mjs copies the maps only when the whole build has passed).
 // =============================================================================
 import fs from 'node:fs';
 import path from 'node:path';
 import * as topojson from 'topojson-client';
-import { loadTables, toEngine, publishProblems, readTsv, writeTsv } from './tables.mjs';
+import { loadTables, toEngine, publishProblems, missingTexts, writeTsv } from './tables.mjs';
 import { readShapes, simplify, joinParcels, obj } from './geometry.mjs';
 import { buildHistory } from './history.mjs';
 import { createFinder } from './shown.mjs';
@@ -78,7 +80,7 @@ const years = plan.map(x => x.year);
 const known = fs.existsSync(path.join(reg, 'colors.json')) ? JSON.parse(fs.readFileSync(path.join(reg, 'colors.json'), 'utf8')) : {};
 fs.mkdirSync(path.join(out, 'borders'), { recursive: true }); fs.mkdirSync(path.join(out, 'coast'), { recursive: true });
 const put = (f, text) => { const p = path.join(out, f), old = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null; if (old !== text) fs.writeFileSync(p, text); return old == null ? 'новая' : old === text ? 'без изменений' : 'пересобрана'; };
-const index = [], polMaps = [], names = {}, notes = {}; let mapMs = 0, sizes = [];
+const index = [], polMaps = [], names = {}, notes = {}, notesEn = {}, noEnglish = new Set(); let mapMs = 0, sizes = [];
 const name = s => { if (s.ru) { if (names[s.name] && names[s.name] !== s.ru) warnings.push(`«${s.name}» переведено по-разному: ${names[s.name]} и ${s.ru}`); names[s.name] = s.ru; } return s.name; };
 for (const p of parts) {
   const mine = plan.filter(x => x.part === p); if (!mine.length) continue;
@@ -91,7 +93,7 @@ for (const p of parts) {
     m.topo = await joinParcels(topo, i => shown[i], k => {
       if (RESERVED.includes(k)) return { NAME: null, SUBJECTO: null, PARTOF: null, BORDERPRECISION: 1, NOTE: null };
       const s = w.stateAt(k, y), pw = w.powerAt(k, y), ps = w.stateAt(pw, y);
-      const note = s.note ? `hist:${k}:${s.row['С года']}` : null; if (note) notes[note] = s.note;
+      const note = s.note ? `hist:${k}:${s.row['С года']}` : null; if (note) { notes[note] = s.note; if (s.noteEn) notesEn[note] = s.noteEn; else noEnglish.add(`${k} ${s.row['С года']}`); }
       return { NAME: name(s), SUBJECTO: name(ps), PARTOF: null, BORDERPRECISION: 3, NOTE: note, ID: k, POWER: pw };
     });
     mapMs += Date.now() - t1;
@@ -112,12 +114,12 @@ warnings.push(...clashes.map(([a, b]) => `соседи одного цвета: 
 if (PUBLISH && added.length) warnings.push(`нет в colors.json, цвет подобран на ходу: ${added.join(', ')}`);
 put('colors.json', JSON.stringify(colours, null, 1) + '\n');
 index.sort((a, b) => a.year - b.year); polMaps.sort((a, b) => a['Карта'] - b['Карта'] || (a.ID < b.ID ? -1 : 1));
-put('index-part.json', JSON.stringify(index, null, 1)); put(TEXTS, JSON.stringify({ names, notes }, null, 1));
+put('index-part.json', JSON.stringify(index, null, 1));
 const siteIndex = site !== 'none' ? JSON.parse(fs.readFileSync(site, 'utf8')) : null;
-if (siteIndex) put('index.json', JSON.stringify({ ...siteIndex, historicalTexts: { ru: TEXTS }, years: mergeYears(siteIndex.years, index) }, null, 2));
+if (siteIndex) put('index.json', JSON.stringify({ ...siteIndex, historicalTexts: TEXTS, years: mergeYears(siteIndex.years, index) }, null, 2));
 
 // --- derived tables --------------------------------------------------------------------
-const evMaps = [], polEv = [], evName = Object.fromEntries(t.events.map(e => [e.ID, e['Название']]));
+const evMaps = [], onMap = new Map(), polEv = [], evName = Object.fromEntries(t.events.map(e => [e.ID, e['Название']]));
 const firstShown = createFinder(parts), nearList = [], partOf = y => parts.find(p => y > p.lo && y <= p.hi);
 for (const e of data.events) {
   const cs = parts.flatMap(p => p.world.changes.filter(c => c.event === e.id).map(c => ({ c, p }))), ss = data.states.filter(s => s.event === e.id);
@@ -126,6 +128,10 @@ for (const e of data.events) {
     const d = p.decisions.get(y), km = d.byEvent.get(e.id) || 0;
     const shown = [...await Promise.all(cs.filter(x => x.c.year === y).map(x => firstShown(x.c, x.p, years))), ...ss.filter(s => s.from === y).map(s => p.world.firstShownState(s, years))];
     const first = shown.filter(x => x.map != null).map(x => x.map), mine = d.reasons.filter(r => r.event === e.id || ss.some(s => s.polity === r.polity) || cs.some(x => [x.c.from, x.c.to].includes(r.polity)));
+    if (first.length) {                          // changes of one year first show on one and the same map
+      const m = Math.min(...first), list = onMap.get(m) || onMap.set(m, new Map()).get(m);
+      list.set(e, [...(list.get(e) || []), y].sort((a, b) => a - b));
+    }
     evMaps.push({ 'Событие': e.id, 'Название': evName[e.id], 'Год': y, 'Сменилась верховная власть, км²': Math.round(km), 'Нужна карта': mine.length ? 'да' : 'нет', 'Почему': mine.map(r => r.kind + (r.polity ? ` (${r.polity})` : '')).join('; ') || (d.near.some(n => n.event === e.id) ? 'у порога: см. отчёт' : km ? `меньше ${THRESHOLD} км²` : 'верховная власть не сменилась'), 'Первая карта': first.length ? Math.min(...first) : '', 'Почему не видно': first.length ? '' : shown.map(x => x.why).join('; ') });
     for (const n of d.near.filter(n => n.event === e.id)) nearList.push(`${e.id} (${y}): по контуру ${n.km2.toFixed(0)} км², ${n.by === 'источник' ? `по источнику ${n.src}: карта ${n.need ? 'нужна' : 'не нужна'}` : n.by ? `решил владелец: карта ${n.need ? 'нужна' : 'не нужна'}` : '**нужно твоё решение**'}`);
   }
@@ -134,6 +140,16 @@ for (const e of data.events) {
 }
 const table = (f, rows) => writeTsv(path.join(out, f), Object.keys(rows[0] || { '—': '' }), rows);
 table('event-maps.tsv', evMaps); table('polity-maps.tsv', polMaps); table('polity-events.tsv', polEv.sort((a, b) => a.ID < b.ID ? -1 : a.ID > b.ID ? 1 : a['Год'] - b['Год']));
+
+// --- texts of the page: names, cards, events of each map -------------------------------
+const eventsIn = (name, text) => Object.fromEntries([...onMap].sort(([a], [b]) => a - b).map(([m, list]) => [m,
+  [...list].sort(([, a], [, b]) => a[0] - b[0]).map(([e, ys]) => ({ years: ys, name: e.row[name] || e.row['Название'], text: e.row[text] || '' }))]));
+put(TEXTS.ru, JSON.stringify({ names, notes, events: eventsIn('Название', 'Описание') }, null, 1));
+put(TEXTS.en, JSON.stringify({ names: {}, notes: notesEn, events: eventsIn('Название (англ.)', 'Описание (англ.)') }, null, 1));
+const noText = [...new Set([...onMap.values()].flatMap(l => [...l.keys()]))].filter(e => missingTexts(e.row).length).map(e => `${e.id}: событие есть на карте, не заполнено — ${missingTexts(e.row).join(', ')}`);
+if (PUBLISH && noText.length) stop(noText, 'публиковать нельзя, причин');
+blocks.push(...noText);
+if (noEnglish.size) warnings.push(`карточки без английского текста: ${noEnglish.size} (${[...noEnglish].slice(0, 5).join(', ')}${noEnglish.size > 5 ? ' …' : ''})`);
 
 // --- report -----------------------------------------------------------------------------
 const marks = {}; for (const f of ['base', 'states', 'events', 'changes', 'fixes']) for (const r of t[f]) if (r['Отметка']) (marks[r['Отметка']] ||= []).push(`${f} ${r.ID || r['Единица']}`);

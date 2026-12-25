@@ -21,8 +21,9 @@ let uiFallback = {};  // English interface texts (used for missing keys)
 let names = {};       // current name translations
 let notes = {};       // current notes for culture zones
 let notesFallback = {};
-let extraFiles = {};  // names and card texts of the historical maps: { lang: file }
-let extra = { names: {}, notes: {} };
+let extraFiles = {};  // names, card texts and events of the historical maps: { lang: file }
+const NO_EXTRA = { names: {}, notes: {}, events: {} };
+let extra = NO_EXTRA;
 let defaults = { lastYear: '…' }; // values for {placeholders} known only after the data are loaded
 let currentLang = CONFIG.fallbackLanguage;
 let languages = [];
@@ -70,9 +71,10 @@ export async function setLanguage(lang) {
 }
 
 async function loadExtra(lang) {
-  extra = { names: {}, notes: {} };
-  if (!extraFiles[lang]) return;
-  try { extra = { ...extra, ...await loadJson(extraFiles[lang]) }; } catch { /* English names are shown */ }
+  extra = NO_EXTRA;
+  const file = extraFiles[lang] || extraFiles[CONFIG.fallbackLanguage];
+  if (!file) return;
+  try { extra = { ...NO_EXTRA, ...await loadJson(file) }; } catch { /* English names are shown */ }
 }
 
 // After data/index.json is loaded: the last year of the timeline and the texts of historical maps
@@ -102,6 +104,11 @@ export function placeName(englishName) {
 export function note(key) {
   if (!key) return '';
   return extra.notes[key] || notes[key] || notesFallback[key] || '';
+}
+
+// Events that changed a historical map since the previous one: [{ years, name, text }]
+export function mapEvents(year) {
+  return extra.events[year] || [];
 }
 
 export function hasTranslatedName(englishName) {

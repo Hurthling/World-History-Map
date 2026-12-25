@@ -8,7 +8,8 @@
 //   loadYear(year)       -> array of GeoJSON features (countries) for that year
 //   mapForYear(y)        -> the map to open for any year y: the last one not later than y
 //   isHistorical(year)   -> map built from our registers of events (tools/historical/)
-//   historicalTexts()    -> { lang: file } — names and card texts of those maps, or {}
+//   previousYear(year)   -> the year of the map before this one, or null
+//   historicalTexts()    -> { lang: file } — names, card texts and events of those maps, or {}
 //   loadHydro()          -> { rivers, lakes } — today's rivers and lakes (all maps)
 //   loadRiversExt(year)  -> river extensions over the exposed sea floor for
 //                           maps with a lower sea level (index.json: "riversExt"), or []
@@ -128,13 +129,13 @@ export function mapMode(year) {
   return entry?.mode || (entry?.reviewed ? 'finds' : null);
 }
 
-// Key (or list of keys, one line each) of a note under the year about the coastline
-// (translations/ui), or null
+// Key (or list of keys, one line each) of a note about the coastline in the panel
+// "About this map" (translations/ui), or null
 export function coastNoteFor(year) {
   return index.years.find(y => y.year === year)?.coastNote ?? null;
 }
 
-// Key of the "Draft: reviewed …" note under the year (index.json: "draftNote"), or null
+// Key of the "Draft: reviewed …" note in the same panel (index.json: "draftNote"), or null
 export function draftNoteFor(year) {
   return index.years.find(y => y.year === year)?.draftNote ?? null;
 }
@@ -180,6 +181,10 @@ export function prefetchYear(year) {
 
 export function isHistorical(year) {
   return Boolean(index.years.find(y => y.year === year)?.historical);
+}
+
+export function previousYear(year) {
+  return index.years[index.years.findIndex(y => y.year === year) - 1]?.year ?? null;
 }
 
 export function historicalTexts() {

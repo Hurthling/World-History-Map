@@ -13,7 +13,7 @@
 //   i18n.js      translations        data.js      loading map files
 //   map.js       drawing the map     labels.js    placing country names
 //   colors.js    country colours     timeline.js  bottom panel
-//   infopanel.js country card
+//   infopanel.js country card        about.js     panel "About this map"
 // =============================================================================
 
 import { CONFIG } from './config.js';
@@ -23,6 +23,7 @@ import * as data from './data.js';
 import { createMap } from './map.js';
 import { createTimeline } from './timeline.js';
 import { createInfoPanel } from './infopanel.js';
+import { createAboutPanel } from './about.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -56,6 +57,8 @@ async function start() {
     onClose: () => state.set({ selected: null }),
   });
 
+  const about = createAboutPanel($('#about'), $('#map-mark'));
+
   // Rivers and lakes are the same on all maps: load once, in the background
   data.loadHydro().then(h => map.setHydro(h)).catch(err => console.warn('rivers:', err));
 
@@ -81,8 +84,7 @@ async function start() {
       const mode = data.mapMode(year);
       map.setMode(mode);
       map.setFeatures(features);
-      showSeaLevel(year);
-      showRiversNote(year);
+      about.update(year);
       showCredit(year);
       showLegend(mode, year);
       refreshPanel();
@@ -125,9 +127,9 @@ async function start() {
       timeline.update(state.get()); // the map may have changed while the texts were loading
       map.refreshLabels();
       refreshPanel();
-      showSeaLevel(now.year);
-      showRiversNote(now.year);
-      showLegend(data.mapMode(now.year), now.year);
+      const { year } = state.get();
+      about.update(year);
+      showLegend(data.mapMode(year), year);
     }
   });
 
@@ -188,32 +190,6 @@ function markActiveLanguage(code) {
   });
 }
 
-// Small note under the year: the ancient coastline's sea level, or a note
-// about the coastline (e.g. map 1: "the coastline is today's"). Further notes go on
-// lines of their own: more coastline notes (a list of keys in index.json) and, on a
-// map still being reviewed, "Draft: reviewed …" (item 5000bc-1). A historical map says which
-// day of the year it shows and that it holds until the next one
-function showSeaLevel(year) {
-  const el = $('#sea-level');
-  const extra = $('#coast-note');
-  const level = data.seaLevelFor(year);
-  const notes = [].concat(data.coastNoteFor(year) || [], data.isHistorical(year) && !data.draftNoteFor(year) ? 'mapDate' : []);
-  const draft = data.draftNoteFor(year);
-  if (level == null && !notes.length && !draft) { el.hidden = true; extra.hidden = true; return; }
-  const lines = notes.map(k => i18n.t(k));
-  const first = level != null ? i18n.t('seaLevel', { m: Math.abs(level) }) : lines.shift();
-  el.textContent = first ?? '';
-  el.hidden = first == null;
-  extra.replaceChildren(...lines.map(text => line(text)), ...(draft ? [line(i18n.t(draft), 'draft')] : []));
-  extra.hidden = !extra.childElementCount;
-}
-function line(text, cls) {
-  const s = document.createElement('span');
-  s.className = 'note-line' + (cls ? ' ' + cls : '');
-  s.textContent = text;
-  return s;
-}
-
 // Legend: one for maps drawn from finds (map 2), another for map 1 (species).
 // Both are collapsible with their "Legend" button: the map-1 legend starts collapsed
 // (item 1-27), the other one open (item С-3). The reader's choice is remembered in the
@@ -241,14 +217,6 @@ function showLegend(mode, year) {
   part.textContent = note ? i18n.t(note) : '';
   const prob = $('#legend-prob');
   prob.hidden = mode !== 'probability';
-}
-
-// Rivers and lakes are today's: say so on maps before our era
-function showRiversNote(year) {
-  const el = $('#rivers-note');
-  if (year >= 0) { el.hidden = true; return; }
-  el.textContent = i18n.t(data.seaLevelFor(year) != null ? 'riversModernExtended' : 'riversModern');
-  el.hidden = false;
 }
 
 // Where the borders come from: historical maps are built from Natural Earth and our registers

@@ -9,8 +9,8 @@ import path from 'node:path';
 export const COLUMNS = {
   'base.tsv': ['Единица', 'Название NE', 'Образование', 'Территория разбора', 'Отметка', 'Примечание'],
   'polities.tsv': ['ID', 'Название', 'Предшественники', 'Преемники', 'Источники', 'Примечание'],
-  'states.tsv': ['ID', 'С года', 'Название', 'Русское', 'Тип', 'Самостоятельность', 'Верховная власть', 'Отношения', 'Сюзерен', 'Показ', 'Карточка', 'Событие', 'Источники', 'Отметка', 'Примечание'],
-  'events.tsv': ['ID', 'Название', 'Год', 'Дата', 'Точность', 'Подтверждено', 'Проверить после', 'Основание', 'Источники', 'Отметка', 'Описание', 'Карта по решению'],
+  'states.tsv': ['ID', 'С года', 'Название', 'Русское', 'Тип', 'Самостоятельность', 'Верховная власть', 'Отношения', 'Сюзерен', 'Показ', 'Карточка', 'Карточка (англ.)', 'Событие', 'Источники', 'Отметка', 'Примечание'],
+  'events.tsv': ['ID', 'Название', 'Название (англ.)', 'Год', 'Дата', 'Точность', 'Подтверждено', 'Проверить после', 'Основание', 'Источники', 'Отметка', 'Описание', 'Описание (англ.)', 'Карта по решению'],
   'changes.tsv': ['ID', 'Событие', 'Год', 'Порядок', 'От кого', 'Кому', 'Контур', 'Площадь по источнику', 'Источники', 'Отметка', 'Примечание'],
   'fixes.tsv': ['ID', 'От кого', 'Кому', 'Контур', 'Причина', 'Источники', 'Отметка'],
   'sources.tsv': ['ID', 'Автор', 'Название', 'Год', 'Вид', 'Ссылка', 'Дата обращения', 'Файл', 'Примечание'],
@@ -80,7 +80,7 @@ export function toEngine(t, unitsOf, { publish = false } = {}) {
     if (s['С года'] !== '?' ) checkSrc(s, w, evSrc(s['Событие']));
     return { polity: s.ID, from: num(s['С года'], w), end: s['Тип'] === 'конец', type: s['Тип'], independent: s['Самостоятельность'] === 'да',
       power: s['Верховная власть'] || s.ID, relation: s['Отношения'], hidden: s['Показ'] === 'нет', within: s['Показ'].startsWith('с ') ? s['Показ'].slice(2).trim() : null,
-      event: s['Событие'], pending: pending(s), name: s['Название'], ru: s['Русское'], note: s['Карточка'], row: s };
+      event: s['Событие'], pending: pending(s), name: s['Название'], ru: s['Русское'], note: s['Карточка'], noteEn: s['Карточка (англ.)'], row: s };
   });
   const events = t.events.map(e => ({ id: e.ID, year: num(e['Год'], `events ${e.ID}`), decision: e['Карта по решению'], row: e }));
   const shapeOf = (r, where) => {
@@ -100,6 +100,13 @@ export function toEngine(t, unitsOf, { publish = false } = {}) {
   for (const c of changes) if (c.pending && c.shape === 'всё') errors.push(`changes ${c.ID ?? c.id}: ждёт подтверждения — контур «всё» нельзя, назови участок`);
   const act = list => publish ? list.filter(x => !x.pending) : list;
   return { base: Object.fromEntries(t.base.map(b => [b['Единица'], b['Образование']])), states: act(states), events, changes: act(changes), fixes, errors };
+}
+// Texts an event still needs before it can stand in the list of the page (panel «О карте»): the name
+// in both languages; the description may be empty, but not in one language only
+export function missingTexts(e) {
+  const out = ['Название', 'Название (англ.)'].filter(c => !e[c]);
+  if (Boolean(e['Описание']) !== Boolean(e['Описание (англ.)'])) out.push(e['Описание'] ? 'Описание (англ.)' : 'Описание');
+  return out;
 }
 // What keeps maps from the public site. periods: names of the coverage columns to be published;
 // oldest: their early edge — events of older periods are not on these maps and do not stop them

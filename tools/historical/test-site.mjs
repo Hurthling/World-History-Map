@@ -24,10 +24,10 @@ fs.cpSync(REG, reg, { recursive: true });
 for (const f of ['events.tsv', 'changes.tsv', 'fixes.tsv']) table(reg, f, []);
 publish([]);
 const N = 'не согласовано', T = 'Южный Судан';
-table(pkg, 'events.tsv', [{ ID: 'T1', 'Название': 'Проба', 'Год': 2011, 'Источники': 'test', 'Отметка': N }]);
+table(pkg, 'events.tsv', [{ ID: 'T1', 'Название': 'Проба', 'Описание': 'Пробное описание', 'Год': 2011, 'Источники': 'test', 'Отметка': N }]);
 table(pkg, 'sources.tsv', [{ ID: 'test', 'Название': 'Проба' }]);
 table(pkg, 'changes.tsv', [{ ID: 'TC1', 'Событие': 'T1', 'От кого': 'sudan', 'Кому': 'south-sudan', 'Контур': 'NE:SDS', 'Отметка': N }]);
-table(pkg, 'states.tsv', [{ ID: 'south-sudan', 'С года': 2011, 'Название': 'South Sudan', 'Русское': T, 'Тип': 'государство', 'Самостоятельность': 'да', 'Карточка': 'Пробный текст', 'Событие': 'T1' }, { ID: 'south-sudan', 'С года': '?', 'Отметка': 'удалить' }]);
+table(pkg, 'states.tsv', [{ ID: 'south-sudan', 'С года': 2011, 'Название': 'South Sudan', 'Русское': T, 'Тип': 'государство', 'Самостоятельность': 'да', 'Карточка': 'Пробный текст', 'Карточка (англ.)': 'Test text', 'Событие': 'T1' }, { ID: 'south-sudan', 'С года': '?', 'Отметка': 'удалить' }]);
 table(pkg, 'coverage.tsv', [{ 'Территория': T, 'Современность': 'проверено' }]);   // without the period columns
 const setCov = (dir, v) => table(dir, 'coverage.tsv', readTsv(path.join(dir, 'coverage.tsv')).map(r => ({ ...r, ...v })));
 table(reg, 'coverage.tsv', readTsv(path.join(reg, 'coverage.tsv')).map(r => r['Территория'] === T ? { ...r, '2026–2010': 'в работе' } : r));
@@ -63,6 +63,8 @@ setCov(reg, { 'Современность': 'проверено', '2026–2010':
 table(reg, 'events.tsv', [...readTsv(path.join(reg, 'events.tsv')), { ID: 'T2', 'Название': 'Ранняя', 'Год': 2005, 'Источники': 'test', 'Отметка': N }]);
 publish(['2010–2000']); t('период не подряд от современности → стоп', stops());
 publish(['2026–2010']);
+t('событие карты без английского текста → стоп', stops());
+table(reg, 'events.tsv', readTsv(path.join(reg, 'events.tsv')).map(e => e.ID === 'T1' ? { ...e, 'Название (англ.)': 'Test', 'Описание (англ.)': 'Test description' } : e));
 let part = null; try { part = buildPublished(dataDir, old, reg); } catch (e) { console.log(e.message); }
 t('проверено → карты 2010, 2011 и 2026', JSON.stringify(part?.map(e => e.year)) === '[2010,2011,2026]');
 const rows = mergeYears(old, part || []);
@@ -72,6 +74,9 @@ t('  все файлы на месте, 2010 — уже не исходник', 
 const map = y => JSON.parse(fs.readFileSync(path.join(dataDir, `borders/world_${y}.json`), 'utf8')).objects.borders.geometries.map(g => g.properties), ss = map(2011).find(p => p.ID === 'south-sudan');
 t('  Южный Судан есть в 2011 и нет в 2010', Boolean(ss) && !map(2010).some(p => p.ID === 'south-sudan'));
 t('  текст карточки и русское название дошли', (x => x.notes[ss.NOTE] === 'Пробный текст' && x.names['South Sudan'] === T)(JSON.parse(fs.readFileSync(path.join(dataDir, 'historical-ru.json'), 'utf8'))));
+const texts = l => JSON.parse(fs.readFileSync(path.join(dataDir, `historical-${l}.json`), 'utf8'));
+t('  английский текст карточки дошёл', texts('en').notes[ss.NOTE] === 'Test text');
+t('  событие — на карте 2011 и только на ней, на двух языках', JSON.stringify([texts('ru').events, texts('en').events]) === JSON.stringify([{ 2011: [{ years: [2011], name: 'Проба', text: 'Пробное описание' }] }, { 2011: [{ years: [2011], name: 'Test', text: 'Test description' }] }]), JSON.stringify(texts('ru').events));
 table(reg, 'changes.tsv', readTsv(path.join(reg, 'changes.tsv')).map(x => ({ ...x, 'Отметка': N })));
 t('несогласованная запись периода → стоп', stops());
 fs.rmSync(tmp, { recursive: true, force: true });

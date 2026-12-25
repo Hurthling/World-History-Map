@@ -27,6 +27,7 @@ History World Map/
 │   ├── colors.js        выбор цвета страны
 │   ├── timeline.js      нижняя панель: кнопки, список карт, ввод года
 │   ├── infopanel.js     карточка страны
+│   ├── about.js         панель «О карте» и метка под годом
 │   ├── styles.css       весь внешний вид, цвета тем
 │   └── vendor/          сторонние библиотеки (d3, topojson-client), не править
 │
@@ -51,7 +52,7 @@ History World Map/
 │   └── archive/         применённые и закрытые пункты очередей (искать по номеру)
 │
 ├── data/                готовые данные (создаются сборкой, руками не править); с первого опубликованного
-│   │                    исторического периода — ещё historical-ru.json и coast/land_hist_<период>.json
+│   │                    исторического периода — ещё historical-ru.json, historical-en.json и coast/land_hist_<период>.json
 │   ├── index.json       список доступных лет
 │   ├── land.json        контур суши (фон, современный)
 │   ├── hydro.json       реки и озёра (современные, Natural Earth)
@@ -138,7 +139,7 @@ History World Map/
 
 1. `index.html` загружает стили, библиотеки d3 и topojson, затем `src/main.js`.
 2. `main.js` загружает языки (`translations/`) и список лет (`data/index.json`).
-3. Создаются три части интерфейса: карта (`map.js`), нижняя панель (`timeline.js`), карточка (`infopanel.js`).
+3. Создаются части интерфейса: карта (`map.js`), нижняя панель (`timeline.js`), карточка (`infopanel.js`), панель «О карте» (`about.js`).
 4. Все изменения идут через `state.js`: например, кнопка «следующая» вызывает `state.set({ year, asked: null })`.
 5. `main.js` подписан на изменения состояния и обновляет нужные части:
    - сменился год → загрузить `data/borders/world_<год>.json` → перерисовать карту;
@@ -173,7 +174,7 @@ History World Map/
 | `KIND` | `"overlap"` — пересечение двух зон (поле `PARTS` — ключи обеих), `"uninhabited"` — незаселённая территория |
 
 Поля исторических карт (`tools/historical/`): `ID` — образование, `POWER` — верховная власть (по ней `COLOR`), `NOTE` — ключ текста
-в `data/historical-ru.json`; у года в `index.json` — `historical: true`.
+в `data/historical-<язык>.json` (там же названия и события карт); у года в `index.json` — `historical: true`.
 
 Поля года в `data/index.json`: `land`, `seaLevel`, `riversExt`, `vanishedLakes` (сборка, `docs/arch-build.md`); `reviewed`, `reviewedArea`,
 `reviewedNote`, `mode: "probability"`, `coastNote`, `draftNote` (что с ними делает страница — `docs/arch-page.md`).
@@ -197,7 +198,7 @@ History World Map/
 | Маленький остров на древней карте потерял часть суши при упрощении берега | `restore` в `corrections/sea-levels.json`: многоугольник по морю вокруг острова |
 | Исчезнувшее озеро на древней карте | контур в `corrections/lakes/`, имя — в `lakes` в `corrections/sea-levels.json` (год без своего уровня моря — берег современный) |
 | Море выше нынешнего (поднятие суши после ледника, вершина Персидского залива) | `tools/sea-inland.py` → `corrections/lakes/sea-*-<год>.geojson`, имя — в `lakes` в `corrections/sea-levels.json` |
-| Подпись «Черновик: разобраны …» под годом | ключ в `corrections/reviewed.json` → `draftNotes`, текст — в `translations/ui/` |
+| Подпись «Черновик: разобраны …» в панели «О карте» | ключ в `corrections/reviewed.json` → `draftNotes`, текст — в `translations/ui/` |
 | Убрать только часть фигуры исходника (лишний кусок) | правило `remove` с `dropParts` в `corrections/corrections.json` |
 | Исправить или добавить событие на исторической карте | пакет для реестров `corrections/historical/`, не `corrections.json` (`docs/historical/formats.md`) |
 | Показать на сайте разобранный исторический период | `corrections/historical/publish.json`, затем `bash tools/build-local.sh --historical` |

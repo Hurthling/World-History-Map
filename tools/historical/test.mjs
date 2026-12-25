@@ -3,7 +3,7 @@ import mapshaper from 'mapshaper';
 import { createWorld } from './engine.mjs';
 import { areaKm2 } from './area.mjs';
 import { createFinder } from './shown.mjs';
-import { toEngine, publishProblems } from './tables.mjs';
+import { toEngine, publishProblems, missingTexts } from './tables.mjs';
 import { buildHistory } from './history.mjs';
 let ok = 0, fail = 0;
 const t = (name, got, want) => { const g = JSON.stringify(got), w = JSON.stringify(want); if (g === w) { ok++; console.log('  ок   ' + name); } else { fail++; console.log(`  ОШИБКА ${name}\n         получено ${g}\n         ожидалось ${w}`); } };
@@ -133,6 +133,11 @@ t('«не согласовано» → публикация остановлен
 t('всё проверено и согласовано → публиковать можно', publishProblems(tab(''), ['P']), []);
 const raw = tab(''); raw.base[0]['Отметка'] = 'на проверку'; raw.coverage[0]['P'] = 'в работе';
 t('непроверенная основа и неразобранная территория → публикация остановлена', publishProblems(raw, ['P']).length, 2);
+
+const texts = o => missingTexts(row({ 'Название': 'Проба', 'Название (англ.)': 'Test', ...o }));
+t('тексты события: только названия → хватает', texts({}), []);
+t('  нет английского названия', texts({ 'Название (англ.)': '' }), ['Название (англ.)']);
+t('  описание только на одном языке', [texts({ 'Описание': 'x' }), texts({ 'Описание (англ.)': 'x' })], [['Описание (англ.)'], ['Описание']]);
 
 console.log('Площадь');
 const A = [10, 59], B = [10.0808, 59], C = [12.0808, 61], Dd = [12, 61], N = [11.0808, 60];

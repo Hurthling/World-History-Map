@@ -365,8 +365,8 @@ ensureSource();
 const land = await modernLand();
 // reviewed.json: "years" — maps drawn from dated finds ("No data" hatching);
 // "probability" — maps coloured where a species' presence is more likely than 50 % (map 1);
-// "coastNotes" — key of a note under the year (translations/ui), e.g. "the coastline is today's";
-// "draftNotes" — key of the "Draft: reviewed …" line under the year (map 5000 and later)
+// "coastNotes" — key of a note in the panel "About this map" (translations/ui), e.g. "the coastline is today's";
+// "draftNotes" — key of the "Draft: reviewed …" line in the same panel (map 5000 and later)
 const reviewed = fs.existsSync(REVIEWED) ? JSON.parse(fs.readFileSync(REVIEWED, 'utf8')) : {};
 const reviewedYears = reviewed.years || [];
 const probabilityYears = reviewed.probability || [];
@@ -409,7 +409,7 @@ const index = {
   generated: new Date().toISOString().slice(0, 10),
   source: 'historical-basemaps by A. Ourednik (GPL-3.0)',
   simplify: SIMPLIFY,
-  ...(allYears.some(e => e.historical) ? { historicalTexts: { ru: TEXTS } } : {}),
+  ...(allYears.some(e => e.historical) ? { historicalTexts: TEXTS } : {}),
   years: allYears,
 };
 fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + '\n');
