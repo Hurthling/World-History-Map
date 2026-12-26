@@ -4886,7 +4886,7 @@
   },
   {
     "id": "m8-sauveterrian",
-    "why": "Map 8000, Europe, item 3-99 (accepted 23.10). Item 3-119 (24.10): northern edge drawn by its own northern finds (Campagnole-de-Neige, Roc-aux-Pêcheurs, Culoz) + 30 km instead of a straight line La Rochelle — Geneva.",
+    "why": "Map 8000, Europe, item 3-99 (accepted 23.10). Item 3-119 (24.10): northern edge drawn by its own northern finds (Campagnole-de-Neige, Roc-aux-Pêcheurs, Culoz) + 30 km instead of a straight line La Rochelle — Geneva. Item 3-379 (a): circle at La Lede du Gurp. Applied 26.12.2026 (stage 100).",
     "years": [
       -8000
     ],
@@ -7907,10 +7907,9 @@
   },
   {
     "id": "m6-kunda",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-96 (a, b; Saaremaa — decision (a) 06.11): northern coast of Estonia, western Latvia to Sise, north-western Saaremaa; the Serteya zone cut out (6-134). Until 06.11 the 6000* map used m8-kunda. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-96 (a, b; Saaremaa — decision (a) 06.11): northern coast of Estonia, western Latvia to Sise, north-western Saaremaa; the Serteya zone cut out (6-134). Until 06.11 the 6000* map used m8-kunda. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000: replaced by m5-narva and m5-kunda (items 5000bc-393, 394). Applied 26.12.2026 (stage 100).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-kunda",
@@ -7992,7 +7991,7 @@
   },
   {
     "id": "m5-ireland",
-    "why": "Map 5000, item 5000bc-374 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-374 (a): own outline and card. Applied 26.12.2026 (stage 98). Item 5000bc-392 (a): the rest of the west of Cork, Kerry, Wexford and Mayo. Applied 26.12.2026 (stage 100).",
     "years": [
       -5000
     ],
@@ -8006,10 +8005,9 @@
   },
   {
     "id": "m6-teviec",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-106 (name by the owner). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-106 (name by the owner). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-teviec (item 5000bc-411). Applied 26.12.2026 (stage 100).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-teviec",
@@ -8017,6 +8015,20 @@
       "NAME": "Téviecian culture",
       "NOTE": "teviec-6000",
       "SOURCES": "https://en.wikipedia.org/wiki/T%C3%A9viec | https://en.wikipedia.org/wiki/H%C5%93dic | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-teviec",
+    "why": "Map 5000, item 5000bc-411: own card. Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-teviec",
+    "properties": {
+      "NAME": "Téviecian culture",
+      "NOTE": "teviec-5000",
+      "SOURCES": "Simões L. G. et al. 2024 — https://doi.org/10.1073/pnas.2310545121 | Marchand G. 2017 — https://doi.org/10.4324/9780203730942 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -8035,10 +8047,9 @@
   },
   {
     "id": "m6-janislawice",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-110 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-110 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-janislawice (item 5000bc-396 (a)). Applied 26.12.2026 (stage 100).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-janislawice",
@@ -8046,6 +8057,20 @@
       "NAME": "Janisławice culture (Nemunas)",
       "NOTE": "janislawice-6000",
       "SOURCES": "https://en.wikipedia.org/wiki/Janis%C5%82awice_culture | https://en.wikipedia.org/wiki/Neman_culture | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-janislawice",
+    "why": "Map 5000, item 5000bc-396 (a): own card. Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "janislawice-5000",
+    "properties": {
+      "NAME": "Janisławice culture",
+      "NOTE": "janislawice-5000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Janis%C5%82awice_culture | Aszejczyk A. 2016 — https://pcr.uwb.edu.pl/PZA/files/PZA_2016_12_005.pdf | Kozicka M. 2017 — https://doi.org/10.1515/geochr-2015-0067"
     }
   },
   {
@@ -8059,20 +8084,6 @@
     "properties": {
       "NAME": "Second Mesolithic of western and central France",
       "NOTE": "central-france-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://hls-dhs-dss.ch/fr/articles/008011/2019-10-29/"
-    }
-  },
-  {
-    "id": "m5-central-france",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-central-france) by the zone registry — same outline, name and colour; own card central-france-5000 (the 6000* card speaks of 6000 BC).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-central-france",
-    "properties": {
-      "NAME": "Second Mesolithic of western and central France",
-      "NOTE": "central-france-5000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://hls-dhs-dss.ch/fr/articles/008011/2019-10-29/"
     }
   },
@@ -8287,7 +8298,7 @@
   },
   {
     "id": "m6-starcevo",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122. Items 6-493 (a), 6-494 (a): east to Magura, not cut along the Hungarian border. Applied 26.12.2026 (stage 100).",
     "years": [
       -6000
     ],
@@ -8296,14 +8307,14 @@
     "properties": {
       "NAME": "Early Neolithic of the Balkans",
       "NOTE": "starcevo-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Star%C4%8Devo%E2%80%93K%C3%B6r%C3%B6s%E2%80%93Cri%C8%99_culture | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://en.wikipedia.org/wiki/Star%C4%8Devo%E2%80%93K%C3%B6r%C3%B6s%E2%80%93Cri%C8%99_culture | https://www.nature.com/articles/s41597-022-01118-7 | Balasse M. et al. | Mirea P. 2011 | Whittle A. et al. 2002",
       "GROUP": "Early Neolithic of the Balkans",
-      "AREA": "Starčevo–Criş"
+      "AREA": "Starčevo–Körös–Criş"
     }
   },
   {
     "id": "m6-karanovo",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122. Item 6-492 (a): without the mislocated Dzhulyunitsa point. Applied 26.12.2026 (stage 100).",
     "years": [
       -6000
     ],
@@ -8438,16 +8449,16 @@
   },
   {
     "id": "m6-dniester-bug",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-127 (a).",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-127 (a). Item 6-496 (a): extended to Dobryanka 3 and Gard. Applied 26.12.2026 (stage 100).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m6-dniester-bug",
+    "shape": "dniester-bug-6000",
     "properties": {
       "NAME": "Late Mesolithic of the Dniester and Southern Bug (Grebeniki; early Buh-Dniester)",
       "NOTE": "dniester-bug-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture | https://www.nature.com/articles/s41597-022-01118-7 | Kiosak D. 2024"
     }
   },
   {
@@ -14508,8 +14519,8 @@
     }
   },
   {
-    "id": "m5-cardial-drop-madagascar",
-    "why": "Map 5000, item 5000bc-12 (a, 21.11.2026): the source outline of the Cardial Ware culture (blank NAME) also covers Madagascar — a source error; that part is removed, the European parts stay (candidate shown until the review of Europe).",
+    "id": "m5-cardial-drop-source",
+    "why": "Map 5000, items 5000bc-12 (a) and 5000bc-415 (a): the source outline (blank NAME, with Madagascar) is replaced by m5-cardial-source (without Madagascar and mainland France). Applied 26.12.2026 (stage 100).",
     "years": [
       -5000
     ],
@@ -14517,34 +14528,22 @@
     "where": {
       "NAME": "      ",
       "containsPoint": [
-        46.8,
-        -19.5
-      ]
-    },
-    "dropParts": [
-      [
-        46.8,
-        -19.5
-      ]
-    ]
-  },
-  {
-    "id": "m5-name-cardial",
-    "why": "Map 5000, item 5000bc-12 (a, 21.11.2026): the source outline of the Cardial Ware culture has a blank NAME ('      '); candidate shown until the review of Europe. Colour set by hand (no same colour closer than 2000 km; 5000bc-13); 8 → 19 with the 24-colour palette (C-8, stage 52, 25.11.2026).",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "      ",
-      "containsPoint": [
         7.4,
         44.4
       ]
-    },
-    "set": {
+    }
+  },
+  {
+    "id": "m5-cardial-source",
+    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "cardial-source-5000",
+    "properties": {
       "NAME": "Cardial Ware culture",
-      "COLOR": 19
+      "SOURCES": "historical-basemaps (GPL-3.0) — https://github.com/aourednik/historical-basemaps"
     }
   },
   {
@@ -15850,6 +15849,296 @@
       "NAME": "Early Mesolithic of Finnish Lapland (Inari)",
       "NOTE": "inari-8000",
       "SOURCES": "Kankaanpää J., Rankama T. 2011. Early Mesolithic pioneers in northern Finnish Lapland — https://www.academia.edu/75430932/Early_mesolithic_pioneers_in_northern_finnish_lapland"
+    }
+  },
+  {
+    "id": "m5-narva",
+    "why": "Map 5000, item 5000bc-393 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "narva-5000",
+    "properties": {
+      "NAME": "Narva culture",
+      "NOTE": "narva-5000",
+      "SOURCES": "Kriiska A. et al. 2017 — https://doi.org/10.3176/arch.2017.1.03 | Тимофеев В. И. и др. 2004 | Butrimas A. (ред.) 2024. Biržulis III"
+    }
+  },
+  {
+    "id": "m5-kunda",
+    "why": "Map 5000, item 5000bc-394 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kunda-islands-5000",
+    "properties": {
+      "NAME": "Kunda culture",
+      "NOTE": "kunda-5000",
+      "SOURCES": "Jussila T., Kriiska A. 2004"
+    }
+  },
+  {
+    "id": "m5-neman",
+    "why": "Map 5000, item 5000bc-395 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "neman-5000",
+    "properties": {
+      "NAME": "Neman culture (Dubičiai type)",
+      "NOTE": "neman-5000",
+      "SOURCES": "Piličiauskas G. 2002 — https://www.istorija.lt/data/public/uploads/2020/10/la_23_107-136.pdf | Ткачев А. А., Ткачева Н. А. 2024 — https://doi.org/10.24852/2587-6112.2024.4.80.91"
+    }
+  },
+  {
+    "id": "m5-upper-dnieper",
+    "why": "Map 5000, item 5000bc-398 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "upper-dnieper-5000",
+    "properties": {
+      "NAME": "Early Neolithic of the Upper Dnieper (Strumel–Gastyatin type)",
+      "NOTE": "upper-dnieper-5000",
+      "SOURCES": "Courel B. et al. 2020 — https://doi.org/10.1098/rsos.192016 | Езепенко И. Н. 2019 — https://doi.org/10.24411/2309-4370-2019-13205 | Ткачев А. А., Ткачева Н. А. 2024 — https://doi.org/10.24852/2587-6112.2024.4.80.91"
+    }
+  },
+  {
+    "id": "m5-lbk-poland",
+    "why": "Map 5000, item 5000bc-399 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lbk-poland-5000",
+    "properties": {
+      "NAME": "Linear Pottery culture (LBK)",
+      "NOTE": "lbk-poland-5000",
+      "SOURCES": "Oberc T. et al. 2022 | Marciniak A. et al. 2022 — https://doi.org/10.1515/pz-2022-2041 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Poland"
+    }
+  },
+  {
+    "id": "m5-lbk-germany",
+    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lbk-germany-5000",
+    "properties": {
+      "NAME": "Linear Pottery culture (LBK)",
+      "NOTE": "lbk-germany-5000",
+      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Rhine, Danube and Elbe"
+    }
+  },
+  {
+    "id": "m5-lbk-uckermark",
+    "why": "Map 5000, item 5000bc-402 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lbk-uckermark-5000",
+    "properties": {
+      "NAME": "Linear Pottery culture (LBK)",
+      "NOTE": "lbk-uckermark-5000",
+      "SOURCES": "Cziesla E. 2024 — https://doi.org/10.15184/aqy.2024.136",
+      "AREA": "Uckermark and the lower Oder"
+    }
+  },
+  {
+    "id": "m5-lbk-paris-basin",
+    "why": "Map 5000, item 5000bc-408 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lbk-paris-basin-5000",
+    "properties": {
+      "NAME": "Linear Pottery culture (LBK)",
+      "NOTE": "lbk-paris-basin-5000",
+      "SOURCES": "Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009 | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Aisne, Marne and Yonne"
+    }
+  },
+  {
+    "id": "m5-chojnice-pienki",
+    "why": "Map 5000, item 5000bc-400 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "chojnice-pienki-5000",
+    "properties": {
+      "NAME": "Chojnice–Pieńki culture",
+      "NOTE": "chojnice-pienki-5000",
+      "SOURCES": "Bobrowski P., Sobkowiak-Tabaka I. 2016 — https://doi.org/10.14746/fpp.2016.21.01 | Kotula A. 2022 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-swifterbant",
+    "why": "Map 5000, item 5000bc-403 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "swifterbant-5000",
+    "properties": {
+      "NAME": "Swifterbant culture",
+      "NOTE": "swifterbant-5000",
+      "SOURCES": "Dreshaj M. et al. 2023 — https://doi.org/10.1371/journal.pone.0280619 | Teetaert D., Crombé Ph. 2021 | Stapel B. 2022 | Niekus M. 2006 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-brandenburg",
+    "why": "Map 5000, item 5000bc-404 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "brandenburg-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of Brandenburg",
+      "NOTE": "brandenburg-5000",
+      "SOURCES": "Cziesla E. 2008 | Gross D. et al. 2017 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-vsg",
+    "why": "Map 5000, item 5000bc-409 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vsg-5000",
+    "properties": {
+      "NAME": "Villeneuve-Saint-Germain culture",
+      "NOTE": "vsg-5000",
+      "SOURCES": "Garrow D., Sturt F. 2017 — https://doi.org/10.1111/ojoa.12102 | Marchand G. 2007 — https://doi.org/10.5871/bacad/9780197264140.003.0012 | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-roucadourian",
+    "why": "Map 5000, item 5000bc-414 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "roucadourian-5000",
+    "properties": {
+      "NAME": "Early Neolithic of south-western France (Roucadourian)",
+      "NOTE": "roucadourian-5000",
+      "SOURCES": "Defranould E. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.01.036 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-cardial-france",
+    "why": "Map 5000, item 5000bc-415 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "cardial-france-5000",
+    "properties": {
+      "NAME": "Cardial–Epicardial complex",
+      "NOTE": "cardial-france-5000",
+      "SOURCES": "Manen C. et al. 2019 — https://doi.org/10.1017/RDC.2018.98 | Defranould E. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.01.036 | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Cardial Ware culture",
+      "AREA": "Provence, Languedoc and the Rhône"
+    }
+  },
+  {
+    "id": "m5-bavans",
+    "why": "Map 5000, item 5000bc-417 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "bavans-5000",
+    "properties": {
+      "NAME": "Final Mesolithic of the Jura (Bavans group)",
+      "NOTE": "bavans-5000",
+      "SOURCES": "Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-somme",
+    "why": "Map 5000, item 5000bc-418 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "somme-mesolithic-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of the Somme",
+      "NOTE": "somme-mesolithic-5000",
+      "SOURCES": "Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-ne-bulgaria",
+    "why": "Map 6000*, item 6-492 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "ne-bulgaria-6000",
+    "properties": {
+      "NAME": "Early Neolithic of the Balkans",
+      "NOTE": "ne-bulgaria-6000",
+      "SOURCES": "Krauß R. et al. 2014 | Marinova E., Krauß R. 2014",
+      "GROUP": "Early Neolithic of the Balkans",
+      "AREA": "North-eastern Bulgaria (Dzhulyunitsa, Koprivets)"
+    }
+  },
+  {
+    "id": "m6-lunca-salt",
+    "why": "Map 6000*, item 6-495 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "lunca-salt-6000",
+    "properties": {
+      "NAME": "Early salt-makers of the Eastern Carpathians (Lunca–Poiana Slatinei)",
+      "NOTE": "lunca-salt-6000",
+      "SOURCES": "Weller O., Dumitroaia G. 2005. Antiquity 79, 306"
+    }
+  },
+  {
+    "id": "m6-ugurlu",
+    "why": "Map 6000*, item 6-497 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "ugurlu-6000",
+    "properties": {
+      "NAME": "Neolithic of Gökçeada (Uğurlu)",
+      "NOTE": "ugurlu-6000",
+      "SOURCES": "Erdoğu B. 2012 | Atici L. et al. 2017"
+    }
+  },
+  {
+    "id": "m6-sporades",
+    "why": "Map 6000*, item 6-498 (a). Applied 26.12.2026 (stage 100).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "sporades-neolithic-6000",
+    "properties": {
+      "NAME": "Early Neolithic of the Balkans",
+      "NOTE": "sporades-neolithic-6000",
+      "SOURCES": "Sampson A. 1998 | Trantalidou K. 2003",
+      "GROUP": "Early Neolithic of the Balkans",
+      "AREA": "Northern Sporades (Cave of the Cyclops)"
     }
   }
 ]
