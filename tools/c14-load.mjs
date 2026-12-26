@@ -29,12 +29,24 @@
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
 //      in p3k14c / NERD («место — по базе»); none at all — no coordinates (the
 //      date shows only in --site queries).
+//   5. local bases (item С-45, owner 26.12.2026) — bases without an open licence (the first is
+//      14SEA). Their files are only on the owner's computer (Sources/Databases/local/, not in
+//      git); the list — tools/c14-data/local-bases.tsv: A NEW BASE = its own import script
+//      and a line there, this file does not change. A date is dropped when an open base or
+//      the inventory has the same lab number (labKeys) with the same age ± 1; when the
+//      inventory has rejected it («не в проверки»); when the inventory has the same age ± error
+//      at the same place or site name and one of the two has no lab number; a combined date
+//      («A + B») — when any of its parts is known. Same number, another age — both shown
+//      with ⚠. (Twins without a common number in the OPEN bases are sorted out by the import
+//      script: local_common.py.) Place: site-coords.tsv; none — the date shows only in --site.
+//      The file is absent — one line of warning, everything else works as before.
+//      loadDates({ local: false }) = the four open sources only.
 // Register of the base's errors (item С-14, column «В базе»): «ошибка базы» —
 // the base date is kept for display but not counted (ignore = true), the
 // inventory row is the date; «место неточно» with coordinates in the inventory —
 // the base date is moved there.
 // =============================================================================
-import { readFileSync, writeFileSync, statSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, statSync, mkdirSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -45,6 +57,9 @@ const INV = join(DIR, '..', '..', 'corrections', 'source-dates.tsv');
 // p3k14c, NERD, the Chinese databank, the inventory or this file change.
 const CACHE = join(DIR, '..', '.cache', 'c14-extra.json');
 const SELF = fileURLToPath(import.meta.url);
+// local bases (item С-45): their merged dates have a cache of their own (also outside git)
+const LOCAL_LIST = join(DIR, 'local-bases.tsv'), SITE_COORDS = join(DIR, 'site-coords.tsv');
+const LOCAL_CACHE = join(DIR, '..', '.cache', 'c14-local.json');
 
 export function parseCSV(text) {
   const rows = []; let row = []; let f = ''; let q = false;
@@ -119,8 +134,16 @@ const short = (r, n = 60) => (r.length > n ? r.slice(0, n - 2).trimEnd() + '…'
  *   MOVE  — lab -> [lat, lon] (base date moved by «место неточно» with inventory coordinates);
  *   CONFLICT — lab -> ⚠ text: a p3k14c / NERD date whose lab number the Chinese databank has
  *           with another age (item С-24; both dates are shown until sorted out).
+ *   locals — [{ label, cite, dates }]: the local bases in use (item С-45); their dates are in extra
+ *           with { origin: label, local: true, calib: { median, young, old } }.
  */
 export function loadDates(o = {}) {
+  const r = loadOpen(o); r.locals = [];
+  const baseOnly = o.nerd === false && o.opis === false && o.china === false;
+  return o.local === false || baseOnly ? r : addLocal(r);
+}
+
+function loadOpen(o) {
   const useNerd = o.nerd !== false, useOpis = o.opis !== false, useChina = o.china !== false;
   const base = parseCSV(gunzipSync(readFileSync(join(DIR, 'p3k14c.csv.gz'))).toString('utf8'));
   const H = base.shift(); const col = Object.fromEntries(H.map((h, i) => [h, i]));
@@ -295,4 +318,152 @@ export function loadDates(o = {}) {
   }
   try { mkdirSync(dirname(CACHE), { recursive: true }); writeFileSync(CACHE, JSON.stringify({ stamp, extra, move: [...MOVE], conflict: [...CONFLICT], stats })); } catch { /* read-only: no cache */ }
   return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
+}
+
+// ---------- local bases (item С-45) ----------
+const readTSV = f => {   // a table with a header -> objects; «#» lines are comments
+  const ls = readFileSync(f, 'utf8').replace(/^\ufeff/, '').split('\n').map(l => l.replace(/\r$/, '')).filter(l => l.trim() && !l.startsWith('#'));
+  const h = (ls.shift() || '').split('\t');
+  return ls.map(l => { const c = l.split('\t'); return Object.fromEntries(h.map((k, i) => [k, (c[i] || '').trim()])); });
+};
+// Keys of one lab number written in several ways: «Lyon-7652 SacA-22613» -> LYON-7652, SACA-22613; «A=B» — A;
+// «A + B», «?», «*», no digits — none. The same — lab_keys() in tools/opis_common.py.
+export function labKeys(v) {
+  let s = String(v || '').toUpperCase().replace(/[‐‑–—−]/g, '-').replace(/\u00a0/g, ' ').trim().split(/\s*\(?=/)[0];
+  if (/[+?*]/.test(s)) return [];
+  const out = new Set();
+  for (let c of [s, ...s.split(/[,;/()]|\s+(?=[A-ZА-ЯЁІ]{2,})/)]) {
+    if (/[А-ЯЁІ]/.test(c) && ONE_LAB.test(c)) { const t = /[A-Z]/.test(c.match(/^\D*/)[0]) ? LOOK : CYR; c = [...c].map(x => t[x] ?? CYR[x] ?? x).join(''); }
+    const g = c.match(/[A-Z]+|\d+/g) || [];
+    if (g.some(x => /\d/.test(x)) && g.some(x => /\D/.test(x))) out.add(g.map(x => (/\d/.test(x) ? x.replace(/^0+(?=\d)/, '') : x)).join('-'));
+  }
+  return [...out];
+}
+// Site names compared as Latin words of 4+ letters (Cyrillic — transliterated), generic words aside
+const GENERIC = new Set('cave tell hoyuk huyuk tepe magoula magula pestera peshtera grad gradina ostrov ostrovul site north south east west cemetery sloi sloy layer level'.split(' '));
+const words = s => [...String(s || '').toUpperCase()].map(c => CYR[c] ?? c).join('').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ı/g, 'i')
+  .split(/[^a-z]+/).filter(w => w.length >= 4 && !GENERIC.has(w));
+function ratio(a, b) {   // 1 − edit distance / length
+  let p = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; }
+  return 1 - p[b.length] / Math.max(a.length, b.length);
+}
+const alike = (a, b) => words(a).some(u => words(b).some(v => ratio(u, v) >= 0.7));
+// one site under two spellings: every word of the shorter name is in the longer one («Karanovo» — «Tell
+// Karanovo»; «Drama-Gerena» and «Drama-Merdzumekja» — two sites)
+const sameSite = (a, b) => { let [u, v] = [words(a), words(b)]; if (u.length > v.length) [u, v] = [v, u];
+  return u.length ? u.every(x => v.some(y => ratio(x, y) >= 0.7)) : String(a).trim().toLowerCase() === String(b).trim().toLowerCase(); };
+
+function addLocal(r) {
+  if (!existsSync(LOCAL_LIST)) return r;
+  const list = readTSV(LOCAL_LIST).map(b => ({ label: b['Метка'], cite: b['Кратко'], file: join(DIR, '..', '..', ...b['Файл'].split('/')) }));
+  const absent = list.filter(b => !existsSync(b.file)), have = list.filter(b => existsSync(b.file));
+  if (absent.length && !process.env.C14_LOCAL_WARNED) {
+    console.error(`⚠ Местные базы дат не подключены — нет файла: ${absent.map(b => b.label).join(', ')} (Sources/Databases/local/; как получить — tools/c14-data/README.md). Работаю без них.`);
+    process.env.C14_LOCAL_WARNED = '1';   // said once: the scripts that run c14.mjs many times pass it on
+  }
+  if (!have.length) return r;
+  const put = c => {
+    const back = d => { for (const k of ['lat', 'lon']) if (d[k] === null) d[k] = NaN; return d; };
+    for (const [i, t] of c.marks) r.extra[i] = { ...r.extra[i], note: [...r.extra[i].note, t] };
+    for (const [k, t] of c.conflict) r.CONFLICT.set(k, r.CONFLICT.has(k) ? r.CONFLICT.get(k) + ' · ' + t : t);
+    for (const d of c.dates) r.extra.push(back(d));
+    Object.assign(r.stats, { local: c.stats });
+    r.locals = have.map(b => ({ label: b.label, cite: b.cite, dates: c.stats[b.label].used }));
+    return r;
+  };
+  const stamp = [...['p3k14c.csv.gz', 'nerd.csv.gz', 'china.csv.gz'].map(f => join(DIR, f)), INV, SELF, LOCAL_LIST, SITE_COORDS, ...have.map(b => b.file)]
+    .map(f => (existsSync(f) ? statSync(f).mtimeMs + ':' + statSync(f).size : '—')).join(';');
+  try { const c = JSON.parse(readFileSync(LOCAL_CACHE, 'utf8')); if (c.stamp === stamp) return put(c); } catch { /* no cache yet */ }
+
+  // what is known already: lab key -> [{ age, err, lat, lon, key, name, origin, i, skip }]
+  const { base, col, extra } = r, H = Object.keys(col).length;
+  const L = new Map(), byCell = new Map();
+  const known = (lab, d) => { for (const k of labKeys(lab)) { if (!L.has(k)) L.set(k, []); L.get(k).push(d); } };
+  const cell = (lat, lon) => lat.toFixed(2) + '|' + lon.toFixed(2);
+  const site = (lat, lon, key, name) => { const c = cell(lat, lon); if (!byCell.has(c)) byCell.set(c, new Map()); if (!byCell.get(c).has(key)) byCell.get(c).set(key, name); };
+  for (const b of base) {
+    if (b.length < H) continue;
+    const lat = +b[col.Lat], lon = +b[col.Long], key = (b[col.SiteName] || '?') + '|' + cell(lat, lon);
+    site(lat, lon, key, b[col.SiteName] || '?');
+    known(b[col.LabID], { age: +b[col.Age], err: +b[col.Error], lat, lon, key, name: b[col.SiteName] || '?', lab: b[col.LabID], origin: 'p3k14c' });
+  }
+  extra.forEach((d, i) => {
+    if (d.origin === 'опись') return;   // the inventory — row by row, below
+    known(d.lab, { ...d, i });
+  });
+  for (const d of extra) if (isFinite(d.lat)) site(d.lat, d.lon, d.key, d.name);
+  // NERD and the Chinese databank: also the dates dropped as repeats and the second lab numbers
+  for (const [f, labs, a, e, la, lo, n, o] of [['nerd.csv.gz', ['LabID', 'OthLabID'], 'CRA', 'Error', 'Latitude', 'Longitude', 'SiteName', 'NERD'], ['china.csv.gz', ['LabID'], 'Age', 'Error', 'Lat', 'Long', 'SiteName', 'China']]) {
+    const R = parseCSV(gunzipSync(readFileSync(join(DIR, f))).toString('utf8')); const h = R.shift(), c = Object.fromEntries(h.map((x, i) => [x, i]));
+    for (const x of R) if (x.length >= h.length && +x[c[a]] > 0) for (const l of labs) known(x[c[l]], { age: +x[c[a]], err: +x[c[e]], lat: +x[c[la]], lon: +x[c[lo]], name: x[c[n]], lab: x[c[l]], origin: o, repeat: true });
+  }
+  // the inventory: every row, the rejected ones and «= база» too
+  const byName = new Map(extra.map((d, i) => [d, i]).filter(([d]) => d.origin === 'опись').map(([d, i]) => [d.lab + '|' + d.dateText + '|' + d.name, i]));
+  const noLab = new Map(), all = new Map();   // «age|error» -> rows without a lab number / all rows
+  for (const f of readTSV(INV)) {
+    const ae = ageErr(f['Дата как в источнике']), name = (firstPart(f['Стоянка, слой']) || '?').trim(), at = coordsOf(f['Район']);
+    // a group row (several dates in one cell): its numbers count as known whatever the age
+    const group = agesErr(f['Дата как в источнике']).length > 1 && !/в источнике[^)]*5730/.test(f['Дата как в источнике']);
+    const d = { age: ae && !group ? ae[0] : NaN, err: ae ? ae[1] : NaN, lat: at ? at[0] : NaN, lon: at ? at[1] : NaN, name, lab: f['Лаб. номер'], origin: 'опись',
+      i: byName.get((f['Лаб. номер'] || '—') + '|' + f['Дата как в источнике'] + '|' + name), skip: SKIP.test(f['Оценка']) };
+    known(d.lab, d);
+    if (ae) { const v = ae.join('|'); if (!all.has(v)) all.set(v, []); all.get(v).push(d);
+      if (!labKeys(d.lab).length) { if (!noLab.has(v)) noLab.set(v, []); noLab.get(v).push(d); } }
+  }
+  const near = (a, b) => (isFinite(a.lat) && isFinite(b.lat) && km(a.lat, a.lon, b.lat, b.lon) <= 30) || alike(a.name, b.name);
+
+  const places = new Map(existsSync(SITE_COORDS) ? readTSV(SITE_COORDS).filter(p => p['Широта'] && p['Долгота']).map(p => [p['База'] + '|' + p['Стоянка'], [+p['Широта'], +p['Долгота']]]) : []);
+  const out = { stamp, dates: [], conflict: [], marks: [], stats: {} };
+  for (const b of have) {
+    const st = out.stats[b.label] = { rows: 0, used: 0, inOpen: 0, inOpis: 0, rejected: 0, combined: 0, conflict: 0, skip: 0, noPlace: 0 };
+    const rows = readTSV(b.file);
+    const own = new Set(rows.flatMap(f => labKeys(f['Лаб. номер'])));
+    const added = [];
+    for (const f of rows) {
+      st.rows++;
+      const ae = ageErr(f['Дата как в источнике']); if (!ae || SKIP.test(f['Оценка'])) { st.skip++; continue; }
+      const [age, err] = ae, lab = f['Лаб. номер'], name = (firstPart(f['Стоянка, слой']) || '?').trim();
+      if (lab.includes('+') && lab.split('+').some(p => labKeys(p).some(k => L.has(k) || own.has(k)))) { st.combined++; continue; }
+      let [lat, lon] = places.get(b.label + '|' + name) || coordsOf(f['Район']) || [NaN, NaN];
+      const me = { lat, lon, name }, keys = labKeys(lab);
+      const hits = [...new Set(keys.flatMap(k => L.get(k) || []))];
+      if (hits.some(h => h.origin === 'опись' && h.skip)) { st.rejected++; continue; }
+      const same = hits.filter(h => !isFinite(h.age) || Math.abs(h.age - age) <= 1);
+      if (same.length) { st[same.some(h => h.origin !== 'опись') ? 'inOpen' : 'inOpis']++; continue; }
+      const twin = ((keys.length ? noLab : all).get(age + '|' + err) || []).find(h => near(h, me));
+      if (twin) { st[twin.skip ? 'rejected' : 'inOpis']++; continue; }
+      const note = []; let key;
+      if (hits.length) {
+        st.conflict++;
+        const here = hits.filter(h => near(h, me)), text = h => `${h.origin} ${Math.round(h.age)} ± ${Math.round(h.err)}`;
+        note.push(here.length ? '⚠ тот же лаб. номер, другой возраст: ' + [...new Set(here.map(text))].join('; ') + ' — разобрать по первой публикации (С-45)'
+          : '⚠ тот же лаб. номер у другой стоянки: ' + [...new Set(hits.map(h => `${h.name} (${text(h)})`))].slice(0, 3).join('; ') + ' — опечатка номера? (С-45)');
+        const told = new Set();
+        for (const h of hits) {
+          const t = near(h, me) ? `⚠ в [${b.label}] тот же номер, другой возраст: ${age} ± ${err} — разобрать по первой публикации (С-45)`
+            : `⚠ в [${b.label}] тот же номер у другой стоянки: ${name}, ${age} ± ${err} — опечатка номера? (С-45)`;
+          const id = h.origin === 'p3k14c' || h.origin === 'NERD' ? normLab(h.lab) : h.i;
+          if (id === undefined || told.has(id)) continue; told.add(id);
+          if (typeof id === 'number') out.marks.push([id, t]); else out.conflict.push([id, t]);
+        }
+        if (!isFinite(lat) && here.length && isFinite(here[0].lat)) { ({ lat, lon } = here[0]); note.push('место — по той же дате: ' + here[0].origin); }
+      }
+      if (/^возможно, та же дата/.test(f['В базе'])) note.push(f['В базе']);
+      if (lab.includes('+')) note.push('объединённая дата');
+      if (f['Оценка']) note.push(short(f['Оценка'], 110));
+      if (f['Культура']) note.push('культура: ' + short(f['Культура'], 40));
+      // joins a site of the open sources: the same point AND the same name (wrong base points are common)
+      if (isFinite(lat)) key = ([...(byCell.get(cell(lat, lon)) || [])].find(([, n]) => sameSite(n, name)) || ['L:' + name + '|' + cell(lat, lon)])[0];
+      else { key = 'L:' + b.label + '|' + name; st.noPlace++; }
+      const cal = calOf(f['Калиброванная, до н. э.']), med = Number(f['Медиана']);
+      const calib = cal ? { old: toBP(Math.min(...cal)), young: toBP(Math.max(...cal)), median: toBP(med) } : { old: age, young: age, median: age };
+      added.push({ origin: b.label, local: true, lab: lab || '—', age, err, preset: null, calib, lat, lon, name, country: f['Район'].split(', ').pop() + ', ' + b.label,
+        mat: f['Материал'], ref: f['Источник'], note, key });
+      st.used++;
+    }
+    for (const d of added) { out.dates.push(d); known(d.lab, d); }   // the next local base is checked against this one
+  }
+  try { mkdirSync(dirname(LOCAL_CACHE), { recursive: true }); writeFileSync(LOCAL_CACHE, JSON.stringify(out)); } catch { /* read-only: no cache */ }
+  return put(out);
 }

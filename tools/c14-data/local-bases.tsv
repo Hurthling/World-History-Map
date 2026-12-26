@@ -1,0 +1,4 @@
+# Местные базы дат (С-45): базы без открытой лицензии. Здесь — только описание, самих дат нет: они лежат в Sources/Databases/local/ и на GitHub не выкладываются.
+# Новая база = свой скрипт-переводчик (образец — import-14sea.py, общее — local_common.py) и строка в этом списке. Правило, куда класть базу, — docs/procedures/ref-dates.md, п. 14.
+Метка	Кратко	Название	Авторы	Версия	Ссылка	Лицензия	Лицензия проверена	Файл	Дат	Исходный файл	Как получен
+14SEA	Reingruber & Thissen, 2017	The 14SEA Project: a 14C database for Southeast Europe and Anatolia (10,000–3000 calBC)	A. Reingruber, L. Thissen	29.01.2017	www.14sea.org	нет открытой: на сайте «All rights reserved», в каталоге Pandora «License not specified»	26.12.2026 (главная страница сайта и Pandora)	Sources/Databases/local/14sea.tsv	1071	Sources/Databases/14SEA_Full_Dataset_2017-01-29.xlsx	скачан владельцем с сайта базы (md5 6ad786f48dafee1d9037bad151896f94); перевод — python3 tools/c14-data/import-14sea.py

@@ -1,0 +1,101 @@
+# Координаты стоянок местных баз (С-45, п. 6): только там, где база их не даёт. Источник — открытые базы и опись; добавлять строку руками — когда место важно (docs/procedures/ref-dates.md, п. 20, правило 5).
+# Имя стоянки — буква в букву как в файле местной базы (до запятой). Пустые координаты — точка открытой базы не подошла, в проверки не идёт.
+База	Стоянка	Широта	Долгота	Откуда
+14SEA	Drama-Gerena	42.2386	26.4345	p3k14c «Drama-Merdzumekja», похожее имя, проверено глазами; соседний памятник, место приблизительно
+14SEA	Drama-Merdžumekja	42.2386	26.4345	p3k14c «Drama-Merdzumekja», то же имя
+14SEA	Durankulak	43.7	28.5	p3k14c «Durankulak», общие лаб. номера
+14SEA	Džuljunica-Smǎrdeš			не взято: p3k14c «Dzhulyunica» 43.150 / 24.917 — долгота, похоже, на градус западнее; проверить, когда место важно
+14SEA	Ezero (Tell Dipsis)	42.4745	26.0278	p3k14c «Ezero Tell Dipsis», то же имя
+14SEA	Goljamo Delčevo	42.8667	27.0167	p3k14c «Goljamo Dalcevo», общие лаб. номера; место приблизительно
+14SEA	Jagodina (Jagodinska peštera)	41.6333	24.4	p3k14c «Yagodina Cave», общие лаб. номера
+14SEA	Kovačevo	41.5008	23.4608	p3k14c «Kovačevo», общие лаб. номера
+14SEA	Košarna	43.883	26.3	p3k14c «Kosharna», общие лаб. номера
+14SEA	Ovčarovo			не взято: p3k14c «Ovcarovo» 43.700 / 27.800 — похоже, другое село Овчарово; проверить, когда место важно
+14SEA	Ovčarovo-gorata (Ruec)			не взято: p3k14c «Ovcarovo-gorata (Ruec)» 43.700 / 27.800 — похоже, другое село Овчарово; проверить, когда место важно
+14SEA	Smjadovo	43.1	27.05	p3k14c «Smyadovo», общие лаб. номера
+14SEA	Tell Azmak	42.45	25.7667	p3k14c «Azmak», общие лаб. номера
+14SEA	Tell Karanovo	42.5545	25.8707	p3k14c «Karanovo», общие лаб. номера
+14SEA	Bapska	45.2	19.2	p3k14c «Bapska», общие лаб. номера
+14SEA	Achilleion	39.2833	22.3833	p3k14c «Achilleion», общие лаб. номера
+14SEA	Agios Giorgios Cave (Kalythies)	36.3333	28.1666	p3k14c «Aghios Georgios Cave Kalithies Rhodes», похожее имя, проверено глазами
+14SEA	Argissa Magoula	39.6359	22.3529	p3k14c «Argissa Magula», общие лаб. номера
+14SEA	Cyclops Cave-Youra			не взято: p3k14c «Cyclops Cave-Youra» 40.800 / 25.700 — точка не на острове Юра; проверить, когда место важно
+14SEA	Dikili Tash	41.01	24.309	p3k14c «Dikili Tash», общие лаб. номера
+14SEA	Franchthi Cave	37.4225	23.1322	p3k14c «Franchthi Cave», общие лаб. номера
+14SEA	Halieis	37.3159	23.1516	p3k14c «Halieis», то же имя
+14SEA	Kastri Theologos	40.6238	24.6532	p3k14c «Kastri Theologos Thassos», общие лаб. номера
+14SEA	Kastria (Kalavryta)	38	22.1	p3k14c «Kastria (Kalavryta)», общие лаб. номера
+14SEA	Kitsos Cave	37.7333	24.013	p3k14c «Kitsos Cave», общие лаб. номера
+14SEA	Klisoura (cave 1)	37.6898	22.8074	p3k14c «Klissoura 1 Cave», похожее имя, проверено глазами
+14SEA	Koumelo Cave (Rhodos)	36.1998	28.1332	p3k14c «Koumelo Cave Archangelos Rhodes», похожее имя, проверено глазами
+14SEA	Kouveleiki Cave A	36.953	22.763	p3k14c «Kouveleiki Cave II», похожее имя, проверено глазами; соседняя пещера, место приблизительно
+14SEA	Kouveleiki Cave B	36.953	22.763	p3k14c «Kouveleiki Cave II», похожее имя, проверено глазами
+14SEA	Lafrouda	40.9841	25.0268	p3k14c «Lafrouda», общие лаб. номера
+14SEA	Makri	40.8486	25.7462	p3k14c «Makri Evros», общие лаб. номера
+14SEA	Makrychori	39.7961	22.5005	p3k14c «Makrychori Larissa», общие лаб. номера
+14SEA	Maroulas	37.4472	24.4258	p3k14c «Maroulas», общие лаб. номера
+14SEA	Mavropigi	40.4	21.7	p3k14c «Mavropigi», общие лаб. номера
+14SEA	Mikrothives	39.2674	22.7371	p3k14c «Amygdalies Mikrothives», общие лаб. номера
+14SEA	Nea Nikomedeia	40.5879	22.2517	p3k14c «Nea Nikomedeia», общие лаб. номера
+14SEA	Orfeas Alistratis	41.021	24.003	p3k14c «Orfeas cave Alistrati», похожее имя, проверено глазами
+14SEA	Paliambela			не взято: p3k14c «Paliambela» 40.268 / 21.939 — не ясно, та же ли Палиамбела; проверить, когда место важно
+14SEA	Palioskala	39.5368	22.7878	p3k14c «Palioskala Agias», общие лаб. номера
+14SEA	Pevkakia	39.29	22.9	p3k14c «Pevkakia», общие лаб. номера
+14SEA	Saliagos	37.048	25.096	p3k14c «Saliagos», общие лаб. номера
+14SEA	Sarakenos	38.4526	23.2046	p3k14c «Sarakenos», общие лаб. номера
+14SEA	Servia	40.1667	22	p3k14c «Servia», общие лаб. номера
+14SEA	Sesklo B	39.3833	22.8167	p3k14c «Sesklo», похожее имя, проверено глазами; участок того же поселения
+14SEA	Sesklo C	39.3833	22.8167	p3k14c «Sesklo», похожее имя, проверено глазами; участок того же поселения
+14SEA	Sesklo Magoula	39.3833	22.8167	p3k14c «Sesklo», общие лаб. номера
+14SEA	Sitagroi	41.1101	24.0212	p3k14c «Sitagroi», общие лаб. номера
+14SEA	Skoteini Cave-Tharrounia	38.5166	23.9833	p3k14c «Skotini Cave», похожее имя, проверено глазами
+14SEA	Sykeon	39.4706	22.1985	p3k14c «Sykeon», общие лаб. номера
+14SEA	Theopetra	39.7	21.7	p3k14c «Theopetra», общие лаб. номера
+14SEA	Varemenoi-Goulon	40.1586	21.915	p3k14c «Varemenoi-Goulon», то же имя
+14SEA	Deszk-Olajkút 1	46.2167	20.25	p3k14c «Deszk-Olajkut», общие лаб. номера
+14SEA	Maroslele-Pana	46.283	20.301	p3k14c «Maroslele-Pana», то же имя
+14SEA	Soroca II-Trifăuţi	47.85	28.18	опись, «Сороки-2», общие лаб. номера
+14SEA	Soroca V	47.85	28.18	опись, «Сороки-5», общие лаб. номера
+14SEA	Amzabegovo	41.812	21.995	p3k14c «Anzabegovo», общие лаб. номера
+14SEA	Cerje-Govrlevo	41.9	21.35	p3k14c «Govrlevo», похожее имя, проверено глазами
+14SEA	Porodin	40.937	21.373	p3k14c «Porodin», то же имя
+14SEA	Vršnik-Tarinci	41.78	22.22	p3k14c «Vrsnik-Tarinci», то же имя
+14SEA	Cernavodă	44.3	28	p3k14c «Cernavoda», общие лаб. номера; место приблизительно
+14SEA	Cuina Turcului	44.5929	22.2575	p3k14c «Cuina Turcului», то же имя
+14SEA	Cârcea-Viaduct	44.2667	23.9	p3k14c «Cârcea Viaduct», общие лаб. номера
+14SEA	Căscioarele-Ostrovel	44.1259	26.4697	p3k14c «Cascioarela», общие лаб. номера
+14SEA	Foeni-Cimitirul ortodox	45.5007	20.8341	p3k14c «Foeni-Cimitiriul», похожее имя, проверено глазами
+14SEA	Hamangia-Baia Goloviţa	44.7	28.6667	p3k14c «Hamangia», похожее имя, проверено глазами
+14SEA	Miercurea Sibiului-Petriș	45.8833	23.8	p3k14c «Miercurea Sibiului-Petri√Ö≈∏», общие лаб. номера
+14SEA	Măgura-Buduiasca			не взято: p3k14c «Màgura Buduiasca» 45.524 / 25.297 — точка в горах у Брашова, а стоянка в Телеормане; проверить, когда место важно
+14SEA	Ostrovul Corbului	44.5088	22.7196	p3k14c «Ostrovul Corbului», общие лаб. номера
+14SEA	Parța	45.6273	21.1333	p3k14c «Parta Sard», похожее имя, проверено глазами
+14SEA	Poduri-Dealul Ghindaru (Bacău)			не взято: p3k14c «Poduri» 46.370 / 23.050 — точка в Трансильвании, а стоянка в уезде Бакэу; проверить, когда место важно
+14SEA	Radovanu			не взято: p3k14c «Radovanu» 44.167 / 23.617 — точка далеко к западу от Дуная у Олтеницы; проверить, когда место важно
+14SEA	Schela Cladovei	44.627	22.605	p3k14c «Schela Cladovei», общие лаб. номера
+14SEA	Sălcuţa	44.3	23.8333	p3k14c «Sălcuţa», общие лаб. номера; место приблизительно
+14SEA	Tărtăria	45.95	23.412	p3k14c «Tàrtària», то же имя
+14SEA	Blagotin-Poljna	43.72	21.101	p3k14c «Blagotin-Poljna», то же имя
+14SEA	Divostin	44.0333	20.8333	p3k14c «Divostin», общие лаб. номера
+14SEA	Gomolava	44.889	19.749	p3k14c «Gomolava», общие лаб. номера
+14SEA	Hajdučka Vodenica	44.637	22.303	p3k14c «Hajduàka Vodenica», похожее имя, проверено глазами
+14SEA	Lepenski Vir	44.5567	22.0263	p3k14c «Lepenski Vir», общие лаб. номера
+14SEA	Padina	44.6018	21.9982	p3k14c «Padina», общие лаб. номера
+14SEA	Starčevo-Grad	44.8167	20.7	p3k14c «Starčevo», общие лаб. номера
+14SEA	Vinča-Belo Brdo	44.7614	20.623	p3k14c «Vinča-Belo Brdo», общие лаб. номера
+14SEA	Vlasac	44.5281	22.0408	p3k14c «Vlasac», общие лаб. номера
+14SEA	Ali̇şar Höyük	39.6061	35.2614	NERD «Alişar Hüyük», похожее имя, проверено глазами
+14SEA	Erbaba	37.77	31.68	NERD «Erbaba Höyük», общие лаб. номера
+14SEA	Hacılar	37.5833	30.0833	NERD «Hacilar», общие лаб. номера
+14SEA	Ilıpınar	40.4683	29.3091	p3k14c «Ilipinar», общие лаб. номера
+14SEA	Mersin (Yumuktepe)	36.8014	34.6039	p3k14c «Yumuktepe», общие лаб. номера
+14SEA	Tepecik-Çiftlik	38.1722	34.4938	p3k14c «Tepecik / Makaraz Tepe», общие лаб. номера
+14SEA	Yarımburgaz	41.08	28.73	p3k14c «Yarimburgaz», общие лаб. номера
+14SEA	Çatalhöyük East	37.6664	32.8257	p3k14c «Çatalhöyük East», общие лаб. номера
+14SEA	Baz’kov Ostrov	48.08	28.47	опись, «Базьков остров», общие лаб. номера
+14SEA	Gard 3	47.7	31.2	опись, «Гард-3», общие лаб. номера
+14SEA	Pechera	48.8167	29.0167	p3k14c «Pecera», общие лаб. номера
+14SEA	Pugach 2	47.85	31.23	опись, «Пугач-2», общие лаб. номера
+14SEA	Savran	48.12	30.02	опись, «Саврань», общие лаб. номера
+14SEA	Sokoltsi 2	48.72	29.12	опись, «Сокольцы-2», общие лаб. номера
+14SEA	Zan’kovtsi	48.57	29.35	опись, «Заньковцы», общие лаб. номера

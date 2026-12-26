@@ -6,10 +6,10 @@
 //
 // For every zone of that map in corrections/zone-maps.tsv the coordinates are
 // taken from the "Контур" column of all rows of the zone, and the dates within
-// --km of each point are asked from c14.mjs (p3k14c + NERD + China + the inventory, items
-// С-21, С-22, С-24). A point with no dates there is also looked up by the site name
-// written before its coordinates in "Контур" among inventory dates that have no
-// coordinates (item С-22). A point is reported as
+// --km of each point are asked from c14.mjs (p3k14c + NERD + China + the inventory + local
+// bases, items С-21, С-22, С-24, С-45). A point with no dates there is also looked up by the site name
+// written before its coordinates in "Контур" among the dates of the inventory and of the
+// local bases that have no coordinates (items С-22, С-45). A point is reported as
 //   "кончился"    — every date there is older than the map date: the part of the
 //                   outline it holds may not live to this map (check by hand);
 //   "нет в базе"  — no dates there, neither in the bases nor in the inventory;
@@ -43,12 +43,13 @@ const km = (a, b, c, d) => { const r = Math.PI / 180; const h = Math.sin((c - a)
 const T = Number(args.year) < 0 ? 1950 - Number(args.year) - 1 : 1950 - Number(args.year);
 const nm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
 const OP = new Map();
-for (const d of loadDates().extra) if (d.origin === 'опись' && !isFinite(d.lat)) { const k = nm(d.name); if (k.length >= 4) { if (!OP.has(k)) OP.set(k, []); OP.get(k).push(d); } }
+for (const d of loadDates().extra) if ((d.origin === 'опись' || d.local) && !isFinite(d.lat)) { const k = nm(d.name); if (k.length >= 4) { if (!OP.has(k)) OP.set(k, []); OP.get(k).push(d); } }
 const opisFor = name => { const k = nm(name || ''); if (k.length < 4) return [];
   return [...OP.entries()].filter(([n]) => n === k || (k.length >= 5 && (n.startsWith(k) || k.startsWith(n)))).flatMap(([, v]) => v); };
 const nameBefore = (text, at) => { const b = text.slice(Math.max(0, at - 80), at).replace(/[\s(≈~→*]+$/, '');
   const parts = b.split(/[;:,\[\]—«»→=]|\)\s/); const w = (parts[parts.length - 1] || '').replace(/^(и|оболочка|\+)\s+/i, '').replace(/[\s≈~*]+$/, '').trim();
   return /[A-Za-zА-Яа-яЁё]{3}/.test(w) ? w : ''; };
+const from = op => { const L = [...new Set(op.filter(d => d.local).map(d => d.origin))]; return L.length ? '; в том числе из местной базы ' + L.join(', ') : ''; };
 const noCoords = []; let ended = 0, empty = 0, held = 0, byOpis = 0;
 for (const key of keys) {
   const rows = tsv.filter(r => r[I.key] === key);
@@ -71,8 +72,8 @@ for (const key of keys) {
     const op = near.length ? [] : opisFor(name);
     if (!near.length && op.length) {
       byOpis++;
-      if (op.some(d => d.preset.young <= T)) { held++; lines.push(`  держит по описи: ${lat}, ${lon} — ${name} (дат: ${op.length})`); }
-      else { ended++; lines.push(`  КОНЧИЛСЯ по описи: ${lat}, ${lon} — ${name} (дат: ${op.length})`); }
+      if (op.some(d => (d.preset || d.calib).young <= T)) { held++; lines.push(`  держит по описи: ${lat}, ${lon} — ${name} (дат: ${op.length}${from(op)})`); }
+      else { ended++; lines.push(`  КОНЧИЛСЯ по описи: ${lat}, ${lon} — ${name} (дат: ${op.length}${from(op)})`); }
     }
     else if (!near.length) { empty++; lines.push(`  нет в базе: ${lat}, ${lon}${name ? ' — ' + name : ''}`); }
     else if (near.some(s => s.v !== 'нет' || !s.after.startsWith('—'))) held++;

@@ -84,6 +84,9 @@
 #   - the number already has «ошибка базы» or «место неточно» in the inventory
 #     (the register of the base's errors, item С-14): the same note is added
 #     and listed at the end.
+#   - the number is in a local base (tools/c14-data/local-bases.tsv, item С-45): a hint
+#     at the end, «есть в [14SEA]: …». Only a hint: nothing of it is written — the inventory
+#     is public. The date itself goes in when it decides an item (ref-dates.md п. 20).
 # Rows without a lab number are written as given (Claude checks by hand only
 # the dates that decide an item). Curve: «Кривая» if given (нет = do not
 # calibrate: marine shell etc.), else SHCal20 south of the equator (base
@@ -91,7 +94,7 @@
 # =============================================================================
 import csv, difflib, gzip, json, math, os, re, shutil, subprocess, sys, time, collections
 sys.dont_write_bytecode = True   # no __pycache__ in the project folder
-from opis_common import WINDOWS, coords_of, cal_range, windows_of, lab_norm as norm   # map windows — one place (item С-30 п. 4)
+from opis_common import WINDOWS, coords_of, cal_range, windows_of, lab_keys, local_bases, read_tsv, lab_norm as norm   # map windows — one place (item С-30 п. 4)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INV = os.path.join(ROOT, 'corrections', 'source-dates.tsv')
@@ -426,6 +429,22 @@ def old_rows_report():
         for i, row, hit in alike:
             print(f'? вход {i}: {short(row)}')
             for n in hit[:4]: print(f'       похоже на строку {n}: {short(OLD[n])} | {OLD[n][H["Источник"]][:60]}')
+def local_report():
+    """Lab numbers of the input that a local base has too (item С-45) — a hint, nothing is written."""
+    for label, path, _ in local_bases():
+        if not os.path.exists(path): continue
+        have = collections.defaultdict(list)
+        for r in read_tsv(path):
+            for k in lab_keys(r['Лаб. номер']): have[k].append(r)
+        hits = []
+        for x in rows_in:
+            lab, date = (x.get('Лаб. номер') or '').strip(), (x.get('Дата') or '').strip()
+            for r in {id(r): r for k in lab_keys(lab) for r in have.get(k, [])}.values():
+                a, b = age_err(date), age_err(r['Дата как в источнике'])
+                same = a and b and abs(a[0] - b[0]) <= 1 and abs(a[1] - b[1]) <= 1
+                hits.append(f'  {(x.get("Стоянка") or "?")[:50]} {lab}: {date} — ' + ('то же число' if same else f'там {r["Дата как в источнике"]}')
+                            + f' ({r["Стоянка, слой"][:60]}; {r["Источник"].split(" — ")[0]})')
+        if hits: print(f'есть в [{label}] — {len(hits)} (подсказка, в опись не пишется):'); print('\n'.join(hits))
 def old_rows_summary():
     return f'старые строки: дописано {len(merged)}, пропущено (тот же источник) {len(skipped_same)}, похожих без решения {len(alike)}; всего во входе {ALL_IN}'
 
@@ -457,7 +476,7 @@ if not DRY or FULL:
 if DRY and FULL:
     for r in out: print('\t'.join(r))
     for n, *_ in merged: print(f'[строка {n}]\t' + '\t'.join(OLD[n]))
-    old_rows_report()
+    old_rows_report(); local_report()
     print(summary(out)); print(old_rows_summary())
     sys.exit()
 if DRY:
@@ -493,7 +512,7 @@ if DRY:
             if full: cells += [f'{k}: {r[H[c]]}' for k, c in (('материал', 'Материал'), ('оценка', 'Оценка')) if r[H[c]]]
             print(('  ! ' if why else '    ') + f'{i}. ' + ' | '.join(cells))
             if why: print(f'       в базе: {v}')
-    old_rows_report()
+    old_rows_report(); local_report()
     print(summary(out)); print(old_rows_summary())
     sys.exit()
 if alike:
@@ -517,5 +536,5 @@ elif out:
         if not inv_text.endswith('\n'): f.write(NL)
         f.write(NL.join('\t'.join(r) for r in out) + NL)
 print(f'written: {len(out)} rows → corrections/source-dates.tsv')
-old_rows_report()
+old_rows_report(); local_report()
 print(summary(out)); print(old_rows_summary())
