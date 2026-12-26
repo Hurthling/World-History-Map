@@ -4606,7 +4606,7 @@
   },
   {
     "id": "m8-komsa",
-    "why": "Map 8000, Europe, item 3-91 (accepted 23.10). Map 8000, package \"Europe\" (owner decisions 06.11, applied 06.11): items 3-266 (b), 3-270 (a): extended through Troms to Harstad and Alta, and east to the Kildin strait; renamed.",
+    "why": "Map 8000, Europe, item 3-91 (accepted 23.10). Map 8000, package \"Europe\" (owner decisions 06.11, applied 06.11): items 3-266 (b), 3-270 (a): extended through Troms to Harstad and Alta, and east to the Kildin strait; renamed. Item 3-378 (a): inner Varangerfjord and Sujala. Applied 26.12.2026 (stage 98).",
     "years": [
       -8000
     ],
@@ -4615,12 +4615,12 @@
     "properties": {
       "NAME": "Early Mesolithic of northern Norway (Komsa and eastern blade tradition)",
       "NOTE": "komsa",
-      "SOURCES": "https://en.wikipedia.org/wiki/Komsa_culture | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/Komsa_culture | https://www.nature.com/articles/s41597-022-01118-7 | Rankama T., Kankaanpää J. 2011. First evidence of eastern Preboreal pioneers in arctic Finland and Norway. Quartär 58: 183–209 — https://journals.ub.uni-heidelberg.de/index.php/qu/article/view/78700/72660"
     }
   },
   {
     "id": "m8-west-scandinavia",
-    "why": "Map 8000, Europe, item 3-92 (b) (accepted 23.10). Item 3-269 (k) (applied 06.11): to Kyvik.",
+    "why": "Map 8000, Europe, item 3-92 (b) (accepted 23.10). Item 3-269 (k) (applied 06.11): to Kyvik. Item 3-376 (a): to Lake Store Myrvatn. Applied 26.12.2026 (stage 98).",
     "years": [
       -8000
     ],
@@ -4634,7 +4634,7 @@
   },
   {
     "id": "m8-finland",
-    "why": "Map 8000, Europe, item 3-93 (accepted 23.10).",
+    "why": "Map 8000, Europe, item 3-93 (accepted 23.10). Item 3-378 (a): the sentence about Sujala removed from the card. Applied 26.12.2026 (stage 98).",
     "years": [
       -8000
     ],
@@ -7725,10 +7725,9 @@
   },
   {
     "id": "m6-komsa",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-91 (a): the Finnmark zone extended to Troms (Harstad, Tromsø, Målselv, Solli) and inner Finnmark (Kautokeino), renamed. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-91 (a): the Finnmark zone extended to Troms (Harstad, Tromsø, Målselv, Solli) and inner Finnmark (Kautokeino), renamed. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-north-norway (item 5000bc-376 (a), 5000bc-375 (a)). Applied 26.12.2026 (stage 98).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-north-norway",
@@ -7739,8 +7738,22 @@
     }
   },
   {
+    "id": "m5-north-norway",
+    "why": "Map 5000, item 5000bc-376 (a), 5000bc-375 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "north-norway-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of northern Norway",
+      "NOTE": "finnmark-5000",
+      "SOURCES": "https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://journals.rcsi.science/2309-4370/article/view/90482 | https://www.nature.com/articles/s41597-022-01118-7 | Oppvang J., Ilson P. 2025. Solli. В сб.: Arkeologi langs Hålogalandsvegen (Tromura): 171–233"
+    }
+  },
+  {
     "id": "m6-nostvet-lihult",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-89 (a): Nøstvet–Lihult culture — Skagerrak coast from Lista to Göteborg, Oslofjord lowland with Romerike, Lake Vänern with Karlstad and inner Värmland.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-89 (a): Nøstvet–Lihult culture — Skagerrak coast from Lista to Göteborg, Oslofjord lowland with Romerike, Lake Vänern with Karlstad and inner Värmland. Item 6-489 (a): card — note on the new chronology. Applied 26.12.2026 (stage 98).",
     "years": [
       -6000
     ],
@@ -7749,29 +7762,28 @@
     "properties": {
       "NAME": "Nøstvet–Lihult culture",
       "NOTE": "nostvet-lihult-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/N%C3%B8stvet_and_Lihult_cultures | https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/N%C3%B8stvet_and_Lihult_cultures | https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7 | Reitan G. 2016. Mesolittisk kronologi i Sørøst-Norge – et forslag til justering. Viking LXXIX — https://doi.org/10.5617/viking.3903"
     }
   },
   {
     "id": "m5-nostvet-lihult",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-nostvet-lihult) by the zone registry — same outline, name and colour; own card nostvet-lihult-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-nostvet-lihult) by the zone registry — same outline, name and colour; own card nostvet-lihult-5000 (the 6000* card speaks of 6000 BC). Items 5000bc-378, 382 (a): own outline — coastal sites, south to the Ätran, without Skagen; card corrected. Applied 26.12.2026 (stage 98).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-nostvet-lihult",
+    "shape": "nostvet-lihult-5000",
     "properties": {
       "NAME": "Nøstvet–Lihult culture",
       "NOTE": "nostvet-lihult-5000",
-      "SOURCES": "https://en.wikipedia.org/wiki/N%C3%B8stvet_and_Lihult_cultures | https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/N%C3%B8stvet_and_Lihult_cultures | https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7 | Reitan G. 2016. Mesolittisk kronologi i Sørøst-Norge – et forslag til justering. Viking LXXIX — https://doi.org/10.5617/viking.3903"
     }
   },
   {
     "id": "m6-west-norway",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): items 6-89 (b), 6-90: coast and fjords from Lista to Lofoten, Hardanger fjord to Sævarhelleren. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): items 6-89 (b), 6-90: coast and fjords from Lista to Lofoten, Hardanger fjord to Sævarhelleren. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-west-norway (item 5000bc-377 (a)). Applied 26.12.2026 (stage 98).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-west-norway",
@@ -7779,6 +7791,20 @@
       "NAME": "Late Mesolithic of western Norway",
       "NOTE": "west-norway-6000",
       "SOURCES": "https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-west-norway",
+    "why": "Map 5000, item 5000bc-377 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "west-norway-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of western Norway",
+      "NOTE": "west-norway-5000",
+      "SOURCES": "https://www.cambridge.org/core/product/E0AA194DEB909AE5F8C3131D57D8FF46 | https://www.nature.com/articles/s41597-022-01118-7 | Åstveit L. I., Tøssebro C. 2023. Sedentary people or short time events? High resolution radiocarbon chronology from a Late Mesolithic dwelling site in Western Norway. Journal of Archaeological Science: Reports 51: 104178 — https://doi.org/10.1016/j.jasrep.2023.104178 | Bjerck H. B. 2007. Mesolithic coastal settlements and shell middens (?) in Norway. В сб.: Shell Middens in Atlantic Europe: 5–30 | Fretheim S. E. 2023. From Tents to Pit Houses: A Quantitative Study of Dwelling Trends in Mesolithic Norway, 9500–4000 BC. European Journal of Archaeology — https://doi.org/10.1017/eaa.2023.35"
     }
   },
   {
@@ -7811,10 +7837,9 @@
   },
   {
     "id": "m6-motala",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-93 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-93 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-motala (item 5000bc-383 (a)). Applied 26.12.2026 (stage 98).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-motala",
@@ -7822,6 +7847,20 @@
       "NAME": "Late Mesolithic of the Motala river (eastern Götaland)",
       "NOTE": "motala-6000",
       "SOURCES": "https://en.wikipedia.org/wiki/Scandinavian_hunter-gatherer | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-motala",
+    "why": "Map 5000, item 5000bc-383 (a): own card. Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-motala",
+    "properties": {
+      "NAME": "Late Mesolithic of the Motala river (eastern Götaland)",
+      "NOTE": "motala-5000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Scandinavian_hunter-gatherer | https://www.nature.com/articles/s41597-022-01118-7 | Molin F., Hagberg L., Westermark A. 2018. Living by the shore: Mesolithic dwellings and household in Motala, eastern central Sweden, 5600–5000 cal BC. Journal of Archaeological Science: Reports — https://doi.org/10.1016/j.jasrep.2017.10.022"
     }
   },
   {
@@ -7840,16 +7879,29 @@
   },
   {
     "id": "m6-kalmar-strait",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-95 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-95 (a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-kalmar-strait (item 6-491 (a)). Applied 26.12.2026 (stage 98). Item 6-491 (a): up the Emån to Lake Järnsjön. Applied 26.12.2026 (stage 98).",
     "years": [
-      -6000,
+      -6000
+    ],
+    "action": "add",
+    "shape": "kalmar-strait-6000",
+    "properties": {
+      "NAME": "Late Mesolithic of the Kalmar Strait (Tingby, Alby)",
+      "NOTE": "kalmar-strait-6000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Kalmar_Strait | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-kalmar-strait",
+    "why": "Map 5000, item 6-491 (a): own card (the outline of 6000* changed). Applied 26.12.2026 (stage 98).",
+    "years": [
       -5000
     ],
     "action": "add",
     "shape": "m6-kalmar-strait",
     "properties": {
       "NAME": "Late Mesolithic of the Kalmar Strait (Tingby, Alby)",
-      "NOTE": "kalmar-strait-6000",
+      "NOTE": "kalmar-strait-5000",
       "SOURCES": "https://en.wikipedia.org/wiki/Kalmar_Strait | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
@@ -7898,7 +7950,7 @@
   },
   {
     "id": "m6-britain",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-britain) with a new name or note. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Item 6-104 (applied 06.11): all of Scotland with the Inner Hebrides and Gower; the Isle of Man goes to the Irish zone (6-105 a); Obanian shell middens in the card (6-144 b).",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-britain) with a new name or note. Sources checked for 6000 BC (04.11, owner: \"check and fix Sources\"). Item 6-104 (applied 06.11): all of Scotland with the Inner Hebrides and Gower; the Isle of Man goes to the Irish zone (6-105 a); Obanian shell middens in the card (6-144 b). Item 6-488 (a): Harris added. Applied 26.12.2026 (stage 98).",
     "years": [
       -6000
     ],
@@ -7907,35 +7959,48 @@
     "properties": {
       "NAME": "Late Mesolithic of Britain",
       "NOTE": "britain-6000",
-      "SOURCES": "https://www.cambridge.org/core/product/0AD03AE18BCD46BB2F3505DB043F8652 | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://www.cambridge.org/core/product/0AD03AE18BCD46BB2F3505DB043F8652 | https://www.nature.com/articles/s41597-022-01118-7 | Church M. J. et al. 2012. Bàgh an Teampaill (Temple Bay), Harris. Durham University — https://durham-repository.worktribe.com/OutputFile/1607863"
     }
   },
   {
     "id": "m5-britain",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-britain) by the zone registry — same outline, name and colour; own card britain-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-britain) by the zone registry — same outline, name and colour; own card britain-5000 (the 6000* card speaks of 6000 BC). Items 5000bc-370, 371, 372 (a): own outline — coastal sites, without Rum and Coll, with Lewis and Harris. Applied 26.12.2026 (stage 98).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "m6-britain",
+    "shape": "britain-5000",
     "properties": {
       "NAME": "Late Mesolithic of Britain",
       "NOTE": "britain-5000",
-      "SOURCES": "https://www.cambridge.org/core/product/0AD03AE18BCD46BB2F3505DB043F8652 | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://www.cambridge.org/core/product/0AD03AE18BCD46BB2F3505DB043F8652 | https://www.nature.com/articles/s41597-022-01118-7 | Church M. J. et al. 2012. Bàgh an Teampaill (Temple Bay), Harris. Durham University — https://durham-repository.worktribe.com/OutputFile/1607863"
     }
   },
   {
     "id": "m6-ireland",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-105 (name by the owner; Isle of Man — decision (a) 06.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-105 (name by the owner; Isle of Man — decision (a) 06.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to m5-ireland (item 5000bc-374 (a)). Applied 26.12.2026 (stage 98).",
     "years": [
-      -6000,
-      -5000
+      -6000
     ],
     "action": "add",
     "shape": "m6-ireland",
     "properties": {
       "NAME": "Later Mesolithic of Ireland",
       "NOTE": "ireland-6000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Irish_Mesolithic | https://en.wikipedia.org/wiki/Mount_Sandel_Mesolithic_site | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-ireland",
+    "why": "Map 5000, item 5000bc-374 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ireland-5000",
+    "properties": {
+      "NAME": "Later Mesolithic of Ireland",
+      "NOTE": "ireland-5000",
       "SOURCES": "https://en.wikipedia.org/wiki/Irish_Mesolithic | https://en.wikipedia.org/wiki/Mount_Sandel_Mesolithic_site | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
@@ -14937,7 +15002,7 @@
   },
   {
     "id": "m5-sperrings",
-    "why": "Map 5000, item 5000bc-297 (a). Applied 22.12.2026 (stage 88). Item 5000bc-365 (a): the gap with Säräisniemi 1 closed. Applied 25.12.2026 (stage 96).",
+    "why": "Map 5000, item 5000bc-297 (a). Applied 22.12.2026 (stage 88). Item 5000bc-365 (a): the gap with Säräisniemi 1 closed. Applied 25.12.2026 (stage 96). Item 5000bc-388 (a): Åland added. Applied 26.12.2026 (stage 98).",
     "years": [
       -5000
     ],
@@ -14946,12 +15011,12 @@
     "properties": {
       "NAME": "Sperrings culture",
       "NOTE": "sperrings-5000",
-      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Piezonka H. et al. 2016. Radiocarbon 58(2): 267–289 — https://doi.org/10.1017/rdc.2016.13 | Филатова В. Ф. Оленеостровский могильник в системе мезолитических поселений Карелии. Кижский вестник 7 — https://site.kizhi.karelia.ru/library/vestnik-7/292.html"
+      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Piezonka H. et al. 2016. Radiocarbon 58(2): 267–289 — https://doi.org/10.1017/rdc.2016.13 | Филатова В. Ф. Оленеостровский могильник в системе мезолитических поселений Карелии. Кижский вестник 7 — https://site.kizhi.karelia.ru/library/vestnik-7/292.html | Vanhanen S. et al. 2019. Maritime Hunter-Gatherers Adopt Cultivation at the Farming Extreme of Northern Europe 5000 Years Ago. Scientific Reports 9 — https://doi.org/10.1038/s41598-019-41293-z"
     }
   },
   {
     "id": "m5-saraisniemi",
-    "why": "Map 5000, item 5000bc-298 (a). Applied 22.12.2026 (stage 88).",
+    "why": "Map 5000, item 5000bc-298 (a). Applied 22.12.2026 (stage 88). Items 5000bc-375, 389 (a): Pasvik and the southern Varangerfjord added, western Lapland cut. Applied 26.12.2026 (stage 98).",
     "years": [
       -5000
     ],
@@ -14960,7 +15025,7 @@
     "properties": {
       "NAME": "Säräisniemi 1 culture",
       "NOTE": "saraisniemi1-5000",
-      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Киселёва 2020. Труды VI (XXII) Всероссийского археологического съезда, т. 1: 149–150 — https://archaeolog.ru/media/periodicals/arheologicheskie%20syezdi/vi/VAS_2020_1.pdf"
+      "SOURCES": "Нордквист К., Мёккёнен Т. 2018. Тверской археологический сборник 11: 38–57 — https://www.old.archeo.ru/izdaniya-1/seriinye-izdaniya/tverskoi-arheologicheskii-sbornik/pdf/2018TAS11.pdf | Киселёва 2020. Труды VI (XXII) Всероссийского археологического съезда, т. 1: 149–150 — https://archaeolog.ru/media/periodicals/arheologicheskie%20syezdi/vi/VAS_2020_1.pdf | Skandfer M. 2005. Early, Northern Comb Ware in Finnmark: the concept of Säräisniemi 1 reconsidered. Fennoscandia archaeologica XXII — https://journal.fi/fennoscandiaarchaeologica/article/download/126419/76238/265580 | Nordqvist K., Mökkönen T. 2017. Periodisation of the Neolithic and radiocarbon chronology of the Early Neolithic and the beginning of the Middle Neolithic in Finland. Documenta Praehistorica XLIV — https://doi.org/10.4312/dp.44.5 | Torvinen M. 2000. Säräisniemi 1 Ware. Fennoscandia archaeologica XVI — https://journal.fi/fennoscandiaarchaeologica/article/download/126695/76513/265857"
     }
   },
   {
@@ -15631,6 +15696,160 @@
       "NAME": "Yamikhta culture",
       "NOTE": "yamikhta-8000",
       "SOURCES": "Kunikita D. 2021. アムール川下流域における新石器文化の年代研究. 北海道大学考古学研究室研究紀要 1: 27–40 — https://doi.org/10.14943/105601"
+    }
+  },
+  {
+    "id": "m5-norway-uplands",
+    "why": "Map 5000, item 5000bc-379 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "norway-uplands-5000",
+    "properties": {
+      "NAME": "Mesolithic of the south Norwegian uplands",
+      "NOTE": "norway-uplands-5000",
+      "SOURCES": "Stene K. (red.) 2010. Varia 76. Oslo: Kulturhistorisk museum — https://www.academia.edu/27347980 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-north-sweden",
+    "why": "Map 5000, item 5000bc-380, 5000bc-387 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "north-sweden-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of northern Sweden",
+      "NOTE": "north-sweden-5000",
+      "SOURCES": "Westerlund M. 2021. Mesolitiska lokaler i Norrbottens län. Umeå universitet — https://umu.diva-portal.org/smash/get/diva2%3A1563438/FULLTEXT01.pdf | Ekholm T. 2015. A cross-check of radiocarbon dates from Stone Age sites in Northern Sweden. Fornvännen 110(4): 227–240 — https://raa.diva-portal.org/smash/get/diva2%3A1227142/FULLTEXT01.pdf | Olofsson A. 2002. Microblade Technology in Northern Sweden. Current Swedish Archaeology 10: 73–94 — https://publicera.kb.se/csa/article/download/874/835/883"
+    }
+  },
+  {
+    "id": "m5-ertebolle",
+    "why": "Map 5000, item 5000bc-381 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ertebolle-5000",
+    "properties": {
+      "NAME": "Ertebølle culture",
+      "NOTE": "ertebolle-5000",
+      "SOURCES": "Philippsen B., Meadows J. 2014. Inland Ertebølle Culture: the importance of aquatic resources and the freshwater reservoir effect in radiocarbon dates from pottery food crusts. Internet Archaeology 37 — https://doi.org/10.11141/ia.37.9 | Bjørnevad-Ahlqvist M. 2020. Ritualized Mesolithic Hoarding in Southern Scandinavia. Current Swedish Archaeology 28 — https://doi.org/10.37718/csa.2020.09 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-gotland",
+    "why": "Map 5000, item 5000bc-384 (a). Outline as on 6000*. Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-gotland",
+    "properties": {
+      "NAME": "Mesolithic Seal Hunters of Gotland",
+      "NOTE": "gotland-5000",
+      "SOURCES": "Andersson H. 2016. Gotländska stenåldersstudier. Stockholms universitet — https://www.diva-portal.org/smash/get/diva2%3A912294/FULLTEXT01.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-east-middle-sweden",
+    "why": "Map 5000, item 5000bc-385 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "east-middle-sweden-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of eastern Middle Sweden (quartz)",
+      "NOTE": "east-middle-sweden-5000",
+      "SOURCES": "Molin F., Wikell R. 2008. Microblade Technology in Quartz during the Mesolithic in Eastern Middle Sweden. Current Swedish Archaeology 15–16: 137–156 — https://publicera.kb.se/csa/article/download/685/652 | Отчёт о раскопках Silverberg (Эскильстуна) — https://pub.raa.se/dokumentation/ae36745b-7581-46a7-b16f-973c001718da/original"
+    }
+  },
+  {
+    "id": "m5-finnish-lapland",
+    "why": "Map 5000, item 5000bc-390 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "finnish-lapland-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of Finnish Lapland",
+      "NOTE": "finnish-lapland-5000",
+      "SOURCES": "Kankaanpää J., Rankama T. 2011. Early Mesolithic pioneers in northern Finnish Lapland — https://www.academia.edu/75430932/Early_mesolithic_pioneers_in_northern_finnish_lapland | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-antalya-chalcolithic",
+    "why": "Map 5000, item 5000bc-369 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "antalya-chalcolithic",
+    "properties": {
+      "NAME": "Chalcolithic of Antalya (Karain, Öküzini)",
+      "NOTE": "antalya-chalcolithic-5000",
+      "SOURCES": "Yaman İ. D. 2012. DTCF Dergisi 52(2) — https://dergipark.org.tr/tr/download/article-file/2153425 | Carter T. et al. 2011. Paléorient 37(2): 123–149 | Aykurt A., Ayengin N. 2022. Belleten 86(305): 1–37 — https://doi.org/10.37879/belleten.2022.001"
+    }
+  },
+  {
+    "id": "m6-north-sweden",
+    "why": "Map 6000*, item 6-487 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "north-sweden-6000",
+    "properties": {
+      "NAME": "Late Mesolithic of northern Sweden",
+      "NOTE": "north-sweden-6000",
+      "SOURCES": "Westerlund M. 2021. Mesolitiska lokaler i Norrbottens län. Umeå universitet — https://umu.diva-portal.org/smash/get/diva2%3A1563438/FULLTEXT01.pdf | Ekholm T. 2015. A cross-check of radiocarbon dates from Stone Age sites in Northern Sweden. Fornvännen 110(4): 227–240 — https://raa.diva-portal.org/smash/get/diva2%3A1227142/FULLTEXT01.pdf | Olofsson A. 2002. Microblade Technology in Northern Sweden. Current Swedish Archaeology 10: 73–94 — https://publicera.kb.se/csa/article/download/874/835/883"
+    }
+  },
+  {
+    "id": "m6-east-middle-sweden",
+    "why": "Map 6000*, item 6-490 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "east-middle-sweden-6000",
+    "properties": {
+      "NAME": "Late Mesolithic of eastern Middle Sweden (quartz)",
+      "NOTE": "east-middle-sweden-6000",
+      "SOURCES": "Molin F., Wikell R. 2008. Microblade Technology in Quartz during the Mesolithic in Eastern Middle Sweden. Current Swedish Archaeology 15–16: 137–156 — https://publicera.kb.se/csa/article/download/685/652 | Отчёт о раскопках Silverberg (Эскильстуна) — https://pub.raa.se/dokumentation/ae36745b-7581-46a7-b16f-973c001718da/original | Molin F. 2006. Trädgårdstorp. UV Öst, rapport 2006:53 — https://doi.org/10.57804/9e8v-1b97"
+    }
+  },
+  {
+    "id": "m8-torne",
+    "why": "Map 8000, item 3-375 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "torne-8000",
+    "properties": {
+      "NAME": "Early Mesolithic of the Torne valley (Kangos, Aareavaara)",
+      "NOTE": "torne-8000",
+      "SOURCES": "Ekholm T. 2015. A cross-check of radiocarbon dates from Stone Age sites in Northern Sweden. Fornvännen 110(4): 227–240 — https://raa.diva-portal.org/smash/get/diva2%3A1227142/FULLTEXT01.pdf | Westerlund M. 2021. Mesolitiska lokaler i Norrbottens län. Umeå universitet — https://umu.diva-portal.org/smash/get/diva2%3A1563438/FULLTEXT01.pdf"
+    }
+  },
+  {
+    "id": "m8-inari",
+    "why": "Map 8000, item 3-377 (a). Applied 26.12.2026 (stage 98).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "inari-8000",
+    "properties": {
+      "NAME": "Early Mesolithic of Finnish Lapland (Inari)",
+      "NOTE": "inari-8000",
+      "SOURCES": "Kankaanpää J., Rankama T. 2011. Early Mesolithic pioneers in northern Finnish Lapland — https://www.academia.edu/75430932/Early_mesolithic_pioneers_in_northern_finnish_lapland"
     }
   }
 ]

@@ -17,10 +17,11 @@ export function part(p){ const c=country(p), [lon,lat]=p;
   if (c==='Egypt') return lon>32.3 && lat>27.7 ? 'Азия' : 'Африка';
   // 11.12 (chat 3): the Arabian peninsula is Asia whatever the box rule below says (Jubbah, Jebel Oraf were 'Africa')
   if (['Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Bahrain','Kuwait','Jordan','Israel','Palestine'].includes(c)) return 'Азия';
+  // 25.12 (С-44): Turkey before the box rule too (Öküzini, Karain were 'Africa'); Thrace line = sub-eu.mjs, the Troad is Asia
+  if (c==='Turkey') return (lat>40.9 && lon<29.1) || (lat>40.05 && lon<27.4 && lat>40.02+(lon-26.15)*0.62) ? 'Европа' : 'Азия';
   if (lat<37.5 && lon<52 && !(lon>32 && lat>29.5) && !(lon>34 && lat>12 && lon>43)) return 'Африка';
   if (lon< 40 && lat>35.5 && !['Turkey','Cyprus','N. Cyprus','Syria','Lebanon','Israel','Iraq','Iran'].includes(c)) return 'Европа';
   if (c==='Ukraine'||c==='Moldova'||c==='Belarus') return 'Европа';
-  if (c==='Turkey' && ((lon<29.1 && lat>40.9) || lon<26.2)) return 'Европа';
   if (!c && lat>42 && lon>130) return 'Россия и Кавказ';
   if (!c && ((lon>=116.5 && lat<=20.5 && lat>=-12) || (lon>=105 && lat<=-1))) return 'Австралия и Океания';
   return 'Азия'; }
