@@ -1,47 +1,47 @@
 ﻿Единица	Название NE	Образование	Территория разбора	Отметка	Примечание
 AFG	Afghanistan	afghanistan	Афганистан		
 GEA	Ajaria	georgia	Грузия	на проверку	тип NE: Geo unit; страна NE: Georgia
-WSB	Akrotiri Sovereign Base Area	akrotiri	Акротири		
-ALD	Aland	aland-islands	Аландские острова		
+WSB	Akrotiri Sovereign Base Area	akrotiri	Акротири		[2010-7] Проверить назад — 1960. Независимость Кипра, сохранение британских баз. Сверить оба участка.
+ALD	Aland	aland-islands	Аландские острова		[2010-10] Проверить назад — 1993. Вступление в силу новой редакции закона об автономии Аландов.
 ALB	Albania	albania	Албания		
 DZA	Algeria	algeria	Алжир		
-ASM	American Samoa	american-samoa	Американское Самоа		
+ASM	American Samoa	american-samoa	Американское Самоа		[2010-34] Проверить назад — 1967. Пересмотр конституции Американского Самоа, отдельно проверить контроль въезда.
 AND	Andorra	andorra	Андорра		
 AGO	Angola	angola	Ангола		
-AIA	Anguilla	anguilla	Ангилья		
+AIA	Anguilla	anguilla	Ангилья		[2010-37] Проверить назад — 2016. Вмешательство Лондона в бюджет Ангильи, сравнить с 2010.
 ATA	Antarctica	none	Антарктида	на проверку	тип NE: Indeterminate; страна NE: Antarctica
 ACA	Antigua	antigua-and-barbuda	Антигуа и Барбуда	на проверку	тип NE: Geo unit; страна NE: Antigua and Barbuda
 ARG	Argentina	argentina	Аргентина		
 ARM	Armenia	armenia	Армения		
-ABW	Aruba	aruba	Аруба		
-ATC	Ashmore and Cartier Islands	ashmore-and-cartier-islands	Острова Ашмор и Картье		
+ABW	Aruba	aruba	Аруба		[2010-6] Проверить назад — 2014. Вмешательство Королевства в бюджет Арубы, проверить пределы полномочий.
+ATC	Ashmore and Cartier Islands	ashmore-and-cartier-islands	Острова Ашмор и Картье		[2010-14] Проверить назад — 1933. Акт о принятии Ашмора и Картье, уточнить дату передачи управления.
 AUS	Australia	australia	Австралия		
 AUT	Austria	austria	Австрия		
 AZE	Azerbaijan	azerbaijan	Азербайджан		
 PAZ	Azores	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
 BHR	Bahrain	bahrain	Бахрейн		
-BJN	Bajo Nuevo Bank (Petrel Is.)	bajo-nuevo-bank-petrel-islands	Бахо-Нуэво	на проверку	тип NE: Indeterminate; страна NE: Bajo Nuevo Bank (Petrel Is.)
+BJN	Bajo Nuevo Bank (Petrel Is.)	bajo-nuevo-bank-petrel-islands	Бахо-Нуэво	на проверку	тип NE: Indeterminate; страна NE: Bajo Nuevo Bank (Petrel Is.) | [2010-26] Проверить назад — 2012. Решение Международного суда 19 ноября. Установить фактическое управление отдельно, названия NE перепутаны.
 FQI	Baker Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
 BGD	Bangladesh	bangladesh	Бангладеш		
 BRB	Barbados	barbados	Барбадос		
 ACB	Barbuda	antigua-and-barbuda	Антигуа и Барбуда	на проверку	тип NE: Geo unit; страна NE: Antigua and Barbuda
-KAB	Baykonur Cosmodrome	baikonur-cosmodrome	Байконур	на проверку	тип NE: Lease; страна NE: Baykonur Cosmodrome
+KAB	Baykonur Cosmodrome	baikonur-cosmodrome	Байконур	на проверку	тип NE: Lease; страна NE: Baykonur Cosmodrome | [2010-18] Проверить назад — 2026. Сообщения о возврате земель не подтверждены. Сверить четыре участка по протоколу, вступившему в силу в 2020.
 BLR	Belarus	belarus	Белоруссия		
 BLZ	Belize	belize	Белиз		
 BEN	Benin	benin	Бенин		
-BMU	Bermuda	bermuda	Бермудские Острова		
+BMU	Bermuda	bermuda	Бермудские Острова		[2010-20] Проверить назад — 2022. Вето губернатора Бермуд, проверить пределы вмешательства.
 BTN	Bhutan	bhutan	Бутан		
-BRT	Bir Tawil	bir-tawil	Бир-Тавиль	на проверку	тип NE: Indeterminate; страна NE: Bir Tawil
+BRT	Bir Tawil	bir-tawil	Бир-Тавиль	на проверку	тип NE: Indeterminate; страна NE: Bir Tawil | [2010-29] Проверить назад — 1902. Административная линия Египта и Судана, проверить фактическое управление Бир-Тавилем.
 BOL	Bolivia	bolivia	Боливия		
 BHF	Bosnia and Herzegovina	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
 BWA	Botswana	botswana	Ботсвана		
 PNB	Bougainville	papua-new-guinea	Папуа — Новая Гвинея	на проверку	тип NE: Geo unit; страна NE: Papua New Guinea
-BVT	Bouvet Island	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+BVT	Bouvet Island	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway | [2010-11] Проверить назад — 1930. Закон о зависимых территориях Норвегии, проверить режим Буве.
 BRA	Brazil	brazil	Бразилия		
-BRI	Brazilian Island	brazilian-island	остров Бразилера	на проверку	тип NE: Indeterminate; страна NE: Brazilian Island
+BRI	Brazilian Island	brazilian-island	остров Бразилера	на проверку	тип NE: Indeterminate; страна NE: Brazilian Island | [2010-29] Проверить назад — после 1940. Оговорка Уругвая о границе у Бразилеры, уточнить дату и управление Бразилии. См. 53.
 BHB	Brcko District	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
-IOT	British Indian Ocean Territory	british-indian-ocean-territory	Британская территория в Индийском океане	на проверку	тип NE: Disputed; страна NE: British Indian Ocean Territory
-VGB	British Virgin Islands	british-virgin-islands	Британские Виргинские острова		
+IOT	British Indian Ocean Territory	british-indian-ocean-territory	Британская территория в Индийском океане	на проверку	тип NE: Disputed; страна NE: British Indian Ocean Territory | [2010-19] Проверить назад — 2025. Подписание договора по Чагосу. Проверить передачу управления на 31.12.2026, включая Диего-Гарсия.
+VGB	British Virgin Islands	british-virgin-islands	Британские Виргинские острова		[2010-38а] Проверить назад — 2026. Отмена механизма прямого правления, подготовленного в 2022. Не считать введённым.
 BRN	Brunei	brunei-darussalam	Бруней		
 BCR	Brussels Capital Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
 BGR	Bulgaria	bulgaria	Болгария		
@@ -50,73 +50,73 @@ BDI	Burundi	burundi	Бурунди
 CPV	Cabo Verde	republic-of-cabo-verde	Кабо-Верде		
 KHM	Cambodia	cambodia	Камбоджа		
 CMR	Cameroon	cameroon	Камерун		
-CAN	Canada	canada	Канада		
-NLY	Caribbean Netherlands	netherlands	Нидерланды	на проверку	тип NE: Geo unit; страна NE: Netherlands
-CYM	Cayman Islands	cayman-islands	острова Кайман		
+CAN	Canada	canada	Канада		[2010-40] Проверить назад — 2022. Договор о разделе Ханса, сверить последнюю ноту и передачу на 31.12.2026. Восточная часть затрагивает GRL.
+NLY	Caribbean Netherlands	netherlands	Нидерланды	на проверку	тип NE: Geo unit; страна NE: Netherlands | [2010-12] Проверить назад — 2010. Роспуск Антил 10 октября, проверить управление Бонэйром, Сабой и Синт-Эстатиусом.
+CYM	Cayman Islands	cayman-islands	острова Кайман		[2010-38б] Проверить назад — 2020. Конституционная реформа Кайманов, проверить прежнее право отменять законы.
 CAF	Central African Republic	central-african-republic	Центральноафриканская Республика		
 TCD	Chad	chad	Чад		
 CHL	Chile	chile	Чили		
 CHN	China	china	Китайская Народная Республика		
-CXR	Christmas Island	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories
-CLP	Clipperton Island	clipperton-island	Клиппертон		
-CCK	Cocos (Keeling) Islands	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories
+CXR	Christmas Island	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories | [2010-9] Проверить назад — 1992. Реформа права австралийских территорий, проверить применение федеральных законов.
+CLP	Clipperton Island	clipperton-island	Клиппертон		[2010-15] Проверить назад — 2007. Установление особого порядка управления Клиппертоном, сравнить действие законов.
+CCK	Cocos (Keeling) Islands	indian-ocean-territories	Австралийские территории в Индийском океане	на проверку	тип NE: Geo unit; страна NE: Indian Ocean Territories | [2010-9] Проверить назад — 1992. Реформа права австралийских территорий, проверить применение федеральных законов.
 COL	Colombia	colombia	Колумбия		
 COM	Comoros	comoros	Коморы		
-COK	Cook Islands	cook-islands	Острова Кука		
-CSI	Coral Sea Islands	coral-sea-islands	Территория островов Кораллового моря		
+COK	Cook Islands	cook-islands	Острова Кука		[2010-1] Проверить назад — 1965. Самоуправление в свободной ассоциации, проверить передачу внутренних полномочий.
+CSI	Coral Sea Islands	coral-sea-islands	Территория островов Кораллового моря		[2010-14] Проверить назад — 1969. Создание территории островов Кораллового моря, сверить последующие изменения состава.
 CRI	Costa Rica	costa-rica	Коста-Рика		
 HRV	Croatia	croatia	Хорватия		
 CUB	Cuba	cuba	Куба		
-CUW	Curaçao	curacao	Кюрасао		
-CYP	Cyprus	cyprus	Кипр		
-CNM	Cyprus No Mans Area	cyprus-u-n-buffer-zone	Зелёная линия	на проверку	тип NE: Indeterminate; страна NE: Cyprus No Mans Area
+CUW	Curaçao	curacao	Кюрасао		[2010-6] Проверить назад — 2017. Вмешательство Королевства для проведения выборов, далее роспуск Антил в 2010.
+CYP	Cyprus	cyprus	Кипр		[2010-31] Проверить назад — 2025. Смена руководства Северного Кипра на выборах, проверить самостоятельность. Далее раздел острова и буферная зона.
+CNM	Cyprus No Mans Area	cyprus-u-n-buffer-zone	Зелёная линия	на проверку	тип NE: Indeterminate; страна NE: Cyprus No Mans Area | [2010-29] Проверить назад — 1974. Прекращение огня, проверить гражданское управление по участкам буферной зоны.
 CZE	Czechia	czech-republic	Чехия		
 COD	Democratic Republic of the Congo	democratic-republic-of-the-congo	Демократическая Республика Конго		
 DNK	Denmark	denmark	Дания		
-ESB	Dhekelia Sovereign Base Area	dhekelia	Декелия		
+ESB	Dhekelia Sovereign Base Area	dhekelia	Декелия		[2010-7] Проверить назад — 1960. Независимость Кипра, сохранение британских баз. Сверить оба участка.
 DJI	Djibouti	djibouti	Джибути		
 DMA	Dominica	dominica	Доминика		
 DOM	Dominican Republic	dominican-republic	Доминиканская Республика		
 TLS	East Timor	timor-leste	Восточный Тимор		
 ECU	Ecuador	ecuador	Эквадор		
-EGY	Egypt	egypt	Египет		
+EGY	Egypt	egypt	Египет		[2010-30] Проверить назад — 1995. Обострение спора о Халаибе, уточнить этапы установления полного контроля Египта.
 SLV	El Salvador	el-salvador	Сальвадор		
 ENG	England	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
 GNQ	Equatorial Guinea	equatorial-guinea	Экваториальная Гвинея		
 ERI	Eritrea	eritrea	Эритрея		
 EST	Estonia	estonia	Эстония		
 ETH	Ethiopia	ethiopia	Эфиопия		
-FLK	Falkland Islands	falkland-islands-malvinas	Фолклендские острова	на проверку	тип NE: Disputed; страна NE: Falkland Islands
-FRO	Faroe Islands	faeroe-islands	Фарерские острова		
+FLK	Falkland Islands	falkland-islands-malvinas	Фолклендские острова	на проверку	тип NE: Disputed; страна NE: Falkland Islands | [2010-37] Проверить назад — 2008. Конституционный акт Фолклендов, уточнить начало действия и право губернатора вводить законы.
+FRO	Faroe Islands	faeroe-islands	Фарерские острова		[2010-5] Проверить назад — 2005. Закон о принятии полномочий Фарерами, проверить прежний порядок согласования.
 FSM	Federated States of Micronesia	federated-states-of-micronesia	Микронезия		
 FJI	Fiji	fiji	Фиджи		
 FIN	Finland	finland	Финляндия		
 BFR	Flemish Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
 FXX	France	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
-GUF	French Guiana	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
-PYF	French Polynesia	french-polynesia	Французская Полинезия		
-ATF	French Southern and Antarctic Lands	french-southern-and-antarctic-lands	Французские Южные и Антарктические территории		
+GUF	French Guiana	france	Франция	на проверку	тип NE: Geo unit; страна NE: France | [2010-13] Проверить назад — 2015–2016. Единые территориальные коллективы, проверить действие общих законов.
+PYF	French Polynesia	french-polynesia	Французская Полинезия		[2010-23] Проверить назад — 2004. Новый статут автономии Французской Полинезии, проверить прежний режим.
+ATF	French Southern and Antarctic Lands	french-southern-and-antarctic-lands	Французские Южные и Антарктические территории		[2010-23] Проверить назад — 2007. Присоединение Рассеянных островов к Французским Южным и Антарктическим территориям, проверить каждый участок.
 GAB	Gabon	gabon	Габон		
 GMB	Gambia	the-gambia	Гамбия		
 GAZ	Gaza	palestine	Палестина	на проверку	тип NE: Geo unit; страна NE: Palestine
-GEG	Georgia	georgia	Грузия	на проверку	тип NE: Geo unit; страна NE: Georgia
+GEG	Georgia	georgia	Грузия	на проверку	тип NE: Geo unit; страна NE: Georgia | [2010-32] Проверить назад — 2024. Абхазия отклонила инвестиционное соглашение. Южная Осетия — 2022, приостановка референдума. Проверить власть и границы раздельно.
 DEU	Germany	germany	Германия		
 GHA	Ghana	ghana	Гана		
-GIB	Gibraltar	gibraltar	Гибралтар	на проверку	тип NE: Disputed; страна NE: Gibraltar
+GIB	Gibraltar	gibraltar	Гибралтар	на проверку	тип NE: Disputed; страна NE: Gibraltar | [2010-20] Проверить назад — 2006. Конституция Гибралтара, уточнить вступление в силу и роль губернатора.
 GRC	Greece	greece	Греция		
-GRL	Greenland	greenland	Гренландия		
+GRL	Greenland	greenland	Гренландия		[2010-17] Проверить назад — 2009. Расширение самоуправления Гренландии, проверить сохранённые полномочия Дании.
 GRD	Grenada	grenada	Гренада		
-GLP	Guadeloupe	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
-GUM	Guam	guam	Гуам		
+GLP	Guadeloupe	france	Франция	на проверку	тип NE: Geo unit; страна NE: France | [2010-13] Проверить назад — 1946. Переход к статусу департаментов, уточнить этапы распространения законов.
+GUM	Guam	guam	Гуам		[2010-33] Проверить назад — 1950. Органический закон Гуама, сравнить с военным управлением.
 GTM	Guatemala	guatemala	Гватемала		
-GGY	Guernsey	guernsey	Гернси		
+GGY	Guernsey	guernsey	Гернси		[2010-4] Проверить назад — 2016. Реорганизация комитетов Гернси, проверить фактическую роль Короны.
 GIN	Guinea	guinea	Гвинея		
 GNB	Guinea-Bissau	guinea-bissau	Гвинея-Бисау		
 GUY	Guyana	guyana	Гайана		
 HTI	Haiti	haiti	Республика Гаити		
-HMD	Heard Island and McDonald Islands	heard-i-and-mcdonald-islands	Остров Херд и острова Макдональд		
+HMD	Heard Island and McDonald Islands	heard-i-and-mcdonald-islands	Остров Херд и острова Макдональд		[2010-14] Проверить назад — 1953. Закон о территории Херд и Макдональд, отличать от начала управления.
 HND	Honduras	honduras	Гондурас		
-HKG	Hong Kong S.A.R.	hong-kong	Гонконг		
+HKG	Hong Kong S.A.R.	hong-kong	Гонконг		[2010-22] Проверить назад — 2021. Избирательная реформа Гонконга, проверить влияние центра.
 HQI	Howland Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
 HUN	Hungary	hungary	Венгрия		
 ISL	Iceland	iceland	Исландия		
@@ -126,19 +126,19 @@ IRN	Iran	iran	Иран
 IRR	Iraq	iraq	Ирак	на проверку	тип NE: Geo unit; страна NE: Iraq
 IRK	Iraqi Kurdistan	iraq	Ирак	на проверку	тип NE: Geo unit; страна NE: Iraq
 IRL	Ireland	ireland	Ирландия		
-IMN	Isle of Man	isle-of-man	остров Мэн		
+IMN	Isle of Man	isle-of-man	остров Мэн		[2010-4] Проверить назад — 1990. Закон о Совете министров Мэна, сравнить полномочия губернатора.
 ISR	Israel	israel	Израиль	на проверку	тип NE: Disputed; страна NE: Israel
 ITA	Italy	italy	Италия		
 CIV	Ivory Coast	cote-d-ivoire	Кот-д’Ивуар		
 JAM	Jamaica	jamaica	Ямайка		
-NJM	Jan Mayen	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+NJM	Jan Mayen	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway | [2010-21] Проверить назад — 1930. Закон о Ян-Майене, сравнить правовой режим острова.
 JPN	Japan	japan	Япония		
 DQI	Jarvis Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
-JEY	Jersey	jersey	Джерси		
+JEY	Jersey	jersey	Джерси		[2010-4] Проверить назад — 2005. Введение министерской системы, проверить прежний порядок формирования власти.
 JQI	Johnston Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
 JOR	Jordan	jordan	Иордания		
 KAZ	Kazakhstan	kazakhstan	Казахстан		
-KEN	Kenya	kenya	Кения		
+KEN	Kenya	kenya	Кения		[2010-58] Проверить назад — 1950. Суданская патрульная линия Илеми, проверить управление севером и Кибишем, далее линии 1947 и 1938.
 KQI	Kingman Reef	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
 KIR	Kiribati	kiribati	Кирибати		
 KNZ	Korean Demilitarized Zone (north)	dem-rep-korea	КНДР	на проверку	тип NE: Overlay; страна NE: North Korea
@@ -155,7 +155,7 @@ LBY	Libya	libya	Ливия
 LIE	Liechtenstein	liechtenstein	Лихтенштейн		
 LTU	Lithuania	lithuania	Литва		
 LUX	Luxembourg	luxembourg	Люксембург		
-MAC	Macao S.A.R	macao	Макао		
+MAC	Macao S.A.R	macao	Макао		[2010-22] Проверить назад — 2012. Изменение избирательных процедур Макао, сравнить полномочия центра.
 MDG	Madagascar	madagascar	Мадагаскар		
 PMD	Madeira	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
 MWI	Malawi	malawi	Малави		
@@ -164,37 +164,37 @@ MDV	Maldives	maldives	Мальдивы
 MLI	Mali	mali	Мали		
 MLT	Malta	malta	Мальта		
 MHL	Marshall Islands	marshall-islands	Маршалловы Острова		
-MTQ	Martinique	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+MTQ	Martinique	france	Франция	на проверку	тип NE: Geo unit; страна NE: France | [2010-13] Проверить назад — 2015–2016. Единые территориальные коллективы, проверить действие общих законов.
 MRT	Mauritania	mauritania	Мавритания		
 MUS	Mauritius	mauritius	Маврикий		
-MYT	Mayotte	france	Франция	на проверку	тип NE: Disputed; страна NE: France
+MYT	Mayotte	france	Франция	на проверку	тип NE: Disputed; страна NE: France | [2010-13] Проверить назад — 2011. Статус департамента Майотты, проверить основания отдельной карточки до реформы.
 MEX	Mexico	mexico	Мексика		
 MQI	Midway Islands	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
-MDA	Moldova	moldova	Молдавия		
+MDA	Moldova	moldova	Молдавия		[2010-32] Проверить назад — 1992. Война в Приднестровье, сверить прекращение боёв и управление в зоне безопасности.
 MCO	Monaco	monaco	Монако		
 MNG	Mongolia	mongolia	Монголия		
 MNE	Montenegro	montenegro	Черногория		
-MSR	Montserrat	montserrat	Монтсеррат		
+MSR	Montserrat	montserrat	Монтсеррат		[2010-38в] Проверить назад — 2010. Конституционный акт Монтсеррата, уточнить вступление в силу и порядок назначения министров.
 MAR	Morocco	morocco	Марокко		
 MOZ	Mozambique	mozambique	Мозамбик		
 MMR	Myanmar	myanmar	Мьянма		
 NAM	Namibia	namibia	Намибия		
 NRU	Nauru	nauru	Науру		
-BQI	Navassa Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+BQI	Navassa Island	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands | [2010-36] Проверить назад — 1999. Создание заповедника Навасса, установить предшествующее управление и спор с Гаити.
 NPL	Nepal	nepal	Непал		
 NLX	Netherlands	netherlands	Нидерланды	на проверку	тип NE: Geo core; страна NE: Netherlands
-NCL	New Caledonia	new-caledonia	Новая Каледония		
+NCL	New Caledonia	new-caledonia	Новая Каледония		[2010-23] Проверить назад — 1999. Органический закон о Новой Каледонии, проверить этапы передачи полномочий.
 NZL	New Zealand	new-zealand	Новая Зеландия		
 NIC	Nicaragua	nicaragua	Никарагуа		
 NER	Niger	niger	Нигер		
 NGA	Nigeria	nigeria	Нигерия		
-NIU	Niue	niue	Ниуэ		
-NFK	Norfolk Island	norfolk-island	Норфолк		
+NIU	Niue	niue	Ниуэ		[2010-2] Проверить назад — 1974. Самоуправление, проверить согласие Ассамблеи на законы Новой Зеландии.
+NFK	Norfolk Island	norfolk-island	Норфолк		[2010-14] Проверить назад — 2016. Распространение законов Австралии, отдельно утрата самоуправления в 2015.
 PRK	North Korea	dem-rep-korea	КНДР		
 MKD	North Macedonia	north-macedonia	Северная Македония		
-CYN	Northern Cyprus	northern-cyprus	Турецкая Республика Северного Кипра		
+CYN	Northern Cyprus	northern-cyprus	Турецкая Республика Северного Кипра		[2010-31] Проверить назад — 2025. Смена руководства Северного Кипра на выборах, проверить самостоятельность. Далее раздел острова и буферная зона.
 NIR	Northern Ireland	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
-MNP	Northern Mariana Islands	northern-mariana-islands	Северные Марианские острова		
+MNP	Northern Mariana Islands	northern-mariana-islands	Северные Марианские острова		[2010-34] Проверить назад — 1976. Одобрение соглашения с США, проверить поэтапное вступление в силу и § 502.
 NOW	Norway	norway	Норвегия	на проверку	тип NE: Country; страна NE: Norway
 OMN	Oman	oman	Оман		
 PAK	Pakistan	pakistan	Пакистан		
@@ -206,54 +206,54 @@ PFA	Paracel Islands	china	Китайская Народная Республик
 PRY	Paraguay	paraguay	Парагвай		
 PER	Peru	peru	Перу		
 PHL	Philippines	philippines	Филиппины		
-PCN	Pitcairn Islands	pitcairn-islands	Острова Питкэрн		
+PCN	Pitcairn Islands	pitcairn-islands	Острова Питкэрн		[2010-16] Проверить назад — 2010. Конституционный акт Питкэрна, проверить полномочия губернатора до него.
 POL	Poland	poland	Польша		
 PRX	Portugal	portugal	Португалия	на проверку	тип NE: Geo unit; страна NE: Portugal
-PRI	Puerto Rico	puerto-rico	Пуэрто-Рико		
-SOP	Puntland	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia
+PRI	Puerto Rico	puerto-rico	Пуэрто-Рико		[2010-35] Проверить назад — 2016. PROMESA, установить начало фактического бюджетного надзора. При прекращении пересмотреть карточку.
+SOP	Puntland	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia | [2010-43] Проверить назад — 1998. Создание Пунтленда, проверить управление SSDF. Границы отдельно — Бокаме и Шахда с 2025, раздел Галькайо.
 QAT	Qatar	qatar	Катар		
 BIS	Republic Srpska	bosnia-and-herzegovina	Босния и Герцеговина	на проверку	тип NE: Geo unit; страна NE: Bosnia and Herzegovina
 COG	Republic of the Congo	republic-of-the-congo	Республика Конго		
-REU	Reunion	france	Франция	на проверку	тип NE: Geo unit; страна NE: France
+REU	Reunion	france	Франция	на проверку	тип NE: Geo unit; страна NE: France | [2010-13] Проверить назад — 1946. Переход к статусу департаментов, уточнить этапы распространения законов.
 ROU	Romania	romania	Румыния		
 RUS	Russia	russian-federation	Россия		
 RWA	Rwanda	rwanda	Руанда		
-BLM	Saint Barthelemy	saint-barthelemy	Сен-Бартелеми		
-SHN	Saint Helena	saint-helena	Остров Святой Елены		
+BLM	Saint Barthelemy	saint-barthelemy	Сен-Бартелеми		[2010-24] Проверить назад — 2007. Реформа статутов заморских территорий Франции, сверить прежний режим каждой.
+SHN	Saint Helena	saint-helena	Остров Святой Елены		[2010-39] Проверить назад — 2021. Святая Елена — министерская реформа, 25 октября избран главный министр. Вознесение и Тристан-да-Кунья — 2009, новая конституция трёх территорий.
 KNA	Saint Kitts and Nevis	saint-kitts-and-nevis	Сент-Китс и Невис		
 LCA	Saint Lucia	saint-lucia	Сент-Люсия		
-MAF	Saint Martin	saint-martin	Сен-Мартен		
-SPM	Saint Pierre and Miquelon	saint-pierre-and-miquelon	Сен-Пьер и Микелон		
+MAF	Saint Martin	saint-martin	Сен-Мартен		[2010-24] Проверить назад — 2007. Реформа статутов заморских территорий Франции, сверить прежний режим каждой.
+SPM	Saint Pierre and Miquelon	saint-pierre-and-miquelon	Сен-Пьер и Микелон		[2010-24] Проверить назад — 2007. Реформа статутов заморских территорий Франции, сверить прежний режим каждой.
 VCT	Saint Vincent and the Grenadines	saint-vincent-and-the-grenadines	Сент-Винсент и Гренадины		
 WSM	Samoa	samoa	Самоа		
 SMR	San Marino	san-marino	Сан-Марино		
 SAU	Saudi Arabia	saudi-arabia	Саудовская Аравия		
-SCR	Scarborough Reef	scarborough-reef	Скарборо-Шол	на проверку	тип NE: Indeterminate; страна NE: Scarborough Reef
+SCR	Scarborough Reef	scarborough-reef	Скарборо-Шол	на проверку	тип NE: Indeterminate; страна NE: Scarborough Reef | [2010-27] Проверить назад — 2012. Постоянное присутствие береговой охраны КНР, проверить смену держателя.
 SCT	Scotland	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
 SEN	Senegal	senegal	Сенегал		
 SRS	Serbia	serbia	Сербия	на проверку	тип NE: Geo unit; страна NE: Republic of Serbia
-SER	Serranilla Bank	serranilla-bank	Серранилья-Банк	на проверку	тип NE: Indeterminate; страна NE: Serranilla Bank
+SER	Serranilla Bank	serranilla-bank	Серранилья-Банк	на проверку	тип NE: Indeterminate; страна NE: Serranilla Bank | [2010-26] Проверить назад — 2012. Решение Международного суда 19 ноября. Установить фактическое управление отдельно, названия NE перепутаны.
 SYC	Seychelles	seychelles	Сейшельские Острова		
-KAS	Siachen Glacier	siachen-glacier	Сиачен	на проверку	тип NE: Indeterminate; страна NE: Siachen Glacier
+KAS	Siachen Glacier	siachen-glacier	Сиачен	на проверку	тип NE: Indeterminate; страна NE: Siachen Glacier | [2010-29] Проверить назад — 1984. Начало боёв за Сиачен, сверить позиции у Салторо и правило 8. См. 51.
 SLE	Sierra Leone	sierra-leone	Сьерра-Леоне		
 SGP	Singapore	singapore	Сингапур		
-SXM	Sint Maarten	sint-maarten	Синт-Мартен		
+SXM	Sint Maarten	sint-maarten	Синт-Мартен		[2010-6] Проверить назад — 2014. Задержка назначения министров, далее роспуск Антил в 2010.
 SVK	Slovakia	slovakia	Словакия		
 SVN	Slovenia	slovenia	Словения		
 SLB	Solomon Islands	solomon-islands	Соломоновы Острова		
-SOX	Somalia	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia
-SOL	Somaliland	somaliland	Сомалиленд		
+SOX	Somalia	somalia	Сомали	на проверку	тип NE: Geo unit; страна NE: Somalia | [2010-43] Проверить назад — 2024. Пунтленд отозвал признание федеральных институтов, проверить фактические полномочия центра. См. SOP и SOL.
+SOL	Somaliland	somaliland	Сомалиленд		[2010-43] Проверить назад — 2023. Восстание и создание ССК-Хатумо. Заморожено на время войны — Сомалиленд и ССК-Хатумо, только спорные участки Соля, Айна и Санаага. До восстания, ориентир 30.11.2022, уточнить декабрь. Проверять ежегодно все три фронта. Сомалиленд — 1991, провозглашение 18 мая.
 ZAF	South Africa	south-africa	ЮАР		
-SGS	South Georgia and the Islands	south-georgia-and-the-islands	Южная Георгия и Южные Сандвичевы острова		
+SGS	South Georgia and the Islands	south-georgia-and-the-islands	Южная Георгия и Южные Сандвичевы острова		[2010-25] Проверить назад — 1985. Отделение от управления Фолклендами, проверить прежнюю карточку.
 KOR	South Korea	republic-of-korea	Республика Корея		
-SDS	South Sudan	south-sudan	Южный Судан		
-SPI	Southern Patagonian Ice Field	southern-patagonian-ice-field	Южное Патагонское ледниковое плато	на проверку	тип NE: Indeterminate; страна NE: Southern Patagonian Ice Field
+SDS	South Sudan	south-sudan	Южный Судан		[2010-42] Проверить назад — 2023. Назначение администратора Абьея Джубой. Дифра — 2020, оформление администрации. Уточнить начало фактического раздела, далее независимость 09.07.2011.
+SPI	Southern Patagonian Ice Field	southern-patagonian-ice-field	Южное Патагонское ледниковое плато	на проверку	тип NE: Indeterminate; страна NE: Southern Patagonian Ice Field | [2010-29] Проверить назад — 1998. Соглашение о разграничении в Патагонии, проверить недемаркированный участок. См. 54.
 ESP	Spain	spain	Испания		
-PGA	Spratly Islands	spratly-islands	Уэйк	на проверку	тип NE: Indeterminate; страна NE: Spratly Islands
+PGA	Spratly Islands	spratly-islands	Уэйк	на проверку	тип NE: Indeterminate; страна NE: Spratly Islands | [2010-28, 2010-57] Проверить назад — 2026–2010. Намыв и появление суши по каждому держателю отдельно. Лансдаун занят в 1988, дату намыва уточнить.
 LKA	Sri Lanka	sri-lanka	Шри-Ланка		
-SDN	Sudan	sudan	Судан		
+SDN	Sudan	sudan	Судан		[2010-42] Проверить назад — 2025. Занятие Хеглига силами RSF и соглашение об охране. Заморожено на время войны — участки войны армии Судана с RSF с 15.04.2023, сохранять довоенную принадлежность, включая Хеглиг. Проверять ежегодно.
 SUR	Suriname	suriname	Суринам		
-NSV	Svalbard	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway
+NSV	Svalbard	norway	Норвегия	на проверку	тип NE: Dependency; страна NE: Norway | [2010-21] Проверить назад — 1925. Закон о Шпицбергене, проверить применение норвежских норм.
 SWE	Sweden	sweden	Швеция		
 CHE	Switzerland	switzerland	Швейцария		
 SYX	Syria	syria	Сирия	на проверку	тип NE: Geo unit; страна NE: Syria
@@ -264,20 +264,20 @@ TZA	Tanzania	tanzania	Танзания
 THA	Thailand	thailand	Таиланд		
 BHS	The Bahamas	bahamas	Багамские Острова		
 TGO	Togo	togo	Того		
-TKL	Tokelau	new-zealand	Новая Зеландия	на проверку	тип NE: Geo unit; страна NE: New Zealand
+TKL	Tokelau	new-zealand	Новая Зеландия	на проверку	тип NE: Geo unit; страна NE: New Zealand | [2010-3] Проверить назад — 2004. Передача полномочий деревенским советам, сравнить надзор администратора.
 TON	Tonga	tonga	Тонга		
 TTO	Trinidad and Tobago	trinidad-and-tobago	Тринидад и Тобаго		
 TUN	Tunisia	tunisia	Тунис		
 TUR	Turkey	turkey	Турция		
 TKM	Turkmenistan	turkmenistan	Туркмения		
-TCA	Turks and Caicos Islands	turks-and-caicos-islands	Тёркс и Кайкос		
+TCA	Turks and Caicos Islands	turks-and-caicos-islands	Тёркс и Кайкос		[2010-37] Проверить назад — 2012. Возврат выборного управления после прямого правления с 2009.
 TUV	Tuvalu	tuvalu	Тувалу		
 SYU	UNDOF	syria	Сирия	на проверку	тип NE: Overlay; страна NE: Syria
-USG	US Naval Base Guantanamo Bay	us-naval-base-guantanamo-bay	Военная база Гуантанамо	на проверку	тип NE: Lease; страна NE: US Naval Base Guantanamo Bay
+USG	US Naval Base Guantanamo Bay	us-naval-base-guantanamo-bay	Военная база Гуантанамо	на проверку	тип NE: Lease; страна NE: US Naval Base Guantanamo Bay | [2010-8] Проверить назад — 1934. Уточнение условий прекращения аренды, далее договоры 1903.
 UGA	Uganda	uganda	Уганда		
 UKR	Ukraine	ukraine	Украина		
 ARE	United Arab Emirates	united-arab-emirates	Объединённые Арабские Эмираты		
-VIR	United States Virgin Islands	united-states-virgin-islands	Американские Виргинские острова		
+VIR	United States Virgin Islands	united-states-virgin-islands	Американские Виргинские острова		[2010-33] Проверить назад — 1954. Пересмотр органического закона Виргинских островов США, проверить полномочия Конгресса.
 USA	United States of America	united-states	США		
 URY	Uruguay	uruguay	Уругвай		
 UZB	Uzbekistan	uzbekistan	Узбекистан		
@@ -286,12 +286,12 @@ VAT	Vatican	vatican	Ватикан
 VEN	Venezuela	venezuela	Венесуэла		
 VNM	Vietnam	vietnam	Вьетнам		
 SRV	Vojvodina	serbia	Сербия	на проверку	тип NE: Geo unit; страна NE: Republic of Serbia
-WQI	Wake Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands
+WQI	Wake Atoll	united-states-minor-outlying-islands	Внешние малые острова США	на проверку	тип NE: Geo unit; страна NE: United States Minor Outlying Islands | [2010-28] Проверить назад — 2021. Резолюция Маршалловых Островов об Уэйке, проверить историю притязаний и управления США.
 WLS	Wales	united-kingdom	Великобритания	на проверку	тип NE: Geo unit; страна NE: United Kingdom
-WLF	Wallis and Futuna	wallis-and-futuna-islands	Уоллис и Футуна		
+WLF	Wallis and Futuna	wallis-and-futuna-islands	Уоллис и Футуна		[2010-23] Проверить назад — 1961. Статут Уоллиса и Футуны, проверить действие французских законов.
 BWR	Walloon Region	belgium	Бельгия	на проверку	тип NE: Geo unit; страна NE: Belgium
 WEB	West Bank	palestine	Палестина	на проверку	тип NE: Geo unit; страна NE: Palestine
-SAH	Western Sahara	western-sahara	Западная Сахара	на проверку	тип NE: Indeterminate; страна NE: Western Sahara
+SAH	Western Sahara	western-sahara	Западная Сахара	на проверку	тип NE: Indeterminate; страна NE: Western Sahara | [2010-41] Проверить назад — 2020. Возобновление боёв 13 ноября, проверить Гергерат и Ла-Гуэру. Заморожено на время войны — Западная Сахара, Марокко и ПОЛИСАРИО, положение на 12.11.2020. Проверять ежегодно.
 YEM	Yemen	yemen	Йемен		
 ZMB	Zambia	zambia	Замбия		
 TZZ	Zanzibar	tanzania	Танзания	на проверку	тип NE: Geo unit; страна NE: United Republic of Tanzania
