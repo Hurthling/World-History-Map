@@ -1,6 +1,6 @@
 # Современная основа — обоснования и источники
 
-Состояние на 25.12.2026. Статусы см. в [очереди](queue-2010.md). «Сейчас» означает черновик реестров. Для более ранних дат начало каждого режима проверять отдельно. Собственный цвет означает самостоятельность по правилам карты, независимо от международного признания.
+Состояние на 26.12.2026. Статусы см. в [очереди](queue-2010.md). «Сейчас» означает черновик реестров. Для более ранних дат начало каждого режима проверять отдельно. Собственный цвет означает самостоятельность по правилам карты, независимо от международного признания.
 
 ## Одобрено, ждёт применения
 
@@ -80,7 +80,7 @@
 
 [Кокосовые острова](https://www.infrastructure.gov.au/territories-regions-cities/territories/indian-ocean-territories/cocos-keeling-islands/governance-administration) · [Остров Рождества](https://www.infrastructure.gov.au/territories-regions-cities/territories/indian-ocean-territories/christmas-island/governance-administration)
 
-## Решения 2010-10–38 и открытый пункт 2010-28
+## Решения 2010-10–38
 
 ### 2010-10. Аландские острова · ALD
 
@@ -234,17 +234,26 @@
 
 ### 2010-28. Спратли и Уэйк · PGA WQI
 
-**Открыто** — WQI — Уэйк. В PGA узнаются Титу, Западный Йорк, Наньшань и Флэт у Филиппин, Иту-Аба у Тайваня и Намьит у Вьетнама. Остальные контуры требуют сверки.
+**Одобрено 28а–д.** Нумерация с единицы в порядке PGA Natural Earth 5.1.2. Три отдельные карточки из-за спора по правилу 9. В карточке каждой части перечислить острова и объяснить спор. Координаты — середины габаритов исходных контуров, градусы северной широты и восточной долготы. Не использовать как точки привязки исправленной суши.
 
-В исходнике все 12 частей PGA лежат в Южно-Китайском море. WQI расположен около 19,29° с. ш., 166,64° в. д. Единого государства Спратли нет. Проверить привязки во всех таблицах. Коды исходной геометрии сохранить.
+| № | Широта, долгота | Решение и источник |
+|---|---|---|
+| 1 | 10,2383 / 115,3670 | Исключить. У [Хоппса](https://cil.nus.edu.sg/wp-content/uploads/2016/06/Hopps-Reef-Final.pdf) на снимках не видно постоянной суши. |
+| 2 | 9,6861 / 114,3762 | Предварительно исключить, **на проверку**. Около 1,07 км² южнее [рифов Юнион](https://cil.nus.edu.sg/wp-content/uploads/2017/08/Union-Reefs-Overall-Final.pdf). До Лансдауна более 10 км. |
+| 3 | 10,0165 / 114,0339 | Исключить. Вероятно, [Малый Дискавери](https://www.durham.ac.uk/media/durham-university/research-/research-centres/ibru-centre-for-borders-research/maps-and-databases/publications-database/Maritime-Briefings-%28Vol.-1-no.-6%29.pdf), обнажается при отливе. |
+| 4 | 10,1813 / 114,3650 | Вьетнам — [Намьит](https://amti.csis.org/namyit-island/). |
+| 5 | 10,3729 / 114,4663 | Вьетнам — [Сэнд-Кей](https://amti.csis.org/sand-cay/). Исправить смещение. |
+| 6 | 10,3732 / 114,3630 | Тайвань — [Иту-Аба (Тайпин)](https://amti.csis.org/itu-aba-island/). Учесть в 50 без дублирования. |
+| 7 | 10,3928 / 114,4549 | Исключить. Второй постоянный остров у Сэнд-Кей не подтверждён. [Банка Тизард](https://cil.nus.edu.sg/wp-content/uploads/2017/08/Tizard-Bank-Overall-Final.pdf) · [Чжунчжоу](https://cil.nus.edu.sg/wp-content/uploads/2017/08/Tizard-Bank-Zhongzhou-Reef-Final.pdf). |
+| 8 | 10,7284 / 115,8234 | Филиппины — [Наньшань](https://amti.csis.org/nanshan-island/). |
+| 9 | 10,8279 / 115,8392 | Филиппины — [Флэт](https://amti.csis.org/flat-island/). |
+| 10 | 11,0456 / 114,2793 | Филиппины — [Титу](https://amti.csis.org/thitu-island/). |
+| 11 | 11,1126 / 115,0154 | Филиппины — [Западный Йорк](https://amti.csis.org/west-york-island/). Смещение около 3,6 км. |
+| 12 | 9,7686 / 114,3614 | Вьетнам — [Лансдаун](https://amti.csis.org/lansdowne-reef/). Занят в 1988 году, дату намыва проверить отдельно. |
 
-[Атлас AMTI](https://amti.csis.org/island-tracker/)
+**Уэйк** (WQI, около 19,29° с. ш., 166,64° в. д.) — отдельная карточка в цвете США. [Управление ВВС США](https://www.fws.gov/locations/wake-atoll-national-wildlife-refuge/about-us) и [притязания Маршалловых Островов](https://rmiparliament.org/cms/library/adopted-resolutions/48-resolutions-by-years-2021.html?download=749%3Anr-no-39-enen-kio-wake-island).
 
-**Нумерация с единицы в порядке PGA исходника 5.1.2.** Предварительные соответствия по положению, требуют сверки с геометрией рифов и данными о контроле на дату карты.
-
-- Филиппины — № 8 [Наньшань](https://amti.csis.org/nanshan-island/), 9 [Флэт](https://amti.csis.org/flat-island/), 10 [Титу](https://amti.csis.org/thitu-island/), 11 [Западный Йорк](https://amti.csis.org/west-york-island/).
-- Тайвань — № 6 [Иту-Аба](https://amti.csis.org/itu-aba-island/). Вьетнам — № 4 [Намьит](https://amti.csis.org/namyit-island/).
-- Проверить гипотезы для № 1 Hopps Reef, № 3 Discovery Small Reef, № 12 [Lansdowne Reef](https://amti.csis.org/lansdowne-reef/). Вблизи № 5 и 7 находится [Sand Cay](https://amti.csis.org/sand-cay/). № 2 не определён. [Старый справочник](https://www.southchinasea.org/category/mpas/page/6/) использовать лишь для поиска названий. Проверить, есть ли суша при приливе. Близость координат сама по себе недостаточна.
+При применении сохранить коды геометрии, убрать фиктивное государство Спратли, развести привязки Уэйка и PGA в `base.tsv`, `polities.tsv`, `states.tsv`, `coverage.tsv`, проверить `spratly-islands` в `colors.json`. Восстановление географии см. 57.
 
 ### 2010-29. Ошибочные государства · BRT CNM SPI KAS BRI
 
@@ -343,3 +352,68 @@
 Премьер опирается на большинство, остальных министров назначают по его рекомендации. Губернатор не издаёт законы самостоятельно, но контролирует полицию, международные финансовые услуги и часть госслужбы. Лондон может отменять законы. Великобритания обеспечивает 62,64% программы капитальных вложений 2026/27. Финансовая зависимость сама по себе не означает контроля. Уверенность средняя.
 
 [Статья 39](https://www.legislation.gov.uk/uksi/2010/2474/pdfs/uksi_20102474_en.pdf#page=20) · [Выборы 2024 года](https://www.gov.ms/2024/10/25/newly-elected-government-sworn-in-on-montserrat/) · [Бюджет](https://www.gov.ms/2026/04/21/montserrats-premier-presents-xcd345-95-million-dollar-budget/)
+
+## Дополнительные разборы современной основы
+
+### 2010-39. Остров Святой Елены, остров Вознесения и Тристан-да-Кунья · SHN
+
+**Одобрено 39а–в.** Три карточки в цвете Великобритании. Общий губернатор, разное внутреннее управление. Британские законы обычно требуют [специального распространения, п. 16.11](https://www.gov.uk/government/publications/guide-to-making-legislation/guide-to-making-legislation-html--2).
+
+- **Святая Елена, № 3.** После реформы 2021 года депутаты выбирают главного министра, он [формирует кабинет](https://www.sainthelena.gov.sh/chief-minister-announces-selection-of-ministers/). Губернатор не принимает законы в обход парламента. По [ст. 43–44, особенно 44(3)](https://www.sainthelena.gov.sh/wp-content/uploads/2021/11/Constitution-Updated-251021.pdf#page=39) вправе давать обязательные указания другим органам по вопросам финансов, полиции, госслужбы и управления правосудием. Первое основание правила 5, уверенность средняя. На практике министры распределяют расходы, финансовые полномочия разграничены неясно. [Проверка 2025 года, пп. 38–42](https://www.sainthelena.gov.sh/documents/CoE-St-Helena-Governance-Review-Final-Report-June-2025-1.pdf#page=15) · [Бюджет 2026/27](https://www.sainthelena.gov.sh/chief-minister-presents-first-budget-of-new-government-to-legislative-council/).
+- **Остров Вознесения, № 4.** [Ст. 151](https://www.legislation.gov.uk/uksi/2009/1751/schedule/paragraph/151) позволяет губернатору после консультации отклонить мнение совета и принять закон. [Протокол по налогам и сборам](https://www.ascension.gov.ac/wp-content/uploads/2025/10/Formal-AI-Council-Minutes-11-September-2025-Final.pdf).
+- **Тристан-да-Кунья, № 2, и Гоф, № 1.** [Ст. 216](https://www.legislation.gov.uk/uksi/2009/1751/schedule/paragraph/216) даёт такое же право. [Администратор](https://www.tristandc.com/administrator.php) назначается губернатором. Восстановить [Инаксессибл и другие острова группы](https://www.tristandc.com/mapgroup.php), включая [Найтингейл](https://www.tristandc.com/nightingale.php).
+
+### 2010-40. Ханс (Тартупалук) · CAN GRL
+
+**Одобрено 40а–г.** До подтверждения раздела — единый спорный контур и карточка без самостоятельного статуса. Принадлежность на проверке. [Канада](https://gazette.gc.ca/rp-pr/p2/2019/2019-05-15/html/si-tr24-eng.html) в 2019 году приостановила распоряжение землями. Исключительное управление не установлено.
+
+В точке Ханса суши нет. GRL № 128 (80,82654° с. ш., 66,33794° з. д., около 1,44 км²) предположительно изображает Ханс (около 1,23 км²) со смещением на 2,2 км к востоку. Проверить по снимку до исправления, не создать дубликат.
+
+[Договор от 14.06.2022, ст. 4–6](https://www.retsinformation.dk/api/pdf/239124) вступает в силу датой последней дипломатической ноты. [Доклад Дании 08.10.2026, п. 3.6](https://www.ft.dk/ripdf/samling/20261/redegoerelse/R2/20261_R2.pdf#page=6) подтверждает ожидание ратификации. Перепроверить на 31 декабря. После реализации провести геодезические отрезки T1–T2–T3 (ITRF2014, эпоха 2010.0), северная широта и западная долгота соответственно.
+
+- T1 — 80°49′17,2″ / 66°27′02,4″
+- T2 — 80°49′33,1″ / 66°27′52,3″
+- T3 — 80°49′54,6″ / 66°27′24,0″
+
+Запад в общем контуре Канады, восток в карточке Гренландии в цвете Дании. Только запись в реестре, без новой карты по площади.
+
+### 2010-41. Западная Сахара · MAR SAH
+
+**Одобрено 41а–е.** Правило 8, положение на 12.11.2020. [Доклад ООН за 2026 год, пп. 16–22, 62](https://digitallibrary.un.org/record/4130848/files/S_2026_781-EN.pdf) подтверждает продолжение боёв Марокко с ПОЛИСАРИО. Переговоры об автономии не изменяют карту.
+
+В пределах бывшей Испанской Сахары западнее вала выделить «Западная Сахара (под управлением Марокко)» в марокканском цвете из-за спора. Марокканские законы, суды и выборы. САДР — собственный цвет, включая Тифарити. ПОЛИСАРИО управляет внутренними районами, самостоятельная смена его руководства Алжиром не установлена. Лагеря у Тиндуфа остаются в Алжире. [Freedom House](https://freedomhouse.org/country/western-sahara/freedom-world/2020) · [ООН до войны](https://digitallibrary.un.org/record/3885582/files/S_2020_938-EN.pdf).
+
+Сверить трассу по [карте ООН за сентябрь 2020 года](https://www.un.org/Depts/Cartographic/map/dpko/MINURSO.pdf) и довоенным снимкам. [Пятикилометровая полоса](https://peacemaker.un.org/sites/default/files/document/files/2024/05/military20agreement20no201.pdf) к югу и востоку от вала ограничивала присутствие войск. Не выделять отдельно, пояснить в карточке САДР.
+
+У Гергерата между линией NE и границей около 10 км. [ООН, 2017](https://documents.un.org/api/symbol/access?l=en&s=S%2F2017%2F307&t=pdf) даёт 3,8 км по дороге до поста. Ориентиры разные. [Новый вал около 20 км и занятие около 40 км², п. 35](https://digitallibrary.un.org/record/3943100/files/S_2021_843-EN.pdf#page=7) пока только в реестр. Ла-Гуэра в SAH — проверить отдельно. [Поднятие флага Мавритании](https://telquel.ma/2016/01/04/lagouira-lorigine-de-tensions-entre-maroc-mauritanie_1476346) само по себе недостаточно.
+
+### 2010-42. Судан, Южный Судан и Абьей · SDN SDS
+
+**Одобрено 42а–ж.** Два самостоятельных государства. Внутри спорного Абьея две карточки по правилу 9. Север с Дифрой в цвете Судана, центр и юг с городом Абьей в цвете Южного Судана. NE относит и Дифру, и город Абьей к SDN, Агок к SDS. Секторы миротворцев не использовать как административную границу.
+
+[Исследование довоенного разделения](https://www.smallarmssurvey.org/attacked-both-sides-abyeis-existential-dilemma/northern-neighbour) и [доклад ООН за апрель 2023 года](https://digitallibrary.un.org/record/4010383/files/S_2023_305-EN.pdf) подтверждают две администрации. 09.01.2023 президент Южного Судана сменил главного администратора. В Дифре действовали администрация от Хартума и нефтяная полиция. [Совместная администрация не создана](https://digitallibrary.un.org/record/4127111/files/S_2026_703-EN.pdf). [ЮНИСФА](https://peacekeeping.un.org/en/factsheet/unisfa) и [рынок Амиет](https://unisfa.unmissions.org/en/press-releases/unisfa-supported-common-market-opens-in-amiet) не образуют государств.
+
+[Арбитраж 22.07.2009](https://pca-cpa.org/en/cases/92/) определил внешний контур района. Север — 10°10′ с. ш., запад — 27°50′ в. д., восток — 29°00′ в. д., юг — граница Кордофана с Бахр-эль-Газалем и Верхним Нилом на 1956 год. [ООН, п. 213](https://dppa.un.org/sites/default/files/CPA%20Monitor%20February%202011.pdf#page=25). Внутреннюю линию уточнить по подчинению поселений и учреждений, включая Амиет и район Агока. Проверить сроки установления власти Джубы. [Продвижение RSF](https://digitallibrary.un.org/record/4114238/files/S_2026_378-EN.pdf) в ходе войны с 15.04.2023 на карту не переносить.
+
+Хеглиг восточнее Абьея в цвете Судана. [Соглашение об охране нефтепромыслов 10.12.2025, пп. 22–24](https://digitallibrary.un.org/record/4102065/files/S_2026_58-EN.pdf#page=4) не доказывает переход управления. Проверить [остальные спорные районы](https://www.smallarmssurvey.org/sites/default/files/resources/HSBA-WP34-Contested-Borders.pdf#page=12) — Кафия-Кинги и Хофрат-эн-Нахас (предварительно Судан), 14-мильная полоса, Джау, Кака, Джуда.
+
+<a id="somalia"></a>
+### 2010-43. Сомали, Пунтленд и Сомалиленд · SOX SOP SOL
+
+**Открыто.** Согласован только [вариант Б](cases.md#somalia-war). Четыре цвета — предварительная гипотеза. Ошибка первого разбора — самостоятельность оценена до проверки правила 8. Не считать ни 1991 год началом одной непрерывной войны всех со всеми, ни местное перемирие достаточным подтверждением её окончания.
+
+1. **Пунтленд.** Проверить бои SSDF с фракцией USC Айдида после [соглашения в Мудуге в июне 1993 года](https://www.peaceagreements.org/agreements/1710/) на остальных фронтах, смену участников и другие войны за северо-восток. [Interpeace, стр. 18–25](https://www.interpeace.org/wp-content/uploads/2008/07/2008_SomP_PDRC_Interpeace_A_Bottom_Up_Approach_To_Peace_And_Statebuilding_EN.pdf#page=19) и [PDRC](https://pdrcsomalia.org/wp-content/uploads/2019/09/Consolidation-of-Mudug-Peace-Agreement.pdf) подтверждают местное прекращение прямых боёв. Конференция в Гароуэ избрала руководство 23.07.1998, создание администрации датируют 01.08.1998. [ООН, п. 18](https://documents.un.org/api/symbol/access?l=en&s=S%2F1999%2F882&t=pdf#page=4) · [PDRC](https://peacemaker.un.org/sites/default/files/document/files/2022/07/sopdrccustomarylaw2003_0.pdf#page=5). Местные выборы, доходы и силовые органы поддерживают собственный цвет. [Заявление 31.03.2024](https://digitallibrary.un.org/record/4051668/files/S_2024_426-EN.pdf#page=2) само по себе не датирует возникновение самостоятельности.
+2. **Сомалиленд.** Проверить окончание боёв SNM с прежней властью и преемственность противников после падения Барре. [Провозглашение 18.05.1991](https://rc-services-assets.s3.eu-west-1.amazonaws.com/s3fs-public/ReportonPeacemakingSomaliland_199609_ENG.pdf) и [выборы 2024 года](https://freedomhouse.org/country/somaliland/freedom-world/2025). Предварительно собственный цвет в пределах фактического управления с учётом войн.
+3. **Ласъанод.** Проверить [хронологию](events-2010.md#somalia-events) Сомалиленд — ССК-Хатумо на всех фронтах, включая Санааг. Особенно сентябрь и ноябрь 2023 года, конец августа 2024 года и последние бои 2025–2026 годов. Сопоставить участников, отделить клановые инциденты. Не назначать год перехода заранее. Отдельно Хатумо — Пунтленд. Оценить преемственность Хатумо и Северо-Восточного штата, самостоятельность при поддержке Могадишо. Есть [свои финансы](https://northeastmof.so/en/about), местные силы и выборы, есть и сообщения о вмешательстве центра. [Обзор 23.11.2026, стр. 27–29, 112–115](https://www.ecoi.net/en/file/local/2147520/2026-11-23_COI_CMS_L%C3%A4nderinformationen%20Somalia%2C%20Version_9-8c6f.pdf#page=28).
+
+**Геометрия.** NE включает в SOL Ласъанод, Буходле, Талех, Бокаме, Бадхан, Эригаво и Оог. В [Соле](https://www.euaa.europa.eu/somalia-security-situation/27-sool-sanaag-cayn-and-north-eastern-state-nes/) ядро Хатумо — Ласъанод и Буходле, уточнить Талех и Бокаме. Оог и Эригаво — Сомалиленд. В [Санааге](https://www.euaa.europa.eu/somalia-security-situation/272-sanaag/) проверить Пунтленд в Бадхане и Ласкорае. Галькайо целиком в SOP, хотя [город разделён](https://www.euaa.europa.eu/sites/default/files/publications/2023-08/2023_Country_Guidance_Somalia.pdf#page=180) между Пунтлендом и Галмудугом. Сверить весь Мудуг. Уточнить с владельцем пункт 59, включая [Джубаленд](https://www.hiiraan.net/news4/2026/Dec/206983/puntland_and_jubbaland_demand_hassan_sheikh_step_down_by_end_of_december.aspx).
+
+### 2010-57. Восстановление суши Спратли
+
+**Одобрено.** По [атласу AMTI](https://amti.csis.org/island-tracker/) и снимкам сверить Филиппины, Вьетнам, Тайвань, КНР и Малайзию. Отсутствует даже [остров Спратли](https://amti.csis.org/spratly-island/). Различать постоянную сушу, осыхающие рифы, сооружения и [намыв](https://amti.csis.org/no-islet-left-behind-vietnam-reclaims-land-at-every-remaining-spratly-outpost/). Датировать намыв по объектам отдельно от занятия. Не переносить современную площадь назад. См. решения 28.
+
+### 2010-58. Треугольник Илеми · KEN SDS ETH
+
+**Одобрено 58а–в.** Отдельная карточка в цвете Кении из-за [спора с Южным Суданом](https://eyeradio.org/ilemi-triangle-not-part-of-kenya-vp-taban-rejects-maps-annexing-border-area/). Основа уточнения — [суданская патрульная линия 1950 года](https://sovereignlimits.com/boundaries/kenya-south-sudan-land). Север проверить отдельно. [Британская схема](https://assets.publishing.service.gov.uk/media/6981e0e9015e2ba11991bb6a/Kenya_Toponymic_Factfile.pdf#page=2) и NE близки к Красной линии 1938 года. Между линией NE и приближённой южной границей около 3394 км², это не площадь всего Илеми. [Филип Уинтер об административных линиях](https://www.dur.ac.uk/media/durham-university/research-/research-centres/middle-eastern-and-islamic-studies/pdfs/A-Border-Too-Far---The-Ilemi-Triangle-Yesterday-and-Today.pdf).
+
+Включить Кибиш в кенийскую часть. [Площадка электрификации](https://www.rerec.co.ke/images/projects/ESIA/Lot%201/9-ESIA%20Report%20for%20Kibish%20Solar%20Mini%20Grid-17th%20Oct%202023.pdf) около 5°17′12,57″ с. ш., 35°49′25,87″ в. д. в NE лежит в ETH примерно в 2,7 км от SDS и 50,8 км от KEN, по документу в 300 м западнее эфиопской границы. Сверить восточный стык по реке и снимкам. [Медицинский центр](https://turkana.go.ke/2024/12/09/governor-lomorukai-launches-development-projects-oversees-relief-food-distribution-in-kibish/) и [рынок](https://turkana.go.ke/2026/12/16/new-kibish-market-set-to-boost-tradeempower-women-and-strengthen-kenya-ethiopia-cross-border-trade/) подтверждают управление Кении в Кибише. Это не доказывает контроль всей северной полосы.
