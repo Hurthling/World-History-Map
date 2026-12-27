@@ -4,7 +4,7 @@
 
 ## Цвета (`src/colors.js`, `src/styles.css`)
 
-Палитра одна для государств и культур: 24 цвета `--polity-0 … --polity-23` (`src/styles.css`); цвета 18 … 23 — только через `COLOR`
+Палитра одна для государств и культур: 25 цветов `--polity-0 … --polity-24` (`src/styles.css`); цвета 18 … 24 — только через `COLOR`
 (зоны культур); без `COLOR` номер — хэш имени по первым 18 цветам (`paletteIndex`). `GROUP` — одинаковая группа — один цвет.
 `COLOR` пишет сборка из `corrections/colors.json` (по `GROUP`, иначе по `NAME`). Соседей одного или похожего цвета на разобранных картах
 ищет `tools/check-colors.mjs` (при сборке). Карта 1: `SPECIES` и `CULTURE` — цвет вида и его оттенок (`speciesColor`, цвета `--sp-*` в `styles.css`).

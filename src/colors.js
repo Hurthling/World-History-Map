@@ -10,13 +10,13 @@
 // metropole.
 //
 // One palette for states and culture zones (map 8000, items 3-70 and 3-87):
-// styles.css, --polity-0 … --polity-23, separately for light and dark themes.
+// styles.css, --polity-0 … --polity-24, separately for light and dark themes.
 // Here we only choose the index. The name hash uses the first 18 colours (so states keep
-// their colours on every map); 18 … 23 are given only by hand (COLOR, C-8, 25.11.2026).
+// their colours on every map); 18 … 24 are given only by hand (COLOR, C-8, 25.11.2026; 24 — 5000bc-445).
 // =============================================================================
 
 export const PALETTE_SIZE = 18;        // colours chosen by the name hash
-export const MANUAL_PALETTE_SIZE = 24; // colours available to COLOR (corrections/colors.json)
+export const MANUAL_PALETTE_SIZE = 25; // colours available to COLOR (corrections/colors.json)
 
 // Simple, stable string hash (same input -> same number, every time)
 export function hash(str) {

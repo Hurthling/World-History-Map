@@ -58,7 +58,7 @@
     {
       "year": -5000,
       "file": "borders/world_-5000.json",
-      "count": 293,
+      "count": 292,
       "land": "coast/land_-5000.json",
       "vanishedLakes": "coast/lakes_-5000.json",
       "lakes": [

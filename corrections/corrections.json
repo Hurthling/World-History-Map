@@ -16237,7 +16237,7 @@
   },
   {
     "id": "m5-stentinello",
-    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101). Item 5000bc-446: the group removed (Kronio has its own colour). Applied 27.12.2026 (stage 102).",
     "years": [
       -5000
     ],
@@ -16246,13 +16246,12 @@
     "properties": {
       "NAME": "Stentinello culture",
       "NOTE": "stentinello-5000",
-      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bova Marina Archaeological Project — https://www.arch.cam.ac.uk/research/projects/current-projects/bova-marina-archaeological-project-progetto-archeologico-bova-0 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Stentinello culture"
+      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bova Marina Archaeological Project — https://www.arch.cam.ac.uk/research/projects/current-projects/bova-marina-archaeological-project-progetto-archeologico-bova-0 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
     "id": "m5-kronio",
-    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101). Item 5000bc-446: own colour, the group removed. Applied 27.12.2026 (stage 102).",
     "years": [
       -5000
     ],
@@ -16261,8 +16260,7 @@
     "properties": {
       "NAME": "Kronio culture",
       "NOTE": "kronio-5000",
-      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Stentinello culture"
+      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -16353,17 +16351,18 @@
   },
   {
     "id": "m5-strette-a-petra",
-    "why": "Map 5000, item 5000bc-442 (a). Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, item 5000bc-442 (a). Applied 27.12.2026 (stage 101). Item 5000bc-446: an area of the Cardial Ware culture. Applied 27.12.2026 (stage 102).",
     "years": [
       -5000
     ],
     "action": "add",
     "shape": "strette-a-petra-5000",
     "properties": {
-      "NAME": "Strette–A Petra group",
+      "NAME": "Cardial Ware culture",
       "NOTE": "strette-a-petra-5000",
       "SOURCES": "Lugliè C. 2018 — https://doi.org/10.1016/j.quaint.2017.12.032 | Pré-Actes du colloque «20 ans d’archéologie en Corse» 2017 — https://www.culture.gouv.fr/content/download/175815/file/Pr%C3%A9-Actes%20colloque.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "GROUP": "Cardial Ware culture"
+      "GROUP": "Cardial Ware culture",
+      "AREA": "Corsica (Strette–A Petra group)"
     }
   },
   {
