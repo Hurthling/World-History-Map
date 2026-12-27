@@ -2,7 +2,7 @@
 // zone-dates.mjs — the "reverse check" of a chat (step 3, CLAUDE.md item 24):
 // which zones (each separate piece of a zone) of a built map have no dated site
 // "on date" or "fork ±1000" inside or within --km of their edge. Dates: tools/c14.mjs
-// (p3k14c + NERD + China + the date inventory + local bases, items С-21, С-22, С-24, С-45). Only reports.
+// (p3k14c + NERD + China + LASOLES + the date inventory + local bases, items С-21, С-22, С-24, С-45, С-46). Only reports.
 //
 //   node tools/zone-dates.mjs --year -5000 --box W,S,E,N [--km 25] [--all]
 //

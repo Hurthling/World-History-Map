@@ -57,7 +57,8 @@
 - Радиоуглеродные даты для разбора зон: база [p3k14c](https://github.com/people3k/p3k14c) — Bird et al. 2022, *Scientific Data* 9:27,
   doi:10.1038/s41597-022-01118-7 (данные — CC0 1.0); [NERD](https://github.com/apalmisano82/NERD) v6.0 — Palmisano, Bevan, Lawrence, Shennan 2022,
   *Journal of Open Archaeology Data* 10: 2, doi:10.5334/joad.90 (CC BY 4.0, копия сжата); «Chronology of early China: A radiocarbon databank for Chinese archaeology» —
-  *Scientific Data* 12:1665 (2025), doi:10.1038/s41597-025-05956-z, данные — doi:10.5281/zenodo.17107786 (CC BY 4.0, взяты нужные столбцы); калибровочные кривые IntCal20 (Reimer et al. 2020) и SHCal20 (Hogg et al. 2020), *Radiocarbon* 62.
+  *Scientific Data* 12:1665 (2025), doi:10.1038/s41597-025-05956-z, данные — doi:10.5281/zenodo.17107786 (CC BY 4.0, взяты нужные столбцы);
+  LASOLES (Чехия) — Tkáč, Kolář 2021, *Journal of Open Archaeology Data* 9: 9, doi:10.5334/joad.85, данные — doi:10.5281/zenodo.5728242 (CC BY 4.0, взяты нужные столбцы); калибровочные кривые IntCal20 (Reimer et al. 2020) и SHCal20 (Hogg et al. 2020), *Radiocarbon* 62.
   Базы без открытой лицензии (список — `tools/c14-data/local-bases.tsv`) используются только при разборе; самих баз в проекте нет, они не распространяются.
 - Источники по каждой зоне культур — в её карточке на карте (поле «Источники») и в `corrections/`.
 - Библиотеки: [d3](https://d3js.org) (ISC), [topojson-client](https://github.com/topojson/topojson-client) (ISC) — копии в `src/vendor/`.

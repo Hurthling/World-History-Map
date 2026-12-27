@@ -89,7 +89,7 @@ History World Map/
 │   ├── journal-rotate.py журнал: подробная запись и этап → HISTORY.md, короткое состояние → PROGRESS.md
 │   │  — даты и источники (docs/procedures/ref-dates.md) —
 │   ├── c14.mjs          радиоуглеродные даты по району и вердикт для даты карты; --site — поиск стоянки по названию
-│   ├── c14-load.mjs     общий загрузчик дат: p3k14c + NERD + китайская база + опись + местные базы
+│   ├── c14-load.mjs     общий загрузчик дат: p3k14c + NERD + китайская база + LASOLES (Чехия) + опись + местные базы
 │   │                    (кэш — .cache/c14-extra.json, c14-local.json)
 │   ├── c14-outside.mjs  прямой прогон «база против зон»: стоянки «на дату / вилка» вне названных зон собранной карты (подготовка, шаг 0 (г))
 │   ├── zone-dates.mjs   обратный прогон: куски зон без дат «на дату / вилка» (только отчёт)
@@ -102,7 +102,7 @@ History World Map/
 │   ├── vyderzhki.py     чтение источников по выдержкам: info — страницы, вид и объём; text — места с датами и именами
 │   ├── sources-registry.py реестр источников corrections/sources.tsv; --find «есть ли у нас X»
 │   ├── sources-fill.py  ручные столбцы реестра источников («Как скачать заново», «Примечание»); --links — по всему реестру
-│   ├── c14-data/        базы p3k14c, NERD и китайская (china.csv.gz), калибровочные кривые IntCal20 / SHCal20 (см. README там);
+│   ├── c14-data/        базы p3k14c, NERD, китайская (china.csv.gz) и чешская (lasoles.csv.gz), калибровочные кривые IntCal20 / SHCal20 (см. README там);
 │   │                    local-bases.tsv — список местных баз (без открытой лицензии, С-45), site-coords.tsv — координаты их стоянок,
 │   │                    import-14sea.py, local_common.py — перевод местной базы в столбцы описи
 │   │  — чаты разбора (docs/procedures/razbor.md, part-prep.md) —
