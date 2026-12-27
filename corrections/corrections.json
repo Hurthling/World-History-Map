@@ -8209,7 +8209,7 @@
   },
   {
     "id": "m6-cocina",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-116.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-116. Item 6-504 (a): extended to Cueva Blanca. Applied 27.12.2026 (stage 104).",
     "years": [
       -6000
     ],
@@ -8218,12 +8218,12 @@
     "properties": {
       "NAME": "Geometric Mesolithic of eastern Iberia (Cocina facies)",
       "NOTE": "cocina-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Gómez-Puche M., Fernández-López de Pablo J. 2024 — https://doi.org/10.1017/RDC.2024.6"
     }
   },
   {
     "id": "m6-upper-ebro",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): items 6-118 (a), 6-109 (a) (Margineda).",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): items 6-118 (a), 6-109 (a) (Margineda). Item 6-503 (a): card line. Applied 27.12.2026 (stage 104).",
     "years": [
       -6000
     ],
@@ -8232,7 +8232,7 @@
     "properties": {
       "NAME": "Geometric Mesolithic of the upper Ebro and the western Pyrenees",
       "NOTE": "upper-ebro-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Gómez-Puche M., Fernández-López de Pablo J. 2024 — https://doi.org/10.1017/RDC.2024.6"
     }
   },
   {
@@ -14534,7 +14534,7 @@
   },
   {
     "id": "m5-cardial-source",
-    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100). Items 5000bc-432 (a), 444 (a): Italy, Corsica, Sardinia and the Alps cut out. Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100). Items 5000bc-432 (a), 444 (a): Italy, Corsica, Sardinia and the Alps cut out. Applied 27.12.2026 (stage 101). Item 5000bc-457: Iberia cut out. Applied 27.12.2026 (stage 104).",
     "years": [
       -5000
     ],
@@ -15908,7 +15908,7 @@
   },
   {
     "id": "m5-lbk-poland",
-    "why": "Map 5000, item 5000bc-399 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-399 (a). Applied 26.12.2026 (stage 100). Item 5000bc-461: only Kuyavia and Chelmno Land. Applied 27.12.2026 (stage 104).",
     "years": [
       -5000
     ],
@@ -15916,14 +15916,14 @@
     "shape": "lbk-poland-5000",
     "properties": {
       "NAME": "Linear Pottery culture (LBK)",
-      "NOTE": "lbk-poland-5000",
+      "NOTE": "lbk-kuyavia-5000",
       "SOURCES": "Oberc T. et al. 2022 | Marciniak A. et al. 2022 — https://doi.org/10.1515/pz-2022-2041 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "AREA": "Poland"
+      "AREA": "Kuyavia and Chełmno Land"
     }
   },
   {
     "id": "m5-lbk-germany",
-    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100). Item 5000bc-421 (a): joined with m5-lbk-paris-basin, rounded, the eastern part restored. Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100). Item 5000bc-421 (a): joined with m5-lbk-paris-basin, rounded, the eastern part restored. Applied 27.12.2026 (stage 101). Item 5000bc-461: Bohemia - Transdanubia, Silesia and Little Poland joined. Applied 27.12.2026 (stage 104).",
     "years": [
       -5000
     ],
@@ -15931,9 +15931,9 @@
     "shape": "lbk-germany-5000",
     "properties": {
       "NAME": "Linear Pottery culture (LBK)",
-      "NOTE": "lbk-germany-5000",
-      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009",
-      "AREA": "From the Marne to the Elbe"
+      "NOTE": "lbk-central-europe-5000",
+      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009 | Tkáč P., Kolář J. 2021 — https://doi.org/10.5334/joad.85 | Masclans A. et al. 2025 — https://doi.org/10.1007/s10963-025-09201-8 | Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oberc T. et al. 2022",
+      "AREA": "From the Marne to the upper Vistula"
     }
   },
   {
@@ -16222,7 +16222,7 @@
   },
   {
     "id": "m5-vbq-liguria",
-    "why": "Map 5000, item 5000bc-429 (a). Applied 27.12.2026 (stage 101).",
+    "why": "Map 5000, item 5000bc-429 (a). Applied 27.12.2026 (stage 101). Item 5000bc-474. Applied 27.12.2026 (stage 104).",
     "years": [
       -5000
     ],
@@ -16231,8 +16231,7 @@
     "properties": {
       "NAME": "Square-Mouthed Pottery culture (VBQ)",
       "NOTE": "vbq-liguria-5000",
-      "SOURCES": "Sparacello V. S. et al. 2020 — https://doi.org/10.1016/j.quaint.2019.11.034 | Maggi R. et al. 2023 — https://arpi.unipi.it/handle/11568/1220308 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "AREA": "Liguria"
+      "SOURCES": "Sparacello V. S. et al. 2020 — https://doi.org/10.1016/j.quaint.2019.11.034 | Maggi R. et al. 2023 — https://arpi.unipi.it/handle/11568/1220308 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
   {
@@ -16351,14 +16350,14 @@
   },
   {
     "id": "m5-strette-a-petra",
-    "why": "Map 5000, item 5000bc-442 (a). Applied 27.12.2026 (stage 101). Item 5000bc-446: an area of the Cardial Ware culture. Applied 27.12.2026 (stage 102).",
+    "why": "Map 5000, item 5000bc-442 (a). Applied 27.12.2026 (stage 101). Item 5000bc-446: an area of the Cardial Ware culture. Applied 27.12.2026 (stage 102). Item 5000bc-472. Applied 27.12.2026 (stage 104).",
     "years": [
       -5000
     ],
     "action": "add",
     "shape": "strette-a-petra-5000",
     "properties": {
-      "NAME": "Cardial Ware culture",
+      "NAME": "Cardial–Epicardial complex",
       "NOTE": "strette-a-petra-5000",
       "SOURCES": "Lugliè C. 2018 — https://doi.org/10.1016/j.quaint.2017.12.032 | Pré-Actes du colloque «20 ans d’archéologie en Corse» 2017 — https://www.culture.gouv.fr/content/download/175815/file/Pr%C3%A9-Actes%20colloque.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Cardial Ware culture",
@@ -16377,6 +16376,337 @@
       "NAME": "Early Neolithic of Malta (Għar Dalam, Skorba)",
       "NOTE": "malta-neolithic-5000",
       "SOURCES": "Richard-Trémeau E. et al. 2023 — https://doi.org/10.1515/opar-2022-0310 | Speciale C. 2024 — https://doi.org/10.1007/s00334-023-00963-9 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-remove-almagra-source",
+    "why": "Map 5000, items 5000bc-456 (a), 457 (a): the source zone is replaced by m5-andalusia-almagra. Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "La Almagra culture"
+    }
+  },
+  {
+    "id": "m5-western-iberia-estremadura",
+    "why": "Map 5000, item 5000bc-447 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "western-iberia-estremadura-5000",
+    "properties": {
+      "NAME": "Evolved Early Neolithic of western Iberia",
+      "NOTE": "western-iberia-5000",
+      "SOURCES": "Zilhão J. 2021 — https://doi.org/10.1515/opar-2020-0163 | Carvalho A. F. 2010. Studien zur Archäologie Europas 11: 45–61 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Evolved Early Neolithic of western Iberia",
+      "AREA": "Portuguese Estremadura"
+    }
+  },
+  {
+    "id": "m5-western-iberia-algarve",
+    "why": "Map 5000, item 5000bc-447 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "western-iberia-algarve-5000",
+    "properties": {
+      "NAME": "Evolved Early Neolithic of western Iberia",
+      "NOTE": "western-iberia-5000",
+      "SOURCES": "Zilhão J. 2021 — https://doi.org/10.1515/opar-2020-0163 | Carvalho A. F. 2010. Studien zur Archäologie Europas 11: 45–61 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Evolved Early Neolithic of western Iberia",
+      "AREA": "Algarve"
+    }
+  },
+  {
+    "id": "m5-western-iberia-alentejo",
+    "why": "Map 5000, item 5000bc-447 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "western-iberia-alentejo-5000",
+    "properties": {
+      "NAME": "Evolved Early Neolithic of western Iberia",
+      "NOTE": "western-iberia-5000",
+      "SOURCES": "Zilhão J. 2021 — https://doi.org/10.1515/opar-2020-0163 | Carvalho A. F. 2010. Studien zur Archäologie Europas 11: 45–61 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Evolved Early Neolithic of western Iberia",
+      "AREA": "Alentejo and Cáceres"
+    }
+  },
+  {
+    "id": "m5-western-iberia-douro",
+    "why": "Map 5000, item 5000bc-447 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "western-iberia-douro-5000",
+    "properties": {
+      "NAME": "Evolved Early Neolithic of western Iberia",
+      "NOTE": "western-iberia-5000",
+      "SOURCES": "Zilhão J. 2021 — https://doi.org/10.1515/opar-2020-0163 | Carvalho A. F. 2010. Studien zur Archäologie Europas 11: 45–61 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Evolved Early Neolithic of western Iberia",
+      "AREA": "Upper Douro"
+    }
+  },
+  {
+    "id": "m5-asturian",
+    "why": "Map 5000, item 5000bc-450 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "asturian-5000",
+    "properties": {
+      "NAME": "Late Mesolithic of Cantabria (Asturian)",
+      "NOTE": "asturian-5000",
+      "SOURCES": "Fano M. A. 2019 — https://doi.org/10.1016/j.quaint.2017.12.025 | Cubas M. et al. 2016 — https://doi.org/10.1007/s10963-016-9091-2 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-biscay-neolithic",
+    "why": "Map 5000, item 5000bc-451 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "biscay-neolithic-5000",
+    "properties": {
+      "NAME": "Early Neolithic of the Biscay coast",
+      "NOTE": "biscay-neolithic-5000",
+      "SOURCES": "Munibe Suplemento 32, 2010 — https://www.aranzadi.eus/fileadmin/docs/Munibe/2010001711.pdf | Cubas M. et al. 2016 — https://doi.org/10.1007/s10963-016-9091-2 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-inland-iberia-meseta",
+    "why": "Map 5000, item 5000bc-452 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "inland-iberia-meseta-5000",
+    "properties": {
+      "NAME": "Inland Neolithic of Iberia",
+      "NOTE": "inland-iberia-meseta-5000",
+      "SOURCES": "Rojo-Guerra M. et al. 2006. Archivo de Prehistoria Levantina 26: 39–100 | García-Martínez de Lagrán I. 2014. Zephyrus 73 | Consuegra S. et al. 2018 — https://tp.revistas.csic.es/index.php/tp/article/view/767 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Inland Neolithic of Iberia",
+      "AREA": "Northern Meseta"
+    }
+  },
+  {
+    "id": "m5-inland-iberia-madrid",
+    "why": "Map 5000, item 5000bc-452 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "inland-iberia-madrid-5000",
+    "properties": {
+      "NAME": "Inland Neolithic of Iberia",
+      "NOTE": "inland-iberia-meseta-5000",
+      "SOURCES": "Rojo-Guerra M. et al. 2006. Archivo de Prehistoria Levantina 26: 39–100 | García-Martínez de Lagrán I. 2014. Zephyrus 73 | Consuegra S. et al. 2018 — https://tp.revistas.csic.es/index.php/tp/article/view/767 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Inland Neolithic of Iberia",
+      "AREA": "Madrid and Toledo"
+    }
+  },
+  {
+    "id": "m5-inland-iberia-ebro",
+    "why": "Map 5000, item 5000bc-453 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "inland-iberia-ebro-5000",
+    "properties": {
+      "NAME": "Inland Neolithic of Iberia",
+      "NOTE": "inland-iberia-ebro-5000",
+      "SOURCES": "Munibe Suplemento 32, 2010 — https://www.aranzadi.eus/fileadmin/docs/Munibe/2010001711.pdf | Oms F. X., Martín A. 2018. Les valls d’Andorra durant el neolític: 37–62 | Rojo-Guerra M. et al. 2006. Archivo de Prehistoria Levantina 26: 39–100 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Inland Neolithic of Iberia",
+      "AREA": "Upper Ebro"
+    }
+  },
+  {
+    "id": "m5-inland-iberia-aragon",
+    "why": "Map 5000, item 5000bc-453 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "inland-iberia-aragon-5000",
+    "properties": {
+      "NAME": "Inland Neolithic of Iberia",
+      "NOTE": "inland-iberia-ebro-5000",
+      "SOURCES": "Munibe Suplemento 32, 2010 — https://www.aranzadi.eus/fileadmin/docs/Munibe/2010001711.pdf | Oms F. X., Martín A. 2018. Les valls d’Andorra durant el neolític: 37–62 | Rojo-Guerra M. et al. 2006. Archivo de Prehistoria Levantina 26: 39–100 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Inland Neolithic of Iberia",
+      "AREA": "Huesca, Segre and lower Aragon"
+    }
+  },
+  {
+    "id": "m5-cardial-catalonia",
+    "why": "Map 5000, item 5000bc-454 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "cardial-catalonia-5000",
+    "properties": {
+      "NAME": "Cardial–Epicardial complex",
+      "NOTE": "cardial-catalonia-5000",
+      "SOURCES": "Oms F. X., Martín A. 2018. Les valls d’Andorra durant el neolític: 37–62 | Oms F. X. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.06.003 | Manen C. et al. 2019 — https://doi.org/10.1017/RDC.2018.98 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Cardial Ware culture",
+      "AREA": "Catalonia and Andorra"
+    }
+  },
+  {
+    "id": "m5-epicardial-valencia",
+    "why": "Map 5000, item 5000bc-455 (a), 460 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "epicardial-valencia-5000",
+    "properties": {
+      "NAME": "Cardial–Epicardial complex",
+      "NOTE": "epicardial-valencia-5000",
+      "SOURCES": "Roca de Togores Muñoz C. et al. 2021 — https://doi.org/10.1515/opar-2020-0206 | García Moreno A. et al. 2015 — https://revistas.ucm.es/index.php/CMPL/article/view/49342 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Cardial Ware culture",
+      "AREA": "Valencia, Maestrazgo and Murcia"
+    }
+  },
+  {
+    "id": "m5-andalusia-almagra",
+    "why": "Map 5000, item 5000bc-456 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "andalusia-almagra-5000",
+    "properties": {
+      "NAME": "Neolithic of Andalusia (Almagra ware)",
+      "NOTE": "andalusia-almagra-5000",
+      "SOURCES": "Martín-Socas D. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.06.057 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-sopot",
+    "why": "Map 5000, item 5000bc-463 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sopot-transdanubia-5000",
+    "properties": {
+      "NAME": "Sopot culture",
+      "NOTE": "sopot-transdanubia-5000",
+      "SOURCES": "Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oross K. et al. 2016 — https://orca.cardiff.ac.uk/id/eprint/91265/ | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Southern Transdanubia"
+    }
+  },
+  {
+    "id": "m5-alfold-north",
+    "why": "Map 5000, item 5000bc-464 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "alfold-north-5000",
+    "properties": {
+      "NAME": "Alföld Linear Pottery culture",
+      "NOTE": "alfold-north-5000",
+      "SOURCES": "Hertelendi E. et al. 1995 — https://doi.org/10.1017/S0033822200030691 | Kaminská Ľ. 2020 — https://doi.org/10.33542/CAH2020-2-04 | Kozłowski J. K. et al. 2014. Acta Archaeologica Carpathica 49: 37–76 — https://czasopisma.pan.pl/Content/81620 | Csengeri P. Late groups of the Alföld Linear Pottery culture in north-eastern Hungary. Dissertationes Archaeologicae, Ser. 3 — https://core.ac.uk/download/516101734.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Alföld Linear Pottery culture",
+      "AREA": "Eastern Slovakia and the Great Hungarian Plain (Bükk and Esztár)"
+    }
+  },
+  {
+    "id": "m5-alfold-szakalhat",
+    "why": "Map 5000, item 5000bc-464 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "alfold-szakalhat-5000",
+    "properties": {
+      "NAME": "Alföld Linear Pottery culture",
+      "NOTE": "alfold-szakalhat-5000",
+      "SOURCES": "Hertelendi E. et al. 1995 — https://doi.org/10.1017/S0033822200030691 | Whittle A. et al. 2016. Documenta Praehistorica 43 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Alföld Linear Pottery culture",
+      "AREA": "Lower Tisza and Maros (Szakálhát group)"
+    }
+  },
+  {
+    "id": "m5-tisza",
+    "why": "Map 5000, item 5000bc-465 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tisza-5000",
+    "properties": {
+      "NAME": "Tisza culture",
+      "NOTE": "tisza-5000",
+      "SOURCES": "Hertelendi E. et al. 1995 — https://doi.org/10.1017/S0033822200030691 | Raczky P. Öcsöd-Kováshalom. A retrospective look. Dissertationes Archaeologicae, Ser. 3 — https://ojs.elte.hu/dissarch/article/download/2056/1859/3442 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-piscolt",
+    "why": "Map 5000, item 5000bc-466 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "piscolt-5000",
+    "properties": {
+      "NAME": "Pișcolt group",
+      "NOTE": "piscolt-5000",
+      "SOURCES": "Băcueț Crișan S., Virag C. 2023. Fontes Perennitatis: 101–116 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-zau",
+    "why": "Map 5000, item 5000bc-467 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "zau-5000",
+    "properties": {
+      "NAME": "Zau culture (Lumea Nouă painted pottery)",
+      "NOTE": "zau-5000",
+      "SOURCES": "Băcueț Crișan S., Virag C. 2023. Fontes Perennitatis: 101–116 | Drașovean F. 2014. Analele Banatului XXII: 33–67"
+    }
+  },
+  {
+    "id": "m5-vinca-transylvania",
+    "why": "Map 5000, item 5000bc-468 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vinca-transylvania-5000",
+    "properties": {
+      "NAME": "Vinča culture",
+      "NOTE": "vinca-transylvania-5000",
+      "SOURCES": "Whittle A. et al. 2016. Documenta Praehistorica 43 | Drașovean F. 2014. Analele Banatului XXII: 33–67 | Diaconescu D., Suciu C. 2020 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Transylvania"
+    }
+  },
+  {
+    "id": "m5-banat",
+    "why": "Map 5000, item 5000bc-469 (a). Applied 27.12.2026 (stage 104).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "banat-5000",
+    "properties": {
+      "NAME": "Banat culture",
+      "NOTE": "banat-5000",
+      "SOURCES": "Drașovean F. 2014. Analele Banatului XXII: 33–67 | Whittle A. et al. 2016. Documenta Praehistorica 43"
     }
   }
 ]
