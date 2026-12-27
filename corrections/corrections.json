@@ -4780,7 +4780,7 @@
   },
   {
     "id": "m8-beuron-south",
-    "why": "Map 8000, Europe, item 3-111 (b) (accepted 23.10).",
+    "why": "Map 8000, Europe, item 3-111 (b) (accepted 23.10). Item 3-380 (a): to the Alpine Rhine. Applied 27.12.2026 (stage 101).",
     "years": [
       -8000
     ],
@@ -4789,9 +4789,9 @@
     "properties": {
       "NAME": "Beuronian (Early Mesolithic)",
       "NOTE": "beuron-south",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Bassin L. et al. 2024 — https://doi.org/10.5281/zenodo.10998024 | Posch C., Brandl M. — https://austriaca.at/0xc1aa5572_0x00408646.pdf",
       "GROUP": "Beuronian (Early Mesolithic)",
-      "AREA": "Southern Germany, Alsace and northern Switzerland"
+      "AREA": "Southern Germany, Alsace, northern Switzerland and Vorarlberg"
     }
   },
   {
@@ -4900,10 +4900,9 @@
   },
   {
     "id": "m8-corsica-sardinia",
-    "why": "Map 8000, Europe, item 3-100 (a) (accepted 23.10).",
+    "why": "Map 8000, Europe, item 3-100 (a) (accepted 23.10). Item 6-501 (a): removed from map 6000. Applied 27.12.2026 (stage 101).",
     "years": [
-      -8000,
-      -6000
+      -8000
     ],
     "action": "add",
     "shape": "m8-corsica-sardinia",
@@ -8103,7 +8102,7 @@
   },
   {
     "id": "m6-beuron-south",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-beuron-south) with a new name or note. Item 6-142 (a) (applied 06.11): extended to the Swiss Plateau.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-beuron-south) with a new name or note. Item 6-142 (a) (applied 06.11): extended to the Swiss Plateau. Item 6-500 (a): to the Alpine Rhine. Applied 27.12.2026 (stage 101).",
     "years": [
       -6000
     ],
@@ -8112,9 +8111,9 @@
     "properties": {
       "NAME": "Late Mesolithic of central Europe",
       "NOTE": "late-meso-s-germany-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Bassin L. et al. 2024 — https://doi.org/10.5281/zenodo.10998024 | Posch C., Brandl M. — https://austriaca.at/0xc1aa5572_0x00408646.pdf",
       "GROUP": "Late Mesolithic of central Europe",
-      "AREA": "Southern Germany, Alsace and the Swiss Plateau"
+      "AREA": "Southern Germany, Alsace, the Swiss Plateau and the Alpine Rhine"
     }
   },
   {
@@ -8252,7 +8251,7 @@
   },
   {
     "id": "m6-uzzo",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-143 (a) (name by the owner).",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-143 (a) (name by the owner). Item 6-502 (a): card line. Applied 27.12.2026 (stage 101).",
     "years": [
       -6000
     ],
@@ -8261,7 +8260,7 @@
     "properties": {
       "NAME": "Late Mesolithic of western Sicily (Uzzo)",
       "NOTE": "uzzo-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274"
     }
   },
   {
@@ -14535,7 +14534,7 @@
   },
   {
     "id": "m5-cardial-source",
-    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100). Items 5000bc-432 (a), 444 (a): Italy, Corsica, Sardinia and the Alps cut out. Applied 27.12.2026 (stage 101).",
     "years": [
       -5000
     ],
@@ -15924,7 +15923,7 @@
   },
   {
     "id": "m5-lbk-germany",
-    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100). Item 5000bc-421 (a): joined with m5-lbk-paris-basin, rounded, the eastern part restored. Applied 27.12.2026 (stage 101).",
     "years": [
       -5000
     ],
@@ -15933,8 +15932,8 @@
     "properties": {
       "NAME": "Linear Pottery culture (LBK)",
       "NOTE": "lbk-germany-5000",
-      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "AREA": "Rhine, Danube and Elbe"
+      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009",
+      "AREA": "From the Marne to the Elbe"
     }
   },
   {
@@ -15950,21 +15949,6 @@
       "NOTE": "lbk-uckermark-5000",
       "SOURCES": "Cziesla E. 2024 — https://doi.org/10.15184/aqy.2024.136",
       "AREA": "Uckermark and the lower Oder"
-    }
-  },
-  {
-    "id": "m5-lbk-paris-basin",
-    "why": "Map 5000, item 5000bc-408 (a). Applied 26.12.2026 (stage 100).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "lbk-paris-basin-5000",
-    "properties": {
-      "NAME": "Linear Pottery culture (LBK)",
-      "NOTE": "lbk-paris-basin-5000",
-      "SOURCES": "Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009 | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "AREA": "Aisne, Marne and Yonne"
     }
   },
   {
@@ -16055,7 +16039,7 @@
   },
   {
     "id": "m5-bavans",
-    "why": "Map 5000, item 5000bc-417 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-417 (a). Applied 26.12.2026 (stage 100). Item 5000bc-433 (a): card line; without Sierentz. Applied 27.12.2026 (stage 101).",
     "years": [
       -5000
     ],
@@ -16064,7 +16048,7 @@
     "properties": {
       "NAME": "Final Mesolithic of the Jura (Bavans group)",
       "NOTE": "bavans-5000",
-      "SOURCES": "Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Bassin L. et al. 2024 — https://doi.org/10.5281/zenodo.10998024"
     }
   },
   {
@@ -16139,6 +16123,261 @@
       "SOURCES": "Sampson A. 1998 | Trantalidou K. 2003",
       "GROUP": "Early Neolithic of the Balkans",
       "AREA": "Northern Sporades (Cave of the Cyclops)"
+    }
+  },
+  {
+    "id": "m5-remove-stentinello-source",
+    "why": "Map 5000, items 5000bc-435 (a), 444 (a): the source zone is replaced by m5-stentinello and m5-kronio. Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Stentinello culture"
+    }
+  },
+  {
+    "id": "m5-fiorano",
+    "why": "Map 5000, item 5000bc-423 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "fiorano-5000",
+    "properties": {
+      "NAME": "Fiorano culture",
+      "NOTE": "fiorano-5000",
+      "SOURCES": "Starnini E. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.05.059 | Bagolini B., Biagi P. 1990. Oxford Journal of Archaeology 9: 1–23"
+    }
+  },
+  {
+    "id": "m5-vho",
+    "why": "Map 5000, item 5000bc-424 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vho-5000",
+    "properties": {
+      "NAME": "Vhò group",
+      "NOTE": "vho-5000",
+      "SOURCES": "Biagi P. et al. 2020 — https://doi.org/10.4312/dp.47.11 | Starnini E. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.05.059"
+    }
+  },
+  {
+    "id": "m5-gaban",
+    "why": "Map 5000, item 5000bc-425 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "gaban-5000",
+    "properties": {
+      "NAME": "Gaban group",
+      "NOTE": "gaban-5000",
+      "SOURCES": "Deimichei G. et al. 2026 — https://doi.org/10.1016/j.jasrep.2025.105520 | Pardo-Gordó S. et al. 2025 — https://doi.org/10.1371/journal.pone.0331392 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-friuli-neolithic",
+    "why": "Map 5000, item 5000bc-426 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "friuli-neolithic-5000",
+    "properties": {
+      "NAME": "Early Neolithic of Friuli",
+      "NOTE": "friuli-neolithic-5000",
+      "SOURCES": "Starnini E. et al. 2018 — https://doi.org/10.1016/j.quaint.2017.05.059 | Bagolini B., Biagi P. 1990. Oxford Journal of Archaeology 9: 1–23 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-isolino",
+    "why": "Map 5000, item 5000bc-427 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "isolino-5000",
+    "properties": {
+      "NAME": "Isolino group",
+      "NOTE": "isolino-5000",
+      "SOURCES": "Antolín F. et al. 2022 — https://doi.org/10.1016/j.jasrep.2022.103375 | Bassin L. et al. 2024 — https://doi.org/10.5281/zenodo.10998024 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-valais-neolithic",
+    "why": "Map 5000, item 5000bc-428 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "valais-neolithic-5000",
+    "properties": {
+      "NAME": "Early Neolithic of Valais",
+      "NOTE": "valais-neolithic-5000",
+      "SOURCES": "van Willigen S. et al. 2024 — https://doi.org/10.1057/s41599-024-02837-5 | Bassin L. et al. 2024 — https://doi.org/10.5281/zenodo.10998024 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-vbq-liguria",
+    "why": "Map 5000, item 5000bc-429 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vbq-liguria-5000",
+    "properties": {
+      "NAME": "Square-Mouthed Pottery culture (VBQ)",
+      "NOTE": "vbq-liguria-5000",
+      "SOURCES": "Sparacello V. S. et al. 2020 — https://doi.org/10.1016/j.quaint.2019.11.034 | Maggi R. et al. 2023 — https://arpi.unipi.it/handle/11568/1220308 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Liguria"
+    }
+  },
+  {
+    "id": "m5-stentinello",
+    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "stentinello-5000",
+    "properties": {
+      "NAME": "Stentinello culture",
+      "NOTE": "stentinello-5000",
+      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bova Marina Archaeological Project — https://www.arch.cam.ac.uk/research/projects/current-projects/bova-marina-archaeological-project-progetto-archeologico-bova-0 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Stentinello culture"
+    }
+  },
+  {
+    "id": "m5-kronio",
+    "why": "Map 5000, item 5000bc-435 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kronio-5000",
+    "properties": {
+      "NAME": "Kronio culture",
+      "NOTE": "kronio-5000",
+      "SOURCES": "Giannitrapani E. 2023 — https://doi.org/10.13131/unipi/nqrg-e274 | Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Stentinello culture"
+    }
+  },
+  {
+    "id": "m5-passo-di-corvo",
+    "why": "Map 5000, item 5000bc-436 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "passo-di-corvo-5000",
+    "properties": {
+      "NAME": "Passo di Corvo culture",
+      "NOTE": "passo-di-corvo-5000",
+      "SOURCES": "Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Skeates R. 1992. PhD thesis, University of Oxford | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-serra-dalto",
+    "why": "Map 5000, item 5000bc-437 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "serra-dalto-5000",
+    "properties": {
+      "NAME": "Serra d’Alto culture",
+      "NOTE": "serra-dalto-5000",
+      "SOURCES": "Torre E. 2019. PhD thesis, University of Bologna — https://amsdottorato.unibo.it/id/eprint/8759/ | Skeates R. 1992. PhD thesis, University of Oxford | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-catignano",
+    "why": "Map 5000, item 5000bc-438 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "catignano-5000",
+    "properties": {
+      "NAME": "Catignano culture",
+      "NOTE": "catignano-5000",
+      "SOURCES": "Guilbeau D. 2010 — https://bdr.parisnanterre.fr/theses/internet/2010PA100146-2.pdf | Skeates R. 1992. PhD thesis, University of Oxford | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-impressa-marche",
+    "why": "Map 5000, item 5000bc-439 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "impressa-marche-5000",
+    "properties": {
+      "NAME": "Impressed Ware (Impressa)",
+      "NOTE": "impressa-marche-5000",
+      "SOURCES": "Skeates R. 1992. PhD thesis, University of Oxford | Bagolini B., Biagi P. 1990. Oxford Journal of Archaeology 9: 1–23 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Impressed Ware (Impressa)",
+      "AREA": "Marche, Umbria and the Fucino basin"
+    }
+  },
+  {
+    "id": "m5-tyrrhenian-linear",
+    "why": "Map 5000, item 5000bc-440 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tyrrhenian-linear-5000",
+    "properties": {
+      "NAME": "Tyrrhenian Linear Pottery facies (Sasso, Sarteano)",
+      "NOTE": "tyrrhenian-linear-5000",
+      "SOURCES": "Skeates R. 1992. PhD thesis, University of Oxford | Lugliè C. 2018 — https://doi.org/10.1016/j.quaint.2017.12.032 | Antonioli F. et al. 2011. Quaternary International 232: 31–44 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-filiestru",
+    "why": "Map 5000, item 5000bc-441 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "filiestru-5000",
+    "properties": {
+      "NAME": "Filiestru culture",
+      "NOTE": "filiestru-5000",
+      "SOURCES": "Lugliè C. 2018 — https://doi.org/10.1016/j.quaint.2017.12.032 | Tykot R. H. 1995. PhD thesis, Harvard University"
+    }
+  },
+  {
+    "id": "m5-strette-a-petra",
+    "why": "Map 5000, item 5000bc-442 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "strette-a-petra-5000",
+    "properties": {
+      "NAME": "Strette–A Petra group",
+      "NOTE": "strette-a-petra-5000",
+      "SOURCES": "Lugliè C. 2018 — https://doi.org/10.1016/j.quaint.2017.12.032 | Pré-Actes du colloque «20 ans d’archéologie en Corse» 2017 — https://www.culture.gouv.fr/content/download/175815/file/Pr%C3%A9-Actes%20colloque.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Cardial Ware culture"
+    }
+  },
+  {
+    "id": "m5-malta-neolithic",
+    "why": "Map 5000, item 5000bc-443 (a). Applied 27.12.2026 (stage 101).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "malta-neolithic-5000",
+    "properties": {
+      "NAME": "Early Neolithic of Malta (Għar Dalam, Skorba)",
+      "NOTE": "malta-neolithic-5000",
+      "SOURCES": "Richard-Trémeau E. et al. 2023 — https://doi.org/10.1515/opar-2022-0310 | Speciale C. 2024 — https://doi.org/10.1007/s00334-023-00963-9 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
     }
   }
 ]
