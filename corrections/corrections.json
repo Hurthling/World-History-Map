@@ -4796,7 +4796,7 @@
   },
   {
     "id": "m8-beuron-bohemia",
-    "why": "Map 8000, Europe, item 3-111 (b) (accepted 23.10).",
+    "why": "Map 8000, Europe, item 3-111 (b) (accepted 23.10). Item 3-381 (a): extended to the Bohemian Paradise. Applied 28.12.2026 (stage 107).",
     "years": [
       -8000
     ],
@@ -4805,7 +4805,7 @@
     "properties": {
       "NAME": "Beuronian (Early Mesolithic)",
       "NOTE": "beuron-bohemia",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Arch14CZ — https://arch14.aiscr.cz | Pokorný P. et al. 2023 — https://doi.org/10.1007/s00334-022-00901-1 | Šída P. et al. 2011 — http://www.iansa.eu/papers/IANSA-2011-02-sida.pdf",
       "GROUP": "Beuronian (Early Mesolithic)",
       "AREA": "Northern Bohemia"
     }
@@ -4986,7 +4986,7 @@
   },
   {
     "id": "m8-adriatic-montenegro",
-    "why": "Map 8000, items 3-104, 3-111 a, 3-121 (24.10): Crvena Stijena and Seocka pećina — one area (hull of two 35 km circles) instead of two.",
+    "why": "Map 8000, items 3-104, 3-111 a, 3-121 (24.10): Crvena Stijena and Seocka pećina — one area (hull of two 35 km circles) instead of two. Item 3-383 (a): Odmut added. Applied 28.12.2026 (stage 107).",
     "years": [
       -8000
     ],
@@ -4995,7 +4995,7 @@
     "properties": {
       "NAME": "Mesolithic of the eastern Adriatic and Epirus",
       "NOTE": "adriatic-montenegro",
-      "SOURCES": "https://en.wikipedia.org/wiki/Crvena_Stijena | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://en.wikipedia.org/wiki/Crvena_Stijena | https://www.nature.com/articles/s41597-022-01118-7 | Borić D. et al. 2019 — https://doi.org/10.1017/eaa.2019.14",
       "GROUP": "Mesolithic of the eastern Adriatic and Epirus",
       "AREA": "Crvena Stijena and Seocka pećina (Montenegro)"
     }
@@ -8118,16 +8118,16 @@
   },
   {
     "id": "m6-beuron-bohemia",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-beuron-bohemia) with a new name or note.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-beuron-bohemia) with a new name or note. Item 6-506 (a): extended to the Bohemian Paradise, own outline. Applied 28.12.2026 (stage 107).",
     "years": [
       -6000
     ],
     "action": "add",
-    "shape": "m8-beuron-bohemia",
+    "shape": "m6-late-meso-bohemia",
     "properties": {
       "NAME": "Late Mesolithic of central Europe",
       "NOTE": "late-meso-bohemia-6000",
-      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | Arch14CZ — https://arch14.aiscr.cz | Šída P. et al. 2011 — http://www.iansa.eu/papers/IANSA-2011-02-sida.pdf",
       "GROUP": "Late Mesolithic of central Europe",
       "AREA": "Northern Bohemia"
     }
@@ -8313,7 +8313,7 @@
   },
   {
     "id": "m6-karanovo",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122. Item 6-492 (a): without the mislocated Dzhulyunitsa point. Applied 26.12.2026 (stage 100).",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122. Item 6-492 (a): without the mislocated Dzhulyunitsa point. Applied 26.12.2026 (stage 100). Items 6-509 (a), 6-510 (a): Ashagi Pinar and Hoca Cesme. Applied 28.12.2026 (stage 107).",
     "years": [
       -6000
     ],
@@ -8322,7 +8322,7 @@
     "properties": {
       "NAME": "Early Neolithic of the Balkans",
       "NOTE": "karanovo-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Karanovo_culture | https://www.nature.com/articles/s41597-022-01118-7",
+      "SOURCES": "https://en.wikipedia.org/wiki/Karanovo_culture | https://www.nature.com/articles/s41597-022-01118-7 | Akyol Ş., Nergiz Ş., Özdoğan E. 2022 — https://doi.org/10.26650/anar.2022.1126062 | Özdoğan M. 2013. The Neolithic in Turkey 5: 167–269",
       "GROUP": "Early Neolithic of the Balkans",
       "AREA": "Karanovo I"
     }
@@ -8377,31 +8377,16 @@
   },
   {
     "id": "m6-turkish-thrace",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122 (f). Item 6-218 (a, 13.11): extended to the Iznik and Yenişehir basins and Aktopraklık.",
+    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-122 (f). Item 6-218 (a, 13.11): extended to the Iznik and Yenişehir basins and Aktopraklık. Item 6-510 (a): without Hoca Cesme, renamed. Applied 28.12.2026 (stage 107).",
     "years": [
       -6000
     ],
     "action": "add",
     "shape": "m6-turkish-thrace",
     "properties": {
-      "NAME": "Neolithic of Turkish Thrace and the Marmara (Fikirtepe)",
+      "NAME": "Neolithic of the Sea of Marmara (Fikirtepe)",
       "NOTE": "turkish-thrace-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Fikirtepe | https://www.nature.com/articles/s41597-022-01118-7"
-    }
-  },
-  {
-    "id": "m6-knossos",
-    "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-124. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
-    "years": [
-      -6000,
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-knossos",
-    "properties": {
-      "NAME": "Early Neolithic of Crete (Knossos)",
-      "NOTE": "knossos-6000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Knossos | https://www.nature.com/articles/s41597-022-01118-7"
+      "SOURCES": "https://en.wikipedia.org/wiki/Fikirtepe | https://www.nature.com/articles/s41597-022-01118-7 | Özdoğan M. 2013. The Neolithic in Turkey 5: 167–269"
     }
   },
   {
@@ -14533,33 +14518,6 @@
     }
   },
   {
-    "id": "m5-cardial-source",
-    "why": "Map 5000, items 5000bc-12 (a) and 415 (a): candidate shown until the review of Iberia and Italy. Applied 26.12.2026 (stage 100). Items 5000bc-432 (a), 444 (a): Italy, Corsica, Sardinia and the Alps cut out. Applied 27.12.2026 (stage 101). Item 5000bc-457: Iberia cut out. Applied 27.12.2026 (stage 104).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "cardial-source-5000",
-    "properties": {
-      "NAME": "Cardial Ware culture",
-      "SOURCES": "historical-basemaps (GPL-3.0) — https://github.com/aourednik/historical-basemaps"
-    }
-  },
-  {
-    "id": "m5-color-dimini",
-    "why": "Map 5000, step 5 (5000bc-13, 21.11.2026): source candidate shown until the review of its part of the world; colour 7 so that no zone of the same colour is closer than 2000 km.",
-    "years": [
-      -5000
-    ],
-    "action": "set",
-    "where": {
-      "NAME": "Dimini"
-    },
-    "set": {
-      "COLOR": 7
-    }
-  },
-  {
     "id": "m5-zhaobaogou",
     "why": "Map 5000, item 5000bc-243 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
     "years": [
@@ -15923,7 +15881,7 @@
   },
   {
     "id": "m5-lbk-germany",
-    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100). Item 5000bc-421 (a): joined with m5-lbk-paris-basin, rounded, the eastern part restored. Applied 27.12.2026 (stage 101). Item 5000bc-461: Bohemia - Transdanubia, Silesia and Little Poland joined. Applied 27.12.2026 (stage 104).",
+    "why": "Map 5000, item 5000bc-401 (a). Applied 26.12.2026 (stage 100). Item 5000bc-421 (a): joined with m5-lbk-paris-basin, rounded, the eastern part restored. Applied 27.12.2026 (stage 101). Item 5000bc-461: Bohemia - Transdanubia, Silesia and Little Poland joined. Applied 27.12.2026 (stage 104). Item 5000bc-475 (a): card line. Applied 28.12.2026 (stage 107).",
     "years": [
       -5000
     ],
@@ -15932,7 +15890,7 @@
     "properties": {
       "NAME": "Linear Pottery culture (LBK)",
       "NOTE": "lbk-central-europe-5000",
-      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009 | Tkáč P., Kolář J. 2021 — https://doi.org/10.5334/joad.85 | Masclans A. et al. 2025 — https://doi.org/10.1007/s10963-025-09201-8 | Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oberc T. et al. 2022",
+      "SOURCES": "Denaire A. et al. 2017 — https://doi.org/10.1007/s10816-016-9307-x | Jeunesse C. et al. 2019. Mémoires d’Archéologie du Grand-Est 3: 55–108 | Cziesla E. 2008 | Kirschneck E. 2021 — https://doi.org/10.1515/opar-2020-0195 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Denaire A. 2009 — https://doi.org/10.1017/S0033822200056009 | Tkáč P., Kolář J. 2021 — https://doi.org/10.5334/joad.85 | Masclans A. et al. 2025 — https://doi.org/10.1007/s10963-025-09201-8 | Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oberc T. et al. 2022 | Ptáková M. et al. 2023 — https://doi.org/10.1080/14614103.2021.1985918 | Vondrovský V. et al. 2024. At the edge of Neolithic transition. Antiquity, Project Gallery | Arch14CZ — https://arch14.aiscr.cz",
       "AREA": "From the Marne to the upper Vistula"
     }
   },
@@ -16593,17 +16551,16 @@
   },
   {
     "id": "m5-sopot",
-    "why": "Map 5000, item 5000bc-463 (a). Applied 27.12.2026 (stage 104).",
+    "why": "Map 5000, item 5000bc-463 (a). Applied 27.12.2026 (stage 104). Item 5000bc-478 (a): one zone with Slavonia and northern Bosnia. Applied 28.12.2026 (stage 107).",
     "years": [
       -5000
     ],
     "action": "add",
-    "shape": "sopot-transdanubia-5000",
+    "shape": "sopot-5000",
     "properties": {
       "NAME": "Sopot culture",
-      "NOTE": "sopot-transdanubia-5000",
-      "SOURCES": "Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oross K. et al. 2016 — https://orca.cardiff.ac.uk/id/eprint/91265/ | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
-      "AREA": "Southern Transdanubia"
+      "NOTE": "sopot-5000",
+      "SOURCES": "Náfrádi K., Barna G., Sümegi P. 2015. Journal of Archaeological Science: Reports 1: 8–20 | Oross K. et al. 2016 — https://orca.cardiff.ac.uk/id/eprint/91265/ | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Krznarić Škrivanko M. 2024 — https://hrcak.srce.hr/en/file/476659 | Obelić B. et al. 2004 — https://doi.org/10.1017/S0033822200039564 | Botić K. 2018 — https://doi.org/10.26493/2350-5443.6(1)89-100 | Vander Linden M. et al. 2014 — https://doi.org/10.5644/Godisnjak.CBI.ANUBiH-43.35"
     }
   },
   {
@@ -16707,6 +16664,420 @@
       "NAME": "Banat culture",
       "NOTE": "banat-5000",
       "SOURCES": "Drașovean F. 2014. Analele Banatului XXII: 33–67 | Whittle A. et al. 2016. Documenta Praehistorica 43"
+    }
+  },
+  {
+    "id": "m5-remove-dimini-source",
+    "why": "Map 5000, item 5000bc-496 (a): the source zone is replaced by m5-thessaly-ln and neighbours. Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Dimini"
+    }
+  },
+  {
+    "id": "m5-karanovo-iv",
+    "why": "Map 5000, item 5000bc-487 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "karanovo-iv-5000",
+    "properties": {
+      "NAME": "Karanovo IV culture",
+      "NOTE": "karanovo-iv-5000",
+      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Özdoğan M. 2013. The Neolithic in Turkey 5: 167–269 | Reingruber A., Thissen L. 2017. The 14SEA Project — www.14sea.org | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Upper Thrace"
+    }
+  },
+  {
+    "id": "m5-toptepe",
+    "why": "Map 5000, item 5000bc-488 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "toptepe-5000",
+    "properties": {
+      "NAME": "Karanovo IV culture",
+      "NOTE": "toptepe-5000",
+      "SOURCES": "Özdoğan M. 2013. The Neolithic in Turkey 5: 167–269 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Sea of Marmara coast (Toptepe)"
+    }
+  },
+  {
+    "id": "m5-paradimi",
+    "why": "Map 5000, item 5000bc-489 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "paradimi-5000",
+    "properties": {
+      "NAME": "Paradimi culture",
+      "NOTE": "paradimi-5000",
+      "SOURCES": "Urem-Kotsou D. et al. 2026 — https://doi.org/10.1007/s12520-026-02520-7 | Ammerman A. J. et al. 2008 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-topolnitsa-akropotamos",
+    "why": "Map 5000, item 5000bc-490 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "topolnitsa-akropotamos-5000",
+    "properties": {
+      "NAME": "Topolnitsa–Akropotamos culture",
+      "NOTE": "topolnitsa-akropotamos-5000",
+      "SOURCES": "Vajsov I., Grębska-Kulow M., Vandeva G. 2026 — https://doi.org/10.2139/ssrn.6539071 | Reingruber A., Thissen L. 2017. The 14SEA Project — www.14sea.org | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-kurilo",
+    "why": "Map 5000, item 5000bc-491 (a), 506 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kurilo-5000",
+    "properties": {
+      "NAME": "Kurilo culture",
+      "NOTE": "kurilo-5000",
+      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503",
+      "AREA": "Sofia Basin"
+    }
+  },
+  {
+    "id": "m5-brenitsa",
+    "why": "Map 5000, item 5000bc-506 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "brenitsa-5000",
+    "properties": {
+      "NAME": "Kurilo culture",
+      "NOTE": "brenitsa-5000",
+      "SOURCES": "Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503 | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Николов Б. 1986. Археология 4: 5–17",
+      "AREA": "Lower Iskar (Brenitsa)"
+    }
+  },
+  {
+    "id": "m5-usoe",
+    "why": "Map 5000, item 5000bc-492 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "usoe-5000",
+    "properties": {
+      "NAME": "Usoe culture",
+      "NOTE": "usoe-5000",
+      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Reingruber A., Thissen L. 2017. The 14SEA Project — www.14sea.org | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-hotnitsa",
+    "why": "Map 5000, item 5000bc-493 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "hotnitsa-5000",
+    "properties": {
+      "NAME": "Hotnitsa culture",
+      "NOTE": "hotnitsa-5000",
+      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Reingruber A., Thissen L. 2017. The 14SEA Project — www.14sea.org"
+    }
+  },
+  {
+    "id": "m5-hamangia",
+    "why": "Map 5000, item 5000bc-494 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "hamangia-5000",
+    "properties": {
+      "NAME": "Hamangia culture",
+      "NOTE": "hamangia-5000",
+      "SOURCES": "Carozza L. et al. 2020 — https://cercetari-arheologice.ro/wp-content/uploads/2020/09/CercetariArheologice_27-art.05-Carozza_compressed.pdf | Voinea V., Neagu G. 2006. Studii de Preistorie 3: 149–161 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-ugurlu",
+    "why": "Map 5000, item 5000bc-495 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "ugurlu-5000",
+    "properties": {
+      "NAME": "Neolithic of Gökçeada (Uğurlu)",
+      "NOTE": "ugurlu-5000",
+      "SOURCES": "Atici L. et al. 2017 — https://doi.org/10.1371/journal.pone.0186519 | Erdoğu B. et al. 2022 — https://www.persee.fr/doc/mcarh_1220-5222_2022_num_18_1_2266 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-thessaly-ln",
+    "why": "Map 5000, item 5000bc-496 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "thessaly-ln-5000",
+    "properties": {
+      "NAME": "Late Neolithic of Thessaly (Tsangli–Arapi)",
+      "NOTE": "thessaly-ln-5000",
+      "SOURCES": "Reingruber A. et al. 2017. Documenta Praehistorica 44: 34–53 — https://doi.org/10.4312/dp.44.3 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-w-macedonia-ln",
+    "why": "Map 5000, item 5000bc-497 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "w-macedonia-ln-5000",
+    "properties": {
+      "NAME": "Late Neolithic of Western Macedonia (Dispilio)",
+      "NOTE": "dispilio-5000",
+      "SOURCES": "Facorellis Y., Sofronidou M., Hourmouziadis G. 2014 — https://doi.org/10.2458/56.17456 | Maniatis Y. 2011 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-s-greece-ln",
+    "why": "Map 5000, item 5000bc-498 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "s-greece-ln-5000",
+    "properties": {
+      "NAME": "Late Neolithic of southern Greece",
+      "NOTE": "southern-greece-5000",
+      "SOURCES": "Bonga L. 2013. Late Neolithic Pottery from Mainland Greece — https://scholarshare.temple.edu/handle/20.500.12613/831 | Mee C. et al. 2014. Annual of the British School at Athens 109 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Central Greece, Attica and the Peloponnese"
+    }
+  },
+  {
+    "id": "m5-drakaina",
+    "why": "Map 5000, item 5000bc-499 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "drakaina-5000",
+    "properties": {
+      "NAME": "Late Neolithic of southern Greece",
+      "NOTE": "drakaina-5000",
+      "SOURCES": "Stratouli G., Metaxas O. 2009. P@lethnology 2 — https://blogs.univ-tlse2.fr/palethnologie/wp-content/files/2009/en-GB/Palethnology-2009-GB-15-Stratouli-Metaxas.pdf | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Ionian Islands (Drakaina Cave)"
+    }
+  },
+  {
+    "id": "m5-saliagos",
+    "why": "Map 5000, item 5000bc-500 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "saliagos-5000",
+    "properties": {
+      "NAME": "Saliagos culture",
+      "NOTE": "saliagos-5000",
+      "SOURCES": "Bonga L. 2022. Analecta Archaeologica Ressoviensia 17 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-knossos",
+    "why": "Map 5000, item 5000bc-501 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "m6-knossos",
+    "properties": {
+      "NAME": "Early Neolithic of Crete (Knossos)",
+      "NOTE": "knossos-5000",
+      "SOURCES": "Douka K. et al. 2017 — https://doi.org/10.15184/aqy.2017.29 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-tigani",
+    "why": "Map 5000, item 5000bc-502 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tigani-5000",
+    "properties": {
+      "NAME": "Late Neolithic of the eastern Aegean islands (Tigani, Emporio)",
+      "NOTE": "tigani-5000",
+      "SOURCES": "Menelaou S., Kouka O. 2022 — https://doi.org/10.1017/S0068245422000041 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-makriyalos",
+    "why": "Map 5000, item 5000bc-503 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "makriyalos-5000",
+    "properties": {
+      "NAME": "Late Neolithic of Central Macedonia (Makriyalos)",
+      "NOTE": "makriyalos-5000",
+      "SOURCES": "Maniatis Y., Pappa M. 2020 — https://doi.org/10.1017/RDC.2020.12 | Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100"
+    }
+  },
+  {
+    "id": "m5-sidari",
+    "why": "Map 5000, item 5000bc-505 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "sidari-5000",
+    "properties": {
+      "NAME": "Late Neolithic of Corfu (Sidari)",
+      "NOTE": "sidari-5000",
+      "SOURCES": "Berger J.-F., Metallinou G., Guilaine J. 2014. Vers une révision de la transition méso-néolithique sur le site de Sidari (Corfou, Grèce): 209–228 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-danilo-dalmatia",
+    "why": "Map 5000, item 5000bc-476 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "danilo-dalmatia-5000",
+    "properties": {
+      "NAME": "Danilo culture",
+      "NOTE": "danilo-dalmatia-5000",
+      "SOURCES": "Forenbaher S. et al. 2013 — https://doi.org/10.1179/1461957113Y.0000000038 | McClure S. B. et al. 2014. Radiocarbon 56 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Dalmatia"
+    }
+  },
+  {
+    "id": "m5-danilo-vlaska",
+    "why": "Map 5000, item 5000bc-477 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "danilo-vlaska-5000",
+    "properties": {
+      "NAME": "Danilo culture",
+      "NOTE": "danilo-vlaska-5000",
+      "SOURCES": "Forenbaher S. et al. 2013 — https://doi.org/10.1179/1461957113Y.0000000038 | Biagi P. et al. 2008. The Iron Gates in Prehistory: 251–260 — https://hdl.handle.net/11568/989298 | Bagolini B., Biagi P. 1990 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7",
+      "AREA": "Istria, Kvarner and the Trieste Karst (Danilo–Vlaška)"
+    }
+  },
+  {
+    "id": "m5-korenovo",
+    "why": "Map 5000, item 5000bc-479 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "korenovo-5000",
+    "properties": {
+      "NAME": "Korenovo culture",
+      "NOTE": "korenovo-5000",
+      "SOURCES": "Botić K. 2018 — https://doi.org/10.26493/2350-5443.6(1)89-100"
+    }
+  },
+  {
+    "id": "m5-butmir",
+    "why": "Map 5000, item 5000bc-480 (b). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "butmir-5000",
+    "properties": {
+      "NAME": "Kakanj–Butmir culture",
+      "NOTE": "butmir-5000",
+      "SOURCES": "Vander Linden M. et al. 2014 — https://doi.org/10.5644/Godisnjak.CBI.ANUBiH-43.35 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-vinca-central",
+    "why": "Map 5000, item 5000bc-481 (a), 482 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vinca-central-5000",
+    "properties": {
+      "NAME": "Vinča culture",
+      "NOTE": "vinca-5000",
+      "SOURCES": "Whittle A. et al. 2016. Documenta Praehistorica 43 | Vander Linden M. et al. 2014 — https://doi.org/10.5644/Godisnjak.CBI.ANUBiH-43.35 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7 | Ballmer A. et al. 2026 — https://doi.org/10.1017/ppr.2026.10085",
+      "AREA": "Central Balkans"
+    }
+  },
+  {
+    "id": "m5-pelagonia-ln",
+    "why": "Map 5000, item 5000bc-483 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "pelagonia-5000",
+    "properties": {
+      "NAME": "Late Neolithic of Pelagonia",
+      "NOTE": "pelagonia-5000",
+      "SOURCES": "Naumov G. 2023. In: Relatively Absolute. Belgrade | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m6-krumlovsky-les",
+    "why": "Map 6000, item 6-507 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -6000
+    ],
+    "action": "add",
+    "shape": "m6-krumlovsky-les",
+    "properties": {
+      "NAME": "Late Mesolithic of central Europe",
+      "NOTE": "krumlovsky-les-6000",
+      "SOURCES": "Oliva M. 2019. Anthropos 40 (N. S. 32) | Oliva M. 2020. Acta Musei Moraviae, Scientiae sociales 105: 167–179 | Arch14CZ — https://arch14.aiscr.cz",
+      "GROUP": "Late Mesolithic of central Europe",
+      "AREA": "Southern Moravia (Krumlovský les)"
+    }
+  },
+  {
+    "id": "m8-south-moravia",
+    "why": "Map 8000, item 3-382 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -8000
+    ],
+    "action": "add",
+    "shape": "m8-south-moravia",
+    "properties": {
+      "NAME": "Early Mesolithic of southern Moravia",
+      "NOTE": "south-moravia-8000",
+      "SOURCES": "Oliva M. 2018. Acta Musei Moraviae, Scientiae sociales 103: 3–33 | Oliva M. 2020. Acta Musei Moraviae, Scientiae sociales 105: 167–179 | Arch14CZ — https://arch14.aiscr.cz"
+    }
+  },
+  {
+    "id": "m2-bohemian-paradise",
+    "why": "Map 10 000, item 237 (a). Applied 28.12.2026 (stage 107).",
+    "years": [
+      -10000
+    ],
+    "action": "add",
+    "shape": "m2-bohemian-paradise",
+    "properties": {
+      "NAME": "Late Palaeolithic of the Bohemian Paradise",
+      "NOTE": "bohemian-paradise-10000",
+      "SOURCES": "Šída P., Pokorný P. 2020 | Arch14CZ — https://arch14.aiscr.cz"
     }
   }
 ]
