@@ -175,7 +175,7 @@ function loadOpen(o) {
     }
   }
   const stats = { p3k14c: base.length, nerd: 0, nerdDup: 0, china: 0, chinaDup: 0, chinaDupNear: 0, chinaAmbig: 0, chinaConflict: 0,
-    arch14cz: 0, arch14czDup: 0, arch14czDupNear: 0, arch14czAmbig: 0, arch14czConflict: 0,
+    arch14cz: 0, arch14czDup: 0, arch14czDupNear: 0, arch14czAmbig: 0, arch14czConflict: 0, arch14czDoubts: 0,
     opis: 0, opisNoPlace: 0, opisDup: 0, opisAuthor: 0, opisGroup: 0, opisSkip: 0, moved: 0, doubts: 0, doubtsLost: [] };
   const extra = [], MOVE = new Map(), CONFLICT = new Map();
   if (!useNerd && !useOpis && !useChina && !useCz) return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
@@ -304,6 +304,17 @@ function loadOpen(o) {
     const own = new Set(rows.flatMap(r => labKeys(r[zc.LabID]))), seen = new Set(), joins = new Map(), added = [];
     const sid = r => r[zc.SiteName];
     const join1 = (r, h) => { const s = sid(r); if (!joins.has(s)) joins.set(s, new Map()); const m = joins.get(s); m.set(h.key, (m.get(h.key) || 0) + 1); };
+    // the authors' doubt about a date an earlier base has: shown at that date (item С-48)
+    const doubtAt = (r, hs) => {
+      if (!r[zc.Problem]) return;
+      const t = '⚠ Arch14CZ: ' + short(r[zc.Problem], 90);
+      for (const h of hs) {
+        if (h.note) { h.note.push(t); continue; }   // NERD, China
+        const n = normLab(h.lab), was = CONFLICT.get(n);
+        CONFLICT.set(n, was && !was.includes(t) ? was + ' · ' + t : t);
+      }
+      stats.arch14czDoubts++;
+    };
     for (const r of rows) {
       const age = +r[zc.Age], err = +r[zc.Error], lat = +r[zc.Lat], lon = +r[zc.Long], lab = r[zc.LabID], keys = labKeys(lab), note = [];
       const at = h => km(h.lat, h.lon, lat, lon), text = h => `${h.origin} ${Math.round(h.age)} ± ${Math.round(h.err)}`;
@@ -311,7 +322,7 @@ function loadOpen(o) {
       if (keys.length) seen.add(keys[0] + '|' + age);
       const hits = [...new Set(keys.flatMap(k => L.get(k) || []))];
       const same = hits.filter(h => Math.abs(h.age - age) <= 1);
-      if (same.length) { for (const h of same) if (at(h) <= 30) join1(r, h); stats.arch14czDup++; continue; }
+      if (same.length) { for (const h of same) if (at(h) <= 30) join1(r, h); doubtAt(r, same); stats.arch14czDup++; continue; }
       if (hits.length) {
         const here = hits.filter(h => at(h) <= 30);
         note.push(here.length ? '⚠ тот же лаб. номер, другой возраст: ' + [...new Set(here.map(text))].join('; ') + ' — разобрать по первой публикации (С-47)'
@@ -329,7 +340,7 @@ function loadOpen(o) {
           .filter(h => Math.abs(h.age - age) <= 1 && Math.abs(h.err - err) <= 1 && at(h) <= 30 && !labKeys(h.lab).some(k => own.has(k)));
         const nums = new Set(cand.map(h => labKeys(h.lab)[0]).filter(Boolean)), odd = age % 10 && err % 5;
         if (cand.length && nums.size <= 1 && (keys.length ? odd || cand.some(h => digitsAlike(lab, h.lab)) : cand.some(h => at(h) <= 3))) {
-          join1(r, cand[0]); stats.arch14czDupNear++; continue;
+          join1(r, cand[0]); doubtAt(r, [cand[0]]); stats.arch14czDupNear++; continue;
         }
         if (cand.length) {
           note.push('возможно, та же дата: ' + cand.slice(0, 3).map(h => `${h.origin} ${h.lab || '—'} (${h.name})`).join(', ') + ' — не слито');
