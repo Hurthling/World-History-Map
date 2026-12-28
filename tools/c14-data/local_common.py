@@ -8,7 +8,7 @@
 # local-bases.tsv; tools/c14-load.mjs does not change.
 #
 # write_local(label, rows): keeps only the dates p3k14c, NERD, the Chinese
-# databank and LASOLES do not have, calibrates them (IntCal20, tools/c14.mjs --test) and writes
+# databank and Arch14CZ do not have, calibrates them (IntCal20, tools/c14.mjs --test) and writes
 # the file named in local-bases.tsv with the columns of corrections/source-dates.tsv.
 #   rows: dicts with site, detail (level, context), district («…, Country» — the
 #   country last), lab, age, err, material, culture, note, source; optional lat, lon.
@@ -52,7 +52,7 @@ def open_bases():
     for f, labs, a, e, la, lo, n, o in (('p3k14c.csv.gz', ('LabID',), 'Age', 'Error', 'Lat', 'Long', 'SiteName', 'p3k14c'),
                                         ('nerd.csv.gz', ('LabID', 'OthLabID'), 'CRA', 'Error', 'Latitude', 'Longitude', 'SiteName', 'NERD'),
                                         ('china.csv.gz', ('LabID',), 'Age', 'Error', 'Lat', 'Long', 'SiteName', 'China'),
-                                        ('lasoles.csv.gz', ('LabID',), 'Age', 'Error', 'Lat', 'Long', 'SiteName', 'LASOLES')):
+                                        ('arch14cz.csv.gz', ('LabID',), 'Age', 'Error', 'Lat', 'Long', 'SiteName', 'Arch14CZ')):
         for r in csv.DictReader(gzip.open(os.path.join(HERE, f), 'rt', encoding='utf-8')):
             try: d = dict(age=float(r[a]), err=float(r[e]), lat=float(r[la]), lon=float(r[lo]), site=r[n], base=o)
             except ValueError: continue
