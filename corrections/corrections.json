@@ -8446,20 +8446,6 @@
     }
   },
   {
-    "id": "m5-dniester-bug",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-dniester-bug) by the zone registry — same outline, name and colour; own card dniester-bug-5000 (the 6000* card speaks of 6000 BC).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m6-dniester-bug",
-    "properties": {
-      "NAME": "Late Mesolithic of the Dniester and Southern Bug (Grebeniki; early Buh-Dniester)",
-      "NOTE": "dniester-bug-5000",
-      "SOURCES": "https://en.wikipedia.org/wiki/Bug%E2%80%93Dniester_culture | https://www.nature.com/articles/s41597-022-01118-7"
-    }
-  },
-  {
     "id": "m6-rakushechny-yar",
     "why": "Map 6000*, package \"Europe\" (owner decisions 06.11, applied 06.11): item 6-130. 17.11 (item 6-247 c): boundary with the lower Seversky Donets - midline between the nearest finds.",
     "years": [
@@ -15838,7 +15824,7 @@
   },
   {
     "id": "m5-neman",
-    "why": "Map 5000, item 5000bc-395 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-395 (a). Applied 26.12.2026 (stage 100). Items 5000bc-518, 509, 513: the south and the Kyiv corner cut off. Applied 29.12.2026 (stage 109).",
     "years": [
       -5000
     ],
@@ -16737,7 +16723,7 @@
   },
   {
     "id": "m5-kurilo",
-    "why": "Map 5000, item 5000bc-491 (a), 506 (a). Applied 28.12.2026 (stage 107).",
+    "why": "Map 5000, item 5000bc-491 (a), 506 (a). Applied 28.12.2026 (stage 107). Item 5000bc-519 (a): without Brenitsa. Applied 29.12.2026 (stage 109).",
     "years": [
       -5000
     ],
@@ -16746,23 +16732,7 @@
     "properties": {
       "NAME": "Kurilo culture",
       "NOTE": "kurilo-5000",
-      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503",
-      "AREA": "Sofia Basin"
-    }
-  },
-  {
-    "id": "m5-brenitsa",
-    "why": "Map 5000, item 5000bc-506 (a). Applied 28.12.2026 (stage 107).",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "brenitsa-5000",
-    "properties": {
-      "NAME": "Kurilo culture",
-      "NOTE": "brenitsa-5000",
-      "SOURCES": "Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503 | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Николов Б. 1986. Археология 4: 5–17",
-      "AREA": "Lower Iskar (Brenitsa)"
+      "SOURCES": "Mantu C.-M. 1998. Cercetări Istorice XVII: 83–100 | Markova H. 2023 — https://doi.org/10.57573/be-ja.13.1-24 | Tsirtsoni Z. 2016. The Human Face of Radiocarbon, ch. 1 — https://books.openedition.org/momeditions/503"
     }
   },
   {
@@ -17078,6 +17048,149 @@
       "NAME": "Late Palaeolithic of the Bohemian Paradise",
       "NOTE": "bohemian-paradise-10000",
       "SOURCES": "Šída P., Pokorný P. 2020 | Arch14CZ — https://arch14.aiscr.cz"
+    }
+  },
+  {
+    "id": "m5-boian",
+    "why": "Map 5000, item 5000bc-507 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "boian-5000",
+    "properties": {
+      "NAME": "Boian culture",
+      "NOTE": "boian-5000",
+      "SOURCES": "Stratton S. et al. 2018. Radiocarbon 61: 319–346 — https://doi.org/10.1017/RDC.2018.34 | Garvăn D., Frînculeasa A. 2021. Sprawozdania Archeologiczne 73 — https://doi.org/10.23858/SA/73.2021.1.2592 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-vadastra",
+    "why": "Map 5000, item 5000bc-508 (a), 519 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "vadastra-5000",
+    "properties": {
+      "NAME": "Vădastra culture",
+      "NOTE": "vadastra-5000",
+      "SOURCES": "Reingruber A., Thissen L. 2017. The 14SEA Project — www.14sea.org | Garvăn D., Frînculeasa A. 2021. Sprawozdania Archeologiczne 73 — https://doi.org/10.23858/SA/73.2021.1.2592 | Найденова Е. 2008. Керамиката тип Вадастра на юг от река Дунав. В: Гюрова М. (ред.). Праисторически проучвания в България: новите предизвикателства. София: 141–148 | Whittle A. et al. 2016. Documenta Praehistorica 43"
+    }
+  },
+  {
+    "id": "m5-lbk-east",
+    "why": "Map 5000, item 5000bc-509 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "lbk-volhynia-moldova-5000",
+    "properties": {
+      "NAME": "Linear Pottery culture (LBK)",
+      "NOTE": "lbk-east-5000",
+      "SOURCES": "Kiosak D. 2024. Modelling the Rhythm of Neolithisation. Antichistica 41 — https://doi.org/10.30687/978-88-6969-851-4 | Kiosak D. et al. 2024. Radiocarbon 66 — https://doi.org/10.1017/RDC.2024.88 | Kiosak D., Kotova N. 2026. Archeologické rozhledy — https://doi.org/10.35686/AR.2026.321 | Kiosak D. et al. 2021. Radiocarbon 63: 121–137 — https://doi.org/10.1017/RDC.2020.120",
+      "AREA": "From Volhynia to Moldova"
+    }
+  },
+  {
+    "id": "m5-bug-dniester",
+    "why": "Map 5000, item 5000bc-511 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "bug-dniester-5000",
+    "properties": {
+      "NAME": "Bug–Dniester culture",
+      "NOTE": "dniester-bug-5000",
+      "SOURCES": "Haskevych D. et al. 2020. Археологія і давня історія України 37: 310–328 — https://doi.org/10.37445/adiu.2020.04.26 | Kiosak D. 2024. Modelling the Rhythm of Neolithisation. Antichistica 41 — https://doi.org/10.30687/978-88-6969-851-4 | Kiosak D. et al. 2021. Radiocarbon 63: 121–137 — https://doi.org/10.1017/RDC.2020.120"
+    }
+  },
+  {
+    "id": "m5-azov-dnieper",
+    "why": "Map 5000, item 5000bc-512 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "azov-dnieper-5000",
+    "properties": {
+      "NAME": "Azov–Dnieper culture",
+      "NOTE": "azov-dnieper-5000",
+      "SOURCES": "Kotova N. 2018. Sprawozdania Archeologiczne 70: 47–66 — https://doi.org/10.23858/SA70.2018.003 | Lillie M. et al. 2009. Journal of Archaeological Science 36: 256–264 — https://doi.org/10.1016/j.jas.2008.09.005 | Kiosak D. 2024. Modelling the Rhythm of Neolithisation. Antichistica 41 — https://doi.org/10.30687/978-88-6969-851-4"
+    }
+  },
+  {
+    "id": "m5-kyiv-cherkasy",
+    "why": "Map 5000, item 5000bc-513 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "kyiv-cherkasy-5000",
+    "properties": {
+      "NAME": "Dnieper–Donets community",
+      "NOTE": "kyiv-cherkasy-5000",
+      "SOURCES": "Lillie M. et al. 2009. Journal of Archaeological Science 36: 256–264 — https://doi.org/10.1016/j.jas.2008.09.005 | Kiosak D. 2024. Modelling the Rhythm of Neolithisation. Antichistica 41 — https://doi.org/10.30687/978-88-6969-851-4 | Тимофеев В. И. и др. 2004. Радиоуглеродная хронология неолита Северной Евразии",
+      "AREA": "Middle Dnieper (Kyiv–Cherkasy culture)"
+    }
+  },
+  {
+    "id": "m5-desna",
+    "why": "Map 5000, item 5000bc-514 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "desna-5000",
+    "properties": {
+      "NAME": "Dnieper–Donets community",
+      "NOTE": "desna-5000",
+      "SOURCES": "Тимофеев В. И. и др. 2004. Радиоуглеродная хронология неолита Северной Евразии | Kiosak D. 2024. Modelling the Rhythm of Neolithisation. Antichistica 41 — https://doi.org/10.30687/978-88-6969-851-4",
+      "AREA": "Desna and Seim"
+    }
+  },
+  {
+    "id": "m5-orel-donets",
+    "why": "Map 5000, item 5000bc-515 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "orel-donets-5000",
+    "properties": {
+      "NAME": "Late Neolithic of the Seversky Donets (Orel–Donets culture)",
+      "NOTE": "orel-donets-5000",
+      "SOURCES": "Манько В. А., Телиженко С. А. 2003 | Тимофеев В. И. и др. 2004. Радиоуглеродная хронология неолита Северной Евразии"
+    }
+  },
+  {
+    "id": "m5-tash-air",
+    "why": "Map 5000, item 5000bc-516 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "tash-air-5000",
+    "properties": {
+      "NAME": "Tash-Air culture",
+      "NOTE": "tash-air-5000",
+      "SOURCES": "Яневич О. О. 2019. Vita Antiqua 11: 116–136 — https://doi.org/10.37098/VA-2019-11-116-137"
+    }
+  },
+  {
+    "id": "m5-alekseevka",
+    "why": "Map 5000, item 5000bc-517 (a). Applied 29.12.2026 (stage 109).",
+    "years": [
+      -5000
+    ],
+    "action": "add",
+    "shape": "alekseevka-5000",
+    "properties": {
+      "NAME": "Alekseevka culture",
+      "NOTE": "alekseevka-5000",
+      "SOURCES": "Яневич О. О. 2019. Vita Antiqua 11: 116–136 — https://doi.org/10.37098/VA-2019-11-116-137"
     }
   }
 ]

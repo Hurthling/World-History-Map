@@ -1,0 +1,105 @@
+pick-colors 2026-12-29 10:01 — maps -10000 -8000 -6000 -5000; current (still being reviewed): -5000
+penalty of the free keys: 32358 → 4554
+
+Colours (key — maps — was → proposed — why):
+   8  "Boian culture" [-5000] — was 2 (hash) → 8 — picked
+   5  "Vădastra culture" [-5000] — was 17 (hash) → 5 — picked
+  20  "Azov–Dnieper culture" [-5000] — was 5 (hash) → 20 — picked
+   7  "Dnieper–Donets community" [-5000] — was 7 (hash) → 7 — picked
+  21  "Late Neolithic of the Seversky Donets (Orel–Donets culture)" [-5000] — was 14 (hash) → 21 — picked
+   0  "Tash-Air culture" [-5000] — was 12 (hash) → 0 — picked
+  12  "Alekseevka culture" [-5000] — was 3 (hash) → 12 — picked
+
+check-colors warnings per map, before → after:
+  -10000 (closed): 78 → 78
+  -8000 (closed): 132 → 132
+  -6000 (closed): 314 → 314
+  -5000: 588 → 582
+
+New warnings (were not there before) that involve a key of the package (70):
+  -5000: similar colours 3/5 (difference 8.2): "Janisławice culture" — "Vădastra culture", 680 km   — the script found nothing better
+  -5000: similar colours 3/20 (difference 8.2): "Janisławice culture" — "Azov–Dnieper culture", 791 km   — the script found nothing better
+  -5000: similar colours 3/0 (difference 8.9): "Janisławice culture" — "Tash-Air culture", 969 km   — the script found nothing better
+  -5000: same colour 20: "Mesolithic–Early Neolithic of Lake Vozhe" — "Azov–Dnieper culture", 1294 km   — the script found nothing better
+  -5000: same colour 12: "Late Neolithic of the Black Desert (Wisad Pools, Burqu, Dhuweila)" — "Alekseevka culture", 1342 km   — the script found nothing better
+  -5000: similar colours 16/0 (difference 9.3): "Wadi Rabah culture" — "Tash-Air culture", 1251 km   — the script found nothing better
+  -5000: similar colours 15/0 (difference 8.8): "Middle Chalcolithic of the Jordan Valley (Tsafian)" — "Tash-Air culture", 1297 km   — the script found nothing better
+  -5000: similar colours 7/8 (difference 8.0): "Qatifian culture" — "Boian culture", 1492 km   — the script found nothing better
+  -5000: similar colours 7/5 (difference 8.4): "Qatifian culture" — "Vădastra culture", 1487 km   — the script found nothing better
+  -5000: same colour 21: "Ubaid horizon" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1036 km   — the script found nothing better
+  -5000: similar colours 4/8 (difference 8.2): "Middle Chalcolithic of Cappadocia (Köşk Höyük, Güvercinkayası)" — "Boian culture", 819 km   — the script found nothing better
+  -5000: similar colours 3/5 (difference 8.2): "Middle Chalcolithic of Western Anatolia (Çine-Tepecik)" — "Vădastra culture", 621 km   — the script found nothing better
+  -5000: similar colours 3/20 (difference 8.2): "Middle Chalcolithic of Western Anatolia (Çine-Tepecik)" — "Azov–Dnieper culture", 1134 km   — the script found nothing better
+  -5000: similar colours 3/0 (difference 8.9): "Middle Chalcolithic of Western Anatolia (Çine-Tepecik)" — "Tash-Air culture", 872 km   — the script found nothing better
+  -5000: same colour 20: "Early Chalcolithic of the Central Zagros (Shahnabad, J Ware)" — "Azov–Dnieper culture", 1569 km   — the script found nothing better
+  -5000: same colour 12: "Transitional Chalcolithic of North-Eastern Iran (Hotu, Pahlavan, Qaleh Khan)" — "Alekseevka culture", 1675 km   — the script found nothing better
+  -5000: same colour 21: "Makhandzhar culture (Turgai trough and Ishim basin)" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1802 km   — the script found nothing better
+  -5000: same colour 21: "Säräisniemi 1 culture" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1618 km   — the script found nothing better
+  -5000: similar colours 4/8 (difference 8.2): "Upper Volga culture" — "Boian culture", 1436 km   — the script found nothing better
+  -5000: similar colours 2/5 (difference 8.3): "Middle Don culture" — "Vădastra culture", 1268 km   — the script found nothing better
+  -5000: similar colours 2/0 (difference 9.0): "Middle Don culture" — "Tash-Air culture", 736 km   — the script found nothing better
+  -5000: similar colours 16/0 (difference 9.3): "Rakushechny Yar culture" — "Tash-Air culture", 503 km   — the script found nothing better
+  -5000: similar colours 16/0 (difference 9.3): "Volga–Kama and Kama cultures" — "Tash-Air culture", 1467 km   — the script found nothing better
+  -5000: similar colours 13/12 (difference 8.7): "Middle Volga culture" — "Alekseevka culture", 1327 km   — the script found nothing better
+  -5000: similar colours 11/8 (difference 8.2): "Neolithic of the Moksha basin (Lake Imerka)" — "Boian culture", 1455 km   — the script found nothing better
+  -5000: similar colours 11/21 (difference 7.8): "Neolithic of the Moksha basin (Lake Imerka)" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 583 km   — the script found nothing better
+  -5000: similar colours 10/12 (difference 8.2): "Early Ceramic Neolithic of the Elbrus region (Alebastroviy Zavod)" — "Alekseevka culture", 531 km   — the script found nothing better
+  -5000: similar colours 22/12 (difference 8.0): "Chalcolithic of Antalya (Karain, Öküzini)" — "Alekseevka culture", 893 km   — the script found nothing better
+  -5000: same colour 8: "Narva culture" — "Boian culture", 1006 km   — the script found nothing better
+  -5000: same colour 12: "Kunda culture" — "Alekseevka culture", 1606 km   — the script found nothing better
+  -5000: similar colours 22/12 (difference 8.0): "Early Neolithic of the Upper Dnieper (Strumel–Gastyatin type)" — "Alekseevka culture", 679 km   — the script found nothing better
+  -5000: same colour 21: "Chojnice–Pieńki culture" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1479 km   — the script found nothing better
+  -5000: similar colours 4/8 (difference 8.2): "Late Mesolithic of Brandenburg" — "Boian culture", 1184 km   — the script found nothing better
+  -5000: similar colours 6/5 (difference 8.9): "Gaban group" — "Vădastra culture", 936 km   — the script found nothing better
+  -5000: same colour 8: "Early Neolithic of Valais" — "Boian culture", 1427 km   — the script found nothing better
+  -5000: same colour 5: "Square-Mouthed Pottery culture (VBQ)" — "Vădastra culture", 1178 km   — the script found nothing better
+  -5000: same colour 12: "Stentinello culture" — "Alekseevka culture", 1523 km   — the script found nothing better
+  -5000: similar colours 2/5 (difference 8.3): "Passo di Corvo culture" — "Vădastra culture", 620 km   — the script found nothing better
+  -5000: similar colours 2/0 (difference 9.0): "Passo di Corvo culture" — "Tash-Air culture", 1442 km   — the script found nothing better
+  -5000: same colour 20: "Serra d’Alto culture" — "Azov–Dnieper culture", 1472 km   — the script found nothing better
+  -5000: similar colours 11/8 (difference 8.2): "Catignano culture" — "Boian culture", 919 km   — the script found nothing better
+  -5000: similar colours 10/12 (difference 8.2): "Sopot culture" — "Alekseevka culture", 1101 km   — the script found nothing better
+  -5000: similar colours 11/8 (difference 8.2): "Alföld Linear Pottery culture" — "Boian culture", 403 km   — the script found nothing better
+  -5000: similar colours 11/21 (difference 7.8): "Alföld Linear Pottery culture" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1152 km   — the script found nothing better
+  -5000: similar colours 16/0 (difference 9.3): "Tisza culture" — "Tash-Air culture", 975 km   — the script found nothing better
+  -5000: same colour 5: "Pișcolt group" — "Vădastra culture", 322 km   — the script found nothing better
+  -5000: similar colours 5/0 (difference 9.9): "Pișcolt group" — "Tash-Air culture", 873 km   — the script found nothing better
+  -5000: similar colours 6/5 (difference 8.9): "Paradimi culture" — "Vădastra culture", 182 km   — the script found nothing better
+  -5000: similar colours 6/20 (difference 7.4): "Paradimi culture" — "Azov–Dnieper culture", 941 km   — the script found nothing better
+  -5000: similar colours 16/0 (difference 9.3): "Topolnitsa–Akropotamos culture" — "Tash-Air culture", 821 km   — the script found nothing better
+  -5000: same colour 21: "Kurilo culture" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1267 km   — the script found nothing better
+  -5000: similar colours 10/12 (difference 8.2): "Usoe culture" — "Alekseevka culture", 529 km   — the script found nothing better
+  -5000: similar colours 13/12 (difference 8.7): "Hamangia culture" — "Alekseevka culture", 375 km   — the script found nothing better
+  -5000: similar colours 14/21 (difference 7.8): "Neolithic of Gökçeada (Uğurlu)" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1336 km   — the script found nothing better
+  -5000: same colour 21: "Late Neolithic of Thessaly (Tsangli–Arapi)" — "Late Neolithic of the Seversky Donets (Orel–Donets culture)", 1549 km   — the script found nothing better
+  -5000: similar colours 7/8 (difference 8.0): "Late Neolithic of Western Macedonia (Dispilio)" — "Boian culture", 423 km   — the script found nothing better
+  -5000: similar colours 7/5 (difference 8.4): "Late Neolithic of Western Macedonia (Dispilio)" — "Vădastra culture", 248 km   — the script found nothing better
+  -5000: same colour 12: "Late Neolithic of southern Greece" — "Alekseevka culture", 1080 km   — the script found nothing better
+  -5000: similar colours 2/5 (difference 8.3): "Early Neolithic of Crete (Knossos)" — "Vădastra culture", 840 km   — the script found nothing better
+  -5000: similar colours 2/0 (difference 9.0): "Early Neolithic of Crete (Knossos)" — "Tash-Air culture", 1229 km   — the script found nothing better
+  -5000: same colour 8: "Late Neolithic of the eastern Aegean islands (Tigani, Emporio)" — "Boian culture", 583 km   — the script found nothing better
+  -5000: similar colours 4/8 (difference 8.2): "Late Neolithic of Corfu (Sidari)" — "Boian culture", 668 km   — the script found nothing better
+  -5000: similar colours 22/12 (difference 8.0): "Danilo culture" — "Alekseevka culture", 1278 km   — the script found nothing better
+  -5000: similar colours 0/5 (difference 9.9): "Korenovo culture" — "Vădastra culture", 499 km   — the script found nothing better
+  -5000: same colour 0: "Korenovo culture" — "Tash-Air culture", 1276 km   — the script found nothing better
+  -5000: same colour 20: "Kakanj–Butmir culture" — "Azov–Dnieper culture", 1243 km   — the script found nothing better
+  -5000: similar colours 15/0 (difference 8.8): "Late Neolithic of Pelagonia" — "Tash-Air culture", 1032 km   — the script found nothing better
+  -5000: similar colours 8/7 (difference 8.0): "Boian culture" — "Dnieper–Donets community", 555 km   — the script found nothing better
+  -5000: similar colours 5/7 (difference 8.4): "Vădastra culture" — "Dnieper–Donets community", 712 km   — the script found nothing better
+  -5000: similar colours 5/0 (difference 9.9): "Vădastra culture" — "Tash-Air culture", 628 km   — the script found nothing better
+
+Warnings that were there before and stay (12):
+  -5000: same colour 7: "Late Mesolithic of western Norway" — "Dnieper–Donets community", 1685 km
+  -5000: same colour 7: "Qatifian culture" — "Dnieper–Donets community", 1850 km
+  -5000: same colour 7: "Early Neolithic of the Lower Sukhona (Berezovaya Slobodka)" — "Dnieper–Donets community", 1124 km
+  -5000: similar colours 10/7 (difference 8.4): "Early Ceramic Neolithic of the Elbrus region (Alebastroviy Zavod)" — "Dnieper–Donets community", 825 km
+  -5000: same colour 7: "Late Mesolithic of eastern Middle Sweden (quartz)" — "Dnieper–Donets community", 1166 km
+  -5000: similar colours 8/7 (difference 8.0): "Narva culture" — "Dnieper–Donets community", 380 km
+  -5000: similar colours 10/7 (difference 8.4): "Fiorano culture" — "Dnieper–Donets community", 1445 km
+  -5000: similar colours 10/7 (difference 8.4): "Sopot culture" — "Dnieper–Donets community", 897 km
+  -5000: similar colours 5/7 (difference 8.4): "Pișcolt group" — "Dnieper–Donets community", 542 km
+  -5000: similar colours 10/7 (difference 8.4): "Usoe culture" — "Dnieper–Donets community", 694 km
+  -5000: same colour 7: "Late Neolithic of Western Macedonia (Dispilio)" — "Dnieper–Donets community", 1156 km
+  -5000: similar colours 8/7 (difference 8.0): "Late Neolithic of the eastern Aegean islands (Tigani, Emporio)" — "Dnieper–Donets community", 1241 km
+
+report: Claude outputs/pick-colors/pick-202612291001.txt
