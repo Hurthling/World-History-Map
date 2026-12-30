@@ -89,8 +89,8 @@ History World Map/
 │   ├── journal-rotate.py журнал: подробная запись и этап → HISTORY.md, короткое состояние → PROGRESS.md
 │   │  — даты и источники (docs/procedures/ref-dates.md) —
 │   ├── c14.mjs          радиоуглеродные даты по району и вердикт для даты карты; --site — поиск стоянки по названию
-│   ├── c14-load.mjs     общий загрузчик дат: p3k14c + NERD + китайская база + Arch14CZ (Чехия) + опись + местные базы
-│   │                    (кэш — .cache/c14-extra.json, c14-local.json)
+│   ├── c14-load.mjs     общий загрузчик дат: p3k14c + NERD + китайская база + Arch14CZ (Чехия) + опись + базы по списку (MedAfriCarbon и местные)
+│   │                    (кэш — .cache/c14-extra.json, c14-local.json, c14-listed-open.json)
 │   ├── c14-outside.mjs  прямой прогон «база против зон»: стоянки «на дату / вилка» вне названных зон собранной карты (подготовка, шаг 0 (г))
 │   ├── zone-dates.mjs   обратный прогон: куски зон без дат «на дату / вилка» (только отчёт)
 │   ├── check-anchors.mjs живы ли на дату карты стоянки, на которых держатся контуры зон (только отчёт); с ключами
@@ -103,8 +103,9 @@ History World Map/
 │   ├── sources-registry.py реестр источников corrections/sources.tsv; --find «есть ли у нас X»
 │   ├── sources-fill.py  ручные столбцы реестра источников («Как скачать заново», «Примечание»); --links — по всему реестру
 │   ├── c14-data/        базы p3k14c, NERD, китайская (china.csv.gz) и чешская (arch14cz.csv.gz), калибровочные кривые IntCal20 / SHCal20 (см. README там);
-│   │                    local-bases.tsv — список местных баз (без открытой лицензии, С-45), site-coords.tsv — координаты их стоянок,
-│   │                    import-14sea.py, local_common.py — перевод местной базы в столбцы описи
+│   │                    local-bases.tsv — список баз, подключаемых после описи: открытая MedAfriCarbon (medafricarbon.tsv, С-49) и местные
+│   │                    (без открытой лицензии: 14SEA, aDRAC; С-45, С-50), site-coords.tsv — координаты их стоянок,
+│   │                    import-14sea.py, import-adrac.py, import-medafricarbon.py, local_common.py — перевод базы в столбцы описи
 │   │  — чаты разбора (docs/procedures/razbor.md, part-prep.md) —
 │   ├── start-chat.py    «старт чата» разбора одной командой: строки таблицы, файлы и вес, хвосты очередей, реестр, опись, «вне зон»
 │   ├── start-chat-geo.mjs география для start-chat.py: точка → субрегион по сетке, зоны карты в субрегионах, готовый список «вне зон»

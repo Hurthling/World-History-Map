@@ -189,8 +189,8 @@ if opt.get('local'):
         f = l.rstrip('\r').split('\t')
         if len(f) > H['Лаб. номер']:
             for k in lab_keys(f[H['Лаб. номер']]): in_opis.setdefault(k, n)
-    for label, path, _ in local_bases():
-        print(f'\nМестная база [{label}] (не публикуется; в опись — только даты, решающие пункт: ref-dates.md п. 20):')
+    for label, path, info in local_bases():
+        print(f'\nОткрытая база [{label}]:' if info.get('Открытая') == 'да' else f'\nМестная база [{label}] (не публикуется; в опись — только даты, решающие пункт: ref-dates.md п. 20):')
         if not os.path.exists(path): print('  файла нет на этом компьютере — ' + os.path.relpath(path, ROOT)); continue
         show(*search(open(path, encoding='utf-8-sig').read().split('\n'), site_coords(label)), tag=f'[{label}]',
              known=lambda lab: next((in_opis[k] for k in lab_keys(lab) if k in in_opis), None))

@@ -1,5 +1,5 @@
 // c14-outside.mjs — helper for the "base vs zones" check (owner 02.11). Not part of the site.
-// Lists radiocarbon sites (tools/c14.mjs: p3k14c + NERD + China + Arch14CZ + the date inventory + local bases, items С-21, С-22, С-24, С-45, С-47; the site line
+// Lists radiocarbon sites (tools/c14.mjs: p3k14c + NERD + China + Arch14CZ + the date inventory + MedAfriCarbon + local bases, items С-21, С-22, С-24, С-45, С-47, С-49, С-50; the site line
 // ends with "даты: p3k14c N, NERD N, China N, Arch14CZ N, опись N, 14SEA N" when not all dates are p3k14c) that are "on date" or "fork ±1000" for a map year
 // but lie outside every named zone of the built map data/borders/world_<year>.json.
 // Run from the project root:  node tools/c14-outside.mjs -8000 -170,-60,-30,75

@@ -430,11 +430,12 @@ def old_rows_report():
             print(f'? вход {i}: {short(row)}')
             for n in hit[:4]: print(f'       похоже на строку {n}: {short(OLD[n])} | {OLD[n][H["Источник"]][:60]}')
 def local_report():
-    """Lab numbers of the input that a local base has too (item С-45) — a hint, nothing is written."""
+    """Lab numbers of the input that a base of the list local-bases.tsv has too (items С-45, С-49, С-50) — a hint, nothing is written."""
     for label, path, _ in local_bases():
         if not os.path.exists(path): continue
         have = collections.defaultdict(list)
         for r in read_tsv(path):
+            if r['В базе'].startswith('= база'): continue      # p3k14c or NERD has it: compared above (items С-49, С-50)
             for k in lab_keys(r['Лаб. номер']): have[k].append(r)
         hits = []
         for x in rows_in:

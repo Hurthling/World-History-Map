@@ -8,9 +8,10 @@
 // 12:1665, 2025, CC BY 4.0, tools/c14-data/china.csv.gz; item С-24) + Arch14CZ (Czechia; Vondrovský et al.
 // 2023, CC BY 4.0, tools/c14-data/arch14cz.csv.gz; item С-47) + the date
 // inventory corrections/source-dates.tsv (dates read in our sources; its calibrated
-// range is used as written) + local bases without an open licence, when their files are on
-// this computer (tools/c14-data/local-bases.tsv, item С-45). Dates are tagged [NERD] /
-// [China] / [Arch14CZ] / [опись] / [14SEA]…; --no-local = without the local bases;
+// range is used as written) + the bases of the list tools/c14-data/local-bases.tsv: MedAfriCarbon
+// (Mediterranean Africa; Lucarini et al. 2020, CC BY 4.0; item С-49) and local ones without an open
+// licence, when their files are on this computer (14SEA, item С-45; aDRAC, item С-50). Dates are tagged
+// [NERD] / [China] / [Arch14CZ] / [MedAfriCarbon] / [опись] / [14SEA]…; --no-local = without the local bases;
 // --base-only = p3k14c alone, as before С-21.
 // Calibration: IntCal20 (northern hemisphere) / SHCal20 (lat < 0), 95% HPD.
 //
@@ -135,8 +136,9 @@ function calibrate(age, err, curve) {
 
 // ---------- data ----------
 const BASE_ONLY = !!opt['base-only'];
-const { base: rows, col, extra, ERRATA, PLACE, MOVE, CONFLICT, locals } = loadDates(BASE_ONLY ? { nerd: false, opis: false, china: false, arch14cz: false, local: false } : { local: !opt['no-local'] });
-const LOCAL = new Set(locals.map(b => b.label));   // local bases in use (item С-45)
+const { base: rows, col, extra, ERRATA, PLACE, MOVE, CONFLICT, HINTS, locals } = loadDates(BASE_ONLY ? { nerd: false, opis: false, china: false, arch14cz: false, local: false } : { local: !opt['no-local'] });
+const LOCAL = new Set(locals.map(b => b.label));   // bases of the list local-bases.tsv in use (items С-45, С-49, С-50)
+const listed = open => locals.filter(b => b.open === open).map(b => `${b.label} (${b.cite})`).join(', ');
 const shortRef = r => r.length > 70 ? r.slice(0, 68).trimEnd() + '…' : r;
 const NCOL = Object.keys(col).length;
 const toRad = d => d * Math.PI / 180;
@@ -180,6 +182,7 @@ for (const r of rows) {
   const note = [];
   if (moved) note.push('место — по описи');
   if (!BASE_ONLY && CONFLICT.has(lab)) note.push(CONFLICT.get(lab));   // item С-24
+  if (HINTS.has(lab + '|' + Math.round(age))) note.push(HINTS.get(lab + '|' + Math.round(age)));   // items С-49, С-50
   s.dates.push({ lab: r[col.LabID], age, err, mat: r[col.Material] || r[col.Taxa] || '', period: r[col.Period], ref, src: r[col.Source], origin: 'p3k14c',
     ignore: !BASE_ONLY && ERRATA.has(lab), note, ...c });
   if (r[col.Reference] && r[col.Reference] !== 'NA') s.refs.add(r[col.Reference]);
@@ -240,7 +243,7 @@ const list = [...sites.values()].map(s => ({ ...s, ...verdict(s) }))
 console.log(`# Радиоуглерод: карта ${year < 0 ? -year + ' г. до н. э.' : year + ' г.'} = ${fmt(T)} кал. л. н.`);
 console.log('Отбор: ' + [opt.box && 'прямоугольник ' + opt.box, opt.near && `в ${R} км от ${opt.near}`, siteQ && 'стоянка «' + opt.site + '»', countryQ && 'страна ' + opt.country].filter(Boolean).join(', ') + `; окно показа ±${WINDOW}.`);
 console.log(BASE_ONLY ? `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27); калибровка IntCal20 / SHCal20 (южнее экватора), 95 %.`
-  : `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27) + NERD v6.0 (Palmisano et al. 2022, JOAD 10:2) + китайская база (Scientific Data 12:1665, 2025) + Arch14CZ (Чехия; Vondrovský et al. 2023) + опись дат${locals.length ? ' + местные базы: ' + locals.map(b => `${b.label} (${b.cite})`).join(', ') : ''}; калибровка IntCal20 / SHCal20 (южнее экватора), 95 % (у дат описи — интервал из описи).`);
+  : `Источник: p3k14c 2025.07 (Bird et al. 2022, Scientific Data 9:27) + NERD v6.0 (Palmisano et al. 2022, JOAD 10:2) + китайская база (Scientific Data 12:1665, 2025) + Arch14CZ (Чехия; Vondrovský et al. 2023)${listed(true) ? ' + ' + listed(true) : ''} + опись дат${listed(false) ? ' + местные базы: ' + listed(false) : ''}; калибровка IntCal20 / SHCal20 (южнее экватора), 95 % (у дат описи — интервал из описи).`);
 console.log(`Стоянок: ${list.length} (на дату: ${list.filter(s => s.v === 'на дату').length}, по вилке: ${list.filter(s => s.v === 'вилка ±1000').length}, нет: ${list.filter(s => s.v === 'нет').length}).\n`);
 
 // --site found nothing (item С-28 п. 2(а)): say why — the name is there but has no dates in the

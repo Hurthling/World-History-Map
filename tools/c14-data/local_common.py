@@ -1,17 +1,24 @@
 # =============================================================================
-# local_common.py — what the import scripts of LOCAL bases share (item С-45).
-# A local base = radiocarbon dates without an open licence: they stay on the
-# owner's computer (Sources/Databases/local/, not in git, not on GitHub); the list
-# of the bases — local-bases.tsv next to this file.
+# local_common.py — what the import scripts of the LISTED bases share (items С-45, С-49, С-50).
+# The list — local-bases.tsv next to this file. Two kinds, by its column «Открытая»:
+#   нет — a local base, without an open licence: its dates stay on the owner's computer
+#         (Sources/Databases/local/, not in git, not on GitHub);
+#   да  — an open one (MedAfriCarbon): its file is here, in tools/c14-data/, on GitHub too.
 #
 # A new base = import-<name>.py (its table -> rows, see write_local) + a line in
 # local-bases.tsv; tools/c14-load.mjs does not change.
 #
 # write_local(label, rows): keeps only the dates p3k14c, NERD, the Chinese
-# databank and Arch14CZ do not have, calibrates them (IntCal20, tools/c14.mjs --test) and writes
+# databank and Arch14CZ do not have, calibrates them (IntCal20, south of the equator
+# SHCal20; tools/c14.mjs --test) and writes
 # the file named in local-bases.tsv with the columns of corrections/source-dates.tsv.
 #   rows: dicts with site, detail (level, context), district («…, Country» — the
-#   country last), lab, age, err, material, culture, note, source; optional lat, lon.
+#   country last), lab, age, err, material, culture, note, source; optional lat, lon;
+#   place_note — a remark on the base's own point (new dates only); skip — why the date
+#   must stay out of the checks (a natural sample): «не в проверки: …» in «Оценка».
+# write_local(…, hints=True): a date the open bases have is written too, as «= база: <base>
+#   <lab number>» in «В базе», when this base tells its culture or a remark: c14-load.mjs does
+#   not count it, it shows the culture and the remark at the date that is there already.
 # What is dropped:
 #   - no age or error; the same number and age twice in the base itself;
 #   - the same lab number (opis_common.lab_keys) with the same age ± 1 in an open base;
@@ -64,26 +71,26 @@ def open_bases():
 # ---------- calibration: the same cache as tools/opis-add.py ----------
 CAL_F = os.path.join(ROOT, 'tools/.cache/cal.json')
 def calibrate(pairs):
-    """{(age, err): (old, young, median)} in calendar years, BC negative."""
+    """{(age, err, "N" or "S"): (old … young, median, windows)} in calendar years, BC negative."""
     stamp = [round(os.stat(os.path.join(ROOT, p)).st_mtime) for p in ('tools/c14.mjs', 'tools/c14-data/intcal20.14c', 'tools/c14-data/shcal20.14c')]
     try: cal = json.load(open(CAL_F, encoding='utf-8'))
     except (OSError, ValueError): cal = {}
     if cal.get('stamp') != stamp: cal = {'stamp': stamp}
     def one(p):
-        t = subprocess.run(['node', os.path.join(ROOT, 'tools/c14.mjs'), '--test', f'{p[0]},{p[1]}'], capture_output=True, text=True, encoding='utf-8').stdout
+        t = subprocess.run(['node', os.path.join(ROOT, 'tools/c14.mjs'), '--test', f'{p[0]},{p[1]}' + (',S' if p[2] == 'S' else '')], capture_output=True, text=True, encoding='utf-8').stdout
         m = re.search(r'95 %: (.+?); медиана (\d+)', t)
         if not m: return '', '', ''
         v = [int(x) for x in re.findall(r'\d+', m.group(1))]
         a, b = 1950 - max(v), 1950 - min(v)
         return f'{a} … {b}', str(1950 - int(m.group(2))), ', '.join(map(str, windows_of(a, b)))
-    todo = [p for p in sorted(set(pairs)) if f'{p[0]},{p[1]},N' not in cal]
+    todo = [p for p in sorted(set(pairs)) if ','.join(map(str, p)) not in cal]
     with concurrent.futures.ThreadPoolExecutor(8) as ex:
-        for p, v in zip(todo, ex.map(one, todo)): cal[f'{p[0]},{p[1]},N'] = v
+        for p, v in zip(todo, ex.map(one, todo)): cal[','.join(map(str, p))] = v
     os.makedirs(os.path.dirname(CAL_F), exist_ok=True)
     json.dump(cal, open(CAL_F, 'w', encoding='utf-8'))
-    return {p: cal[f'{p[0]},{p[1]},N'] for p in set(pairs)}
+    return {p: cal[','.join(map(str, p))] for p in set(pairs)}
 
-def write_local(label, rows, stamp, report=None):
+def write_local(label, rows, stamp, report=None, hints=False):
     path = {l: f for l, f, _ in local_bases()}[label]      # the file named in local-bases.tsv
     clean = lambda s: re.sub(r'\s+', ' ', str(s if s is not None else '').replace('\u00a0', ' ')).strip()
     places, stat, log = site_coords(label), collections.Counter(), []
@@ -93,6 +100,7 @@ def write_local(label, rows, stamp, report=None):
         for k in b['keys']: byLab[k].append(b)
         byAge[round(b['age'])].append(b)
     own = {k for r in rows for k in lab_keys(clean(r['lab']))}
+    if hints: own |= {re.sub('-[A-Z]$', '', k) for k in own}      # the base's «OxA-15980c» is OxA-15980 of p3k14c, not a twin for another number
     seen, keep = set(), []
     for r in rows:
         r = {k: (clean(v) if k not in ('age', 'err', 'lat', 'lon') else v) for k, v in r.items()}
@@ -104,7 +112,10 @@ def write_local(label, rows, stamp, report=None):
         near = lambda b: alike(b['site'], r['site']) or (at and km(*at, b['lat'], b['lon']) <= 30)
         what = lambda b: f'{b["base"]} {b["labs"][0] if b["labs"] else "без номера"} {b["age"]:.0f} ± {b["err"]:.0f} ({b["site"]})'
         hits = [b for k in keys for b in byLab.get(k, [])]
-        if any(abs(b['age'] - r['age']) <= 1 for b in hits): stat['есть в открытых базах (номер)'] += 1; continue
+        def known(b):      # an open base has the date: written only for what this base adds to it
+            if hints and (r['culture'] or r['note']): r['base'] = f'= база: {b["base"]} {b["labs"][0] if b["labs"] else "без номера"}'; keep.append(r)
+        same = [b for b in hits if abs(b['age'] - r['age']) <= 1]
+        if same: stat['есть в открытых базах (номер)'] += 1; known(same[0]); continue
         r['base'] = 'нет'
         if hits:
             r['base'] = 'расхождение с базой: ' + '; '.join(dict.fromkeys(map(what, hits))); stat['номер тот же, возраст другой'] += 1
@@ -114,17 +125,22 @@ def write_local(label, rows, stamp, report=None):
                     and near(b) and not own & set(b['keys'])]
             odd = r['age'] % 10 and r['err'] % 5
             nums = {tuple(b['keys'][:1]) for b in cand if b['keys']}
-            if cand and (not keys or len(nums) <= 1 and (not nums or odd or any(numbers_alike(r['lab'], l) for b in cand for l in b['labs']))):
-                stat['есть в открытых базах (возраст ± погрешность и место)'] += 1; log.append(('слито по возрасту', r, '; '.join(dict.fromkeys(map(what, cand))))); continue
+            close = not hints or any(alike(b['site'], r['site']) or at and km(*at, b['lat'], b['lon']) <= 3 for b in cand)      # no number: the place must be the same (as Arch14CZ)
+            if cand and (not keys and close or keys and len(nums) <= 1 and (not nums or odd or any(numbers_alike(r['lab'], l) for b in cand for l in b['labs']))):
+                stat['есть в открытых базах (возраст ± погрешность и место)'] += 1; log.append(('слито по возрасту', r, '; '.join(dict.fromkeys(map(what, cand))))); known(cand[0]); continue
             if cand:
                 r['base'] = 'возможно, та же дата: ' + '; '.join(dict.fromkeys(map(what, cand[:3]))) + ' — не слито'; stat['возможно, та же дата — не слито'] += 1
                 log.append(('не слито', r, r['base']))
+        r['note'] = '; '.join(x for x in ('не в проверки: ' + r['skip'] if r.get('skip') else '', r['note'], r.get('place_note')) if x)
+        if r.get('skip'): stat['не в проверки'] += 1
         if r['age'] > 50000: r['note'] = '; '.join(x for x in ('не в проверки: возраст вне калибровочной кривой, похоже на опечатку', r['note']) if x); stat['вне кривой'] += 1
         keep.append(r)
-    cal = calibrate([(r['age'], r['err']) for r in keep if r['age'] <= 50000])
+    south = lambda r: 'S' if (places.get(r['site']) or (r.get('lat') or 0,))[0] < 0 else 'N'
+    new = [r for r in keep if not r['base'].startswith('= база')]
+    cal = calibrate([(r['age'], r['err'], south(r)) for r in new if r['age'] <= 50000])
     lines = ['\t'.join(COLUMNS)]
     for r in keep:
-        c = cal.get((r['age'], r['err']), ('', '', ''))
+        c = ('', '', '') if r['base'].startswith('= база') else cal.get((r['age'], r['err'], south(r)), ('', '', ''))
         v = {'Источник': r['source'], 'Стоянка, слой': r['site'] + (', ' + r['detail'] if r['detail'] else ''), 'Район': r['district'],
              'Дата как в источнике': f'{r["age"]} ± {r["err"]}', 'Лаб. номер': r['lab'], 'Материал': r['material'], 'Калиброванная, до н. э.': c[0], 'Медиана': c[1],
              'Окна карт': c[2], 'Культура': r['culture'], 'Оценка': r['note'], 'В базе': r['base'], 'Записано': stamp}
@@ -132,8 +148,9 @@ def write_local(label, rows, stamp, report=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8', newline='').write('\n'.join(lines) + '\n')
     for k, v in stat.items(): print(f'{k}: {v}')
-    sites = {r['site'] for r in keep}
-    print(f'записано: {len(keep)} дат, {len(sites)} стоянок (с координатами: {len(sites & set(places))}) → {os.path.relpath(path, ROOT)}')
+    sites = {r['site'] for r in new}
+    print(f'записано: {len(new)} дат, {len(sites)} стоянок (с координатами: {len({r["site"] for r in new if r["site"] in places or r.get("lat") is not None})}) → {os.path.relpath(path, ROOT)}'
+          + (f'; культура и замечания к датам открытых баз: {len(keep) - len(new)}' if hints else ''))
     if report:
         with open(report, 'w', encoding='utf-8') as f:
             for kind, r, t in log: f.write(f'{kind}\t{r["site"]}\t{r["lab"]}\t{r["age"]} ± {r["err"]}\t{t}\n')
