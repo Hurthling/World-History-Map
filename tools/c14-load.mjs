@@ -38,7 +38,9 @@
 //      строка»: a group row that decides something goes to the owner (mark it or split it).
 //      Site name: «Стоянка, слой» up to the first comma outside brackets (item С-28 п. 2(б)).
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
-//      in p3k14c / NERD («место — по базе»), else of the same date in a base of the list (6., item С-51:
+//      in p3k14c / NERD / China / Arch14CZ («место — по базе») — only if the age is the same (± 1) or the site
+//      names are kin: a lab number alone may be a chance or a misprint (item С-53; the refused one is named
+//      in the note «место базы не взято»); else of the same date in a base of the list (6., item С-51:
 //      «место — по базе <label>»; not when «В базе» says «место неточно»); none at all — no coordinates (the date shows only in --site queries).
 //      «⚠ LASOLES: <doubt>» in «Оценка» (item С-47): the doubt of an earlier Czech base about a date
 //      the bases above have — shown at that date (the same lab number, age ± 1), whatever the row's
@@ -181,7 +183,7 @@ function loadOpen(o) {
   }
   const stats = { p3k14c: base.length, nerd: 0, nerdDup: 0, china: 0, chinaDup: 0, chinaDupNear: 0, chinaAmbig: 0, chinaConflict: 0,
     arch14cz: 0, arch14czDup: 0, arch14czDupNear: 0, arch14czAmbig: 0, arch14czConflict: 0, arch14czDoubts: 0,
-    opis: 0, opisNoPlace: 0, opisDup: 0, opisAuthor: 0, opisGroup: 0, opisSkip: 0, moved: 0, doubts: 0, doubtsLost: [] };
+    opis: 0, opisNoPlace: 0, opisAlien: 0, opisDup: 0, opisAuthor: 0, opisGroup: 0, opisSkip: 0, moved: 0, doubts: 0, doubtsLost: [] };
   const extra = [], MOVE = new Map(), CONFLICT = new Map();
   if (!useNerd && !useOpis && !useChina && !useCz) return { base, col, extra, ERRATA, PLACE, MOVE, CONFLICT, stats };
   const stamp = [join(DIR, 'p3k14c.csv.gz'), join(DIR, 'nerd.csv.gz'), join(DIR, 'china.csv.gz'), join(DIR, 'arch14cz.csv.gz'), INV, SELF].map(f => statSync(f).mtimeMs + ':' + statSync(f).size).join(';') + ';' + useNerd + useOpis + useChina + useCz;
@@ -193,17 +195,17 @@ function loadOpen(o) {
     }
   } catch { /* no cache yet */ }
 
-  // index of what is already there: lab -> [{age, err, lat, lon, key}], value -> [lat, lon]
+  // index of what is already there: lab -> [{age, err, lat, lon, key, name}], value -> [lat, lon]
   const byLab = new Map(), byVal = new Map(), byCell = new Map();
-  const add = (lab, age, err, lat, lon, key) => {
-    const k = labKey(lab); if (k) { if (!byLab.has(k)) byLab.set(k, []); byLab.get(k).push({ age, err, lat, lon, key }); }
+  const add = (lab, age, err, lat, lon, key, name) => {
+    const k = labKey(lab); if (k) { if (!byLab.has(k)) byLab.set(k, []); byLab.get(k).push({ age, err, lat, lon, key, name }); }
     const v = Math.round(age) + '|' + Math.round(err); if (!byVal.has(v)) byVal.set(v, []); byVal.get(v).push([lat, lon]);
   };
   const siteKey = (name, lat, lon) => (name || '?') + '|' + lat.toFixed(2) + '|' + lon.toFixed(2);
   for (const r of base) {
     if (r.length < H.length) continue;
     const lat = +r[col.Lat], lon = +r[col.Long], key = siteKey(r[col.SiteName], lat, lon);
-    add(r[col.LabID], +r[col.Age], +r[col.Error], lat, lon, key);
+    add(r[col.LabID], +r[col.Age], +r[col.Error], lat, lon, key, r[col.SiteName]);
     const cell = lat.toFixed(2) + '|' + lon.toFixed(2); if (!byCell.has(cell)) byCell.set(cell, key);
   }
   const sameValNear = (age, err, lat, lon) => (byVal.get(Math.round(age) + '|' + Math.round(err)) || []).some(([a, b]) => km(a, b, lat, lon) <= 30);
@@ -227,7 +229,7 @@ function loadOpen(o) {
         mat: [r[nc.Material], r[nc.Species]].filter(Boolean).join(', '), ref: r[nc.Source] || '', note, key };
       extra.push(d); stats.nerd++;
     }
-    for (const d of extra) add(d.lab, d.age, d.err, d.lat, d.lon, d.key);   // the inventory is checked against both
+    for (const d of extra) add(d.lab, d.age, d.err, d.lat, d.lon, d.key, d.name);   // the inventory is checked against both
   }
 
   // ---- the Chinese radiocarbon databank (item С-24) ----
@@ -287,7 +289,7 @@ function loadOpen(o) {
         ref: (r[cc.OrigPub] || '') + (r[cc.OrigDOI] ? ', doi:' + r[cc.OrigDOI] : ''), note, key };
       added.push(d); stats.china++;
     }
-    for (const d of added) { extra.push(d); add(d.lab, d.age, d.err, d.lat, d.lon, d.key); }   // the inventory is checked against them too
+    for (const d of added) { extra.push(d); add(d.lab, d.age, d.err, d.lat, d.lon, d.key, d.name); }   // the inventory is checked against them too
   }
 
   // ---- Arch14CZ, Czechia (item С-47) ----
@@ -372,7 +374,7 @@ function loadOpen(o) {
       d.key = keyOf.get(s);
       if (!d.key.startsWith('Z:') && !alike(d.key.split('|')[0], d.name)) d.note.push('в Arch14CZ — «' + short(d.name, 50) + '»');   // p3k14c has it under another name
     }
-    for (const { d } of added) { extra.push(d); add(d.lab, d.age, d.err, d.lat, d.lon, d.key); }   // the inventory is checked against them too
+    for (const { d } of added) { extra.push(d); add(d.lab, d.age, d.err, d.lat, d.lon, d.key, d.name); }   // the inventory is checked against them too
   }
 
   // ---- the inventory ----
@@ -405,7 +407,11 @@ function loadOpen(o) {
       const name = (firstPart(g('Стоянка, слой')) || '?').trim();
       let lat = NaN, lon = NaN, key; const note = [];
       if (own) { [lat, lon] = own; }
-      else if (hits.length) { lat = hits[0].lat; lon = hits[0].lon; key = hits[0].key; note.push('место — по базе'); }
+      else if (hits.length) {   // the same number is not enough: the same age or a kin name too (item С-53)
+        const h = hits.find(h => all.some(x => Math.abs(h.age - x[0]) <= 1) || kin(name, h.name));
+        if (h) { ({ lat, lon, key } = h); note.push('место — по базе'); }
+        else { stats.opisAlien++; note.push(`место базы не взято: этот номер там у «${short(hits[0].name || '?', 40)}», возраст другой`); }
+      }
       if (own && !k && ae && (group ? all : [ae]).every(x => sameValNear(x[0], x[1], lat, lon))) { stats.opisDup++; continue; }
       if (errata) note.push('ошибка базы — верная дата (опись)');
       else if (/расхождение с базой/.test(vb)) note.push('расхождение с базой');
