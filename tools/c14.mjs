@@ -28,6 +28,10 @@
 //   --no-local   without the local bases (item С-45): what anyone gets from GitHub
 // --site finds nothing: the name is there but without dates in the window (said so), or
 // up to 5 similar names are shown (item С-28 п. 2(а)); the query is a piece of the name.
+// --site shows ALL dates of the site, by any of the names its sources give it (item С-52): «Caninguiri»
+// (aDRAC) also finds the inventory's «Канингири», and the inventory's rows of the same site without
+// coordinates («без координат») are counted with the rest. Another name on the same point that is not
+// known to be the same site is only mentioned («на той же точке»).
 //
 // Verdict per site (rules: docs/procedures/ref-items.md, ref-dates.md):
 //   "on date"   — a 95% range covers the map date
@@ -50,7 +54,7 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIR, loadDates, normLab } from './c14-load.mjs';
+import { DIR, loadDates, normLab, kin } from './c14-load.mjs';
 
 // ---------- arguments ----------
 const args = process.argv.slice(2);
@@ -156,24 +160,52 @@ const countryQ = opt.country ? String(opt.country).toLowerCase() : null;
 const MARGIN = WINDOW + 1500;
 const ageLo = CURVES.N.mu[Math.max(0, T - MARGIN)] - 1000, ageHi = CURVES.N.mu[Math.min(CURVES.N.max, T + MARGIN)] + 1000;
 const sites = new Map();
-const keep = (lat, lon, name, country) =>
+const inQ = (text, q) => String(text || '').toLowerCase().includes(q);
+// ---------- --site: which dates make one site (item С-52) ----------
+// A site of the loader (its key) may hold dates under several names. A name belongs to the site when a base
+// of the list or Arch14CZ joined it by common dates, when the inventory's date took its place from the very
+// same date of a listed base (С-51), or when the names are kin. Otherwise only the point is common (a chance
+// lab number, a regional point): the name is a group of its own, «key§name».
+const gidOf = new Map(), groups = new Map();   // extra date -> group; group -> { key, names, countries, n }
+if (siteQ) {
+  const pair = d => d.key + '§' + d.name, title = k => k.replace(/^[A-Z]:/, '').split('|')[0];
+  const sure = d => !isFinite(d.lat) || d.origin === 'Arch14CZ' || LOCAL.has(d.origin) || d.note.some(n => /^место — по базе \S/.test(n)) || d.name === title(d.key) || kin(d.name, title(d.key));
+  const own = new Set(extra.filter(sure).map(pair)), placed = new Map();
+  for (const d of extra) {
+    gidOf.set(d, own.has(pair(d)) ? d.key : pair(d));
+    if (d.origin === 'опись' && isFinite(d.lat)) { if (!placed.has(d.name)) placed.set(d.name, []); placed.get(d.name).push(d); }
+  }
+  // an inventory row without coordinates joins the only site of its name — of the same source or area (namesakes!)
+  for (const d of extra) if (d.origin === 'опись' && !isFinite(d.lat)) {
+    const to = new Set((placed.get(d.name) || []).filter(p => p.ref === d.ref || kin(p.area, d.area)).map(p => gidOf.get(p)));
+    if (to.size === 1) gidOf.set(d, [...to][0]);
+  }
+  const put = (gid, key, name, country) => {
+    if (!groups.has(gid)) groups.set(gid, { key, names: new Set(), countries: new Set(), n: 0 });
+    const g = groups.get(gid); g.names.add(name || '?'); g.countries.add(country); g.n++;
+  };
+  for (const r of rows) if (r.length >= NCOL) { const k = baseKey(r); put(k, k, r[col.SiteName], r[col.Country]); }
+  for (const d of extra) { const g = gidOf.get(d); put(g, g.split('§')[0], d.name, d.country); }
+}
+function baseKey(r) { return (r[col.SiteName] || '?') + '|' + (+r[col.Lat]).toFixed(2) + '|' + (+r[col.Long]).toFixed(2); }
+const picked = new Set([...groups].filter(([, g]) => [...g.names].some(n => inQ(n, siteQ)) && (!countryQ || [...g.countries].some(c => inQ(c, countryQ)))).map(([k]) => k));
+const keep = (lat, lon, gid, country) =>
   !(box && !(lon >= box[0] && lon <= box[2] && lat >= box[1] && lat <= box[3])) &&
   !(near && !(km(lat, lon, near[0], near[1]) <= R)) &&
-  !(siteQ && !name.toLowerCase().includes(siteQ)) &&
-  !(countryQ && !country.toLowerCase().includes(countryQ));
+  (siteQ ? picked.has(gid) : !(countryQ && !country.toLowerCase().includes(countryQ)));
 for (const r of rows) {
   if (r.length < NCOL) continue;
   let lat = +r[col.Lat], lon = +r[col.Long];
   const lab = normLab(r[col.LabID]);
   const moved = !BASE_ONLY && MOVE.get(lab);
   if (moved) [lat, lon] = moved;
-  if (!keep(lat, lon, r[col.SiteName], r[col.Country])) continue;
+  const key = baseKey(r);
+  if (!keep(lat, lon, key, r[col.Country])) continue;
   const age = +r[col.Age], err = +r[col.Error];
   if (!(age > 0 && err > 0)) continue;
   if (!opt.all && (age + 4 * err < ageLo || age - 4 * err > ageHi)) continue;
   const c = calibrate(age, err, lat < 0 ? CURVES.S : CURVES.N);
   if (!c) continue;
-  const key = (r[col.SiteName] || '?') + '|' + (+r[col.Lat]).toFixed(2) + '|' + (+r[col.Long]).toFixed(2);
   if (!sites.has(key)) sites.set(key, { name: r[col.SiteName] || '?', lat, lon, country: r[col.Country], dates: [], refs: new Set(), origins: new Set() });
   const s = sites.get(key);
   s.origins.add('p3k14c');
@@ -192,7 +224,8 @@ for (const r of rows) {
 for (const d of extra) {
   const hasPlace = isFinite(d.lat) && isFinite(d.lon);
   if ((box || near) && !hasPlace) continue;
-  if (!sites.has(d.key) && !keep(hasPlace ? d.lat : 0, hasPlace ? d.lon : 0, d.name, d.country)) continue;   // joins a selected site
+  const key = siteQ ? gidOf.get(d) : d.key;
+  if (!sites.has(key) && !keep(hasPlace ? d.lat : 0, hasPlace ? d.lon : 0, key, d.country)) continue;   // joins a selected site
   let c;
   if (d.preset) {
     if (!opt.all && (d.preset.young > T + MARGIN || d.preset.old < T - MARGIN)) continue;
@@ -202,10 +235,12 @@ for (const d of extra) {
     c = calibrate(d.age, d.err, d.lat < 0 ? CURVES.S : CURVES.N);
     if (!c) continue;
   }
-  if (!sites.has(d.key)) sites.set(d.key, { name: d.name, lat: d.lat, lon: d.lon, country: d.country, dates: [], refs: new Set(), origins: new Set() });
-  const s = sites.get(d.key);
+  if (!sites.has(key)) sites.set(key, { name: d.name, lat: d.lat, lon: d.lon, country: d.country, dates: [], refs: new Set(), origins: new Set() });
+  const s = sites.get(key);
+  if (hasPlace && !isFinite(s.lat)) { s.lat = d.lat; s.lon = d.lon; }
   s.origins.add(d.origin);
-  const note = d.origin === 'NERD' && CONFLICT.has(normLab(d.lab)) ? [...d.note, CONFLICT.get(normLab(d.lab))] : d.note;   // item С-24
+  let note = d.origin === 'NERD' && CONFLICT.has(normLab(d.lab)) ? [...d.note, CONFLICT.get(normLab(d.lab))] : d.note;   // item С-24
+  if (key !== d.key && !hasPlace) note = [...note, 'без координат: в проверках по карте не видна'];   // item С-52
   s.dates.push({ lab: d.lab, age: d.age, err: d.err, dateText: d.dateText, mat: d.mat, ref: d.ref, src: d.origin, origin: d.origin, note, ...c });
   if (d.ref) s.refs.add(`[${d.origin}] ${d.ref}`);
 }
@@ -236,7 +271,17 @@ const rel = n => n === Infinity ? '—' : fmt(n);
 // Hazelnut shell ('nutshell', 'hazelnut') is a terrestrial sample, not a marine one (item 3-110)
 const marine = m => !/nut|hazel/i.test(m) && /shell|marine|mollus|coquill|concha/i.test(m);
 
-const list = [...sites.values()].map(s => ({ ...s, ...verdict(s) }))
+// --site: the site's other names and the strangers on its point (item С-52)
+const q1 = n => (inQ(n, siteQ) ? 0 : 1), few = (a, n) => a.slice(0, n).join(', ') + (a.length > n ? ' …' : '');
+function namesOf(gid, title) {
+  const g = groups.get(gid); if (!g) return '';
+  const also = [...g.names].filter(n => n !== title).sort((a, b) => q1(a) - q1(b)).map(n => `«${n}»`);
+  const near = [...groups].filter(([k, x]) => k !== gid && x.key === g.key && !picked.has(k)).map(([, x]) => `«${[...x.names][0]}» (дат ${x.n})`);
+  const left = [...g.names].map(n => [n, 'O:' + n + '|—']).filter(([, k]) => k !== gid && groups.has(k) && !picked.has(k)).map(([n, k]) => `«${n}» (дат ${groups.get(k).n})`);
+  return (also.length ? ' · другие имена: ' + few(also, 5) : '') + (near.length ? ' · на той же точке, не показано: ' + few(near, 3) : '')
+    + (left.length ? ' · без координат, не объединено (тёзка?): ' + few(left, 3) : '');
+}
+const list = [...sites].map(([gid, s]) => ({ ...s, also: namesOf(gid, s.name), ...verdict(s) }))
   .filter(s => opt.all || s.dates.some(d => d.old >= T - WINDOW && d.young <= T + WINDOW))
   .sort((a, b) => ({ 'на дату': 0, 'вилка ±1000': 1, 'нет': 2 }[a.v] - { 'на дату': 0, 'вилка ±1000': 1, 'нет': 2 }[b.v]) || b.lat - a.lat);
 
@@ -283,7 +328,7 @@ for (const s of list) {
   const placeMark = pl ? ` · место неточно: ${pl}` : '';
   const where = isFinite(s.lat) ? `${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}` : 'координат нет';
   const orig = BASE_ONLY || (s.origins.size === 1 && s.origins.has('p3k14c')) ? '' : ' · даты: ' + ['p3k14c', 'NERD', 'China', 'Arch14CZ', 'опись', ...LOCAL].filter(o => s.origins.has(o)).map(o => `${o} ${s.dates.filter(d => d.origin === o).length}`).join(', ');
-  console.log(`## ${s.name} (${s.country}) — ${where} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${placeMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}${orig}`);
+  console.log(`## ${s.name} (${s.country}) — ${where} — **${s.v}**${edge} · ближайшая до: ${rel(s.before)} л., после: ${rel(s.after)} л.${errMark}${placeMark}${s.card ? ' · CARD: координаты — общая точка района, атрибуция — сверить по CARD' : ''}${orig}${s.also}`);
   if (opt.brief) continue;
   const ds = s.dates.filter(d => opt.all || (d.old >= T - WINDOW && d.young <= T + WINDOW)).sort((a, b) => b.median - a.median);
   for (const d of ds) {

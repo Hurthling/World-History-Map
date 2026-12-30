@@ -420,7 +420,7 @@ function loadOpen(o) {
       if (!key) key = isFinite(lat) ? (byCell.get(lat.toFixed(2) + '|' + lon.toFixed(2)) || 'O:' + siteKey(name, lat, lon)) : 'O:' + name + '|—';
       extra.push({ origin: 'опись', lab: labRaw || '—', age: ae ? ae[0] : NaN, err: ae ? ae[1] : NaN, dateText: ds,
         preset: { median: med, young, old, ranges: [[young, old]] }, lat, lon, name, country: 'опись',
-        mat: g('Материал'), ref: g('Источник'), note, key });
+        area: g('Район'), mat: g('Материал'), ref: g('Источник'), note, key });
       stats.opis++;
     }
     for (const [k, age, text] of doubts) {
@@ -470,6 +470,15 @@ const digitsAlike = (a, b) => {
   return d.length === 1 || d.length === 2 && x[d[0]] === y[d[1]] && x[d[1]] === y[d[0]];
 };
 const alike = (a, b) => words(a).some(u => words(b).some(v => ratio(u, v) >= 0.7));
+// names of one point that may be one site: a common word, or one inside the other («SHM-1» — «Hergla (SHM-1)»); item С-52
+const flatName = s => [...String(s || '').toUpperCase()].map(c => CYR[c] ?? c).join('').normalize('NFD').toLowerCase().replace(/[^a-z0-9]+/g, '');
+// the consonants of a name, one letter for the ways a sound is spelled: «Энни-Лейк» = «Annie Lake», «Джейтун» = «Jeitun»
+const bones = s => flatName(String(s || '').replace(/\(.*?\)/g, '')).replace(/chzh|dzh|dj|zh|j/g, 'J').replace(/kh/g, '').replace(/sh|ch|ts|z/g, 's').replace(/ph/g, 'f').replace(/[cqgx]/g, 'k').replace(/w/g, 'v')
+  .replace(/[aeiouyh]/g, '').replace(/\d+/g, '').replace(/(.)\1+/g, '$1');
+export const kin = (a, b) => {
+  const [x, y] = [flatName(a), flatName(b)].sort((p, q) => p.length - q.length), [u, v] = [bones(a), bones(b)];
+  return x.length >= 3 && y.includes(x) || alike(a, b) || u.length >= 3 && u === v;
+};
 // one site under two spellings: every word of the shorter name is in the longer one («Karanovo» — «Tell
 // Karanovo»; «Drama-Gerena» and «Drama-Merdzumekja» — two sites)
 const sameSite = (a, b) => { let [u, v] = [words(a), words(b)]; if (u.length > v.length) [u, v] = [v, u];
