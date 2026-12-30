@@ -38,8 +38,8 @@
 //      строка»: a group row that decides something goes to the owner (mark it or split it).
 //      Site name: «Стоянка, слой» up to the first comma outside brackets (item С-28 п. 2(б)).
 //      Place: «(lat / lon)» in «Район»; none — the place of the same lab number
-//      in p3k14c / NERD («место — по базе»); none at all — no coordinates (the
-//      date shows only in --site queries).
+//      in p3k14c / NERD («место — по базе»), else of the same date in a base of the list (6., item С-51:
+//      «место — по базе <label>»; not when «В базе» says «место неточно»); none at all — no coordinates (the date shows only in --site queries).
 //      «⚠ LASOLES: <doubt>» in «Оценка» (item С-47): the doubt of an earlier Czech base about a date
 //      the bases above have — shown at that date (the same lab number, age ± 1), whatever the row's
 //      own fate; a hint, not «ошибка базы»: the date is counted.
@@ -488,6 +488,7 @@ function addListed(r, openOnly) {
   const put = c => {
     const back = d => { for (const k of ['lat', 'lon']) if (d[k] === null) d[k] = NaN; return d; };
     for (const [i, t] of c.marks) r.extra[i] = { ...r.extra[i], note: [...r.extra[i].note, t] };
+    for (const [i, lat, lon, key, t] of c.places) r.extra[i] = { ...r.extra[i], lat, lon, key, note: [...r.extra[i].note, t] };   // item С-51
     for (const [k, t] of c.conflict) r.CONFLICT.set(k, r.CONFLICT.has(k) ? r.CONFLICT.get(k) + ' · ' + t : t);
     for (const [k, t] of c.hints) r.HINTS.set(k, r.HINTS.has(k) ? r.HINTS.get(k) + ' · ' + t : t);
     for (const d of c.dates) r.extra.push(back(d));
@@ -535,15 +536,19 @@ function addListed(r, openOnly) {
     if (ae) { const v = ae.join('|'); if (!all.has(v)) all.set(v, []); all.get(v).push(d);
       if (!labKeys(d.lab).length) { if (!noLab.has(v)) noLab.set(v, []); noLab.get(v).push(d); } }
   }
+  // joins a site of the open sources: the same point AND the same name (wrong base points are common)
+  const siteAt = (lat, lon, name) => ([...(byCell.get(cell(lat, lon)) || [])].find(([, n]) => sameSite(n, name)) || ['L:' + name + '|' + cell(lat, lon)])[0];
   const near = (a, b) => (isFinite(a.lat) && isFinite(b.lat) && km(a.lat, a.lon, b.lat, b.lon) <= 30) || alike(a.name, b.name);
 
   const places = new Map(existsSync(SITE_COORDS) ? readTSV(SITE_COORDS).filter(p => p['Широта'] && p['Долгота']).map(p => [p['База'] + '|' + p['Стоянка'], [+p['Широта'], +p['Долгота']]]) : []);
-  const out = { stamp, dates: [], conflict: [], marks: [], hints: [], stats: {} };
+  const out = { stamp, dates: [], conflict: [], marks: [], hints: [], places: [], stats: {} };
   for (const b of have) {
-    const st = out.stats[b.label] = { rows: 0, used: 0, inOpen: 0, inOpis: 0, rejected: 0, combined: 0, conflict: 0, skip: 0, noPlace: 0 };
+    const st = out.stats[b.label] = { rows: 0, used: 0, inOpen: 0, inOpis: 0, rejected: 0, combined: 0, conflict: 0, skip: 0, noPlace: 0, placed: 0 };
     const rows = readTSV(b.file);
     const own = new Set(rows.flatMap(f => labKeys(f['Лаб. номер'])));
-    const added = [];
+    const added = [], toPlace = new Map();
+    // the inventory has this very date but no place for it: the base's place (item С-51); set after the loop
+    const place = (me, hs) => { if (isFinite(me.lat)) for (const h of hs) if (h.origin === 'опись' && h.i !== undefined && !isFinite(h.lat) && !isFinite(extra[h.i].lat) && !toPlace.has(h.i) && !extra[h.i].note.some(n => n.includes('место неточно'))) toPlace.set(h.i, { h, me }); };
     // items С-49, С-50: a base with rows «= база: <base> <lab number>» also tells the culture and remarks about
     // dates others have (HINTS, marks), and its site joins the site it shares such dates with (as Arch14CZ)
     const rich = rows.some(f => f['В базе'].startsWith('= база')), joins = new Map(), told2 = new Set();
@@ -569,9 +574,12 @@ function addListed(r, openOnly) {
       if (eq) { tell(f, me, hits.filter(h => Math.abs(h.age - age) <= 1)); st.inOpen++; continue; }
       if (hits.some(h => h.origin === 'опись' && h.skip)) { st.rejected++; continue; }
       const same = hits.filter(h => !isFinite(h.age) || Math.abs(h.age - age) <= 1);
-      if (same.length) { tell(f, me, same); st[same.some(h => h.origin !== 'опись') ? 'inOpen' : 'inOpis']++; continue; }
+      if (same.length) {
+        const open = same.some(h => h.origin !== 'опись');
+        tell(f, me, same); if (!open) place(me, same); st[open ? 'inOpen' : 'inOpis']++; continue;
+      }
       const twin = ((keys.length ? noLab : all).get(age + '|' + err) || []).find(h => near(h, me));
-      if (twin) { tell(f, me, [twin]); st[twin.skip ? 'rejected' : 'inOpis']++; continue; }
+      if (twin) { tell(f, me, [twin]); if (!twin.skip) place(me, [twin]); st[twin.skip ? 'rejected' : 'inOpis']++; continue; }
       const note = []; let key;
       if (hits.length) {
         st.conflict++;
@@ -592,8 +600,7 @@ function addListed(r, openOnly) {
       if (lab.includes('+')) note.push('объединённая дата');
       if (f['Оценка']) note.push(short(f['Оценка'], 110));
       if (f['Культура']) note.push('культура: ' + short(f['Культура'], 40));
-      // joins a site of the open sources: the same point AND the same name (wrong base points are common)
-      if (isFinite(lat)) key = ([...(byCell.get(cell(lat, lon)) || [])].find(([, n]) => sameSite(n, name)) || ['L:' + name + '|' + cell(lat, lon)])[0];
+      if (isFinite(lat)) key = siteAt(lat, lon, name);
       else { key = 'L:' + b.label + '|' + name; st.noPlace++; }
       const cal = calOf(f['Калиброванная, до н. э.']), med = Number(f['Медиана']);
       const calib = cal ? { old: toBP(Math.min(...cal)), young: toBP(Math.max(...cal)), median: toBP(med) } : { old: age, young: age, median: age };
@@ -601,8 +608,14 @@ function addListed(r, openOnly) {
         mat: f['Материал'], ref: f['Источник'], note, key });
       st.used++;
     }
+    const joined = name => [...(joins.get(name) || [])].sort((x, y) => y[1] - x[1])[0];
+    for (const [i, { h, me }] of toPlace) {   // the date joins the site the base's own dates of this place go to
+      const j = joined(me.name), key = j ? j[0] : siteAt(me.lat, me.lon, me.name);
+      out.places.push([i, me.lat, me.lon, key, `место — по базе ${b.label}`]);
+      Object.assign(h, { lat: me.lat, lon: me.lon, key }); st.placed++;   // the next base sees the place too
+    }
     for (const d of added) {
-      const j = isFinite(d.lat) && [...(joins.get(d.name) || [])].sort((x, y) => y[1] - x[1])[0];
+      const j = isFinite(d.lat) && joined(d.name);
       if (j) { d.key = j[0]; const n = d.key.replace(/^[A-Z]:/, '').split('|')[0]; if (!alike(n, d.name)) d.note.push(`в ${b.label} — «${short(d.name, 50)}»`); }
       out.dates.push(d); known(d.lab, d);
     }   // the next local base is checked against this one
