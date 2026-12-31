@@ -32,7 +32,7 @@
 // corrections/colour-breaks.tsv). This is printed as "rule 6-1".
 //
 // Penalties (as in check-colors and opt52): same colour closer than 2000 km: (2000/d)^2,
-// +1000 if closer than 1000 km; similar colours (OKLab < 10) closer than 1500 km:
+// +1000 if closer than 1000 km; similar colours (looksAlike() of check-colors) closer than 1500 km:
 // (1500/d)^2, +300 if closer than 500 km; moving a key that already had a hand colour
 // costs LAMBDA (3). Greedy search with 12 restarts, seeded — the same input gives the
 // same answer.
@@ -50,7 +50,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as tj from 'topojson-client';
 import { paletteIndex, MANUAL_PALETTE_SIZE } from '../src/colors.js';
-import { checkColors, colorDiff } from './check-colors.mjs';
+import { checkColors, looksAlike } from './check-colors.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rel = f => path.join(ROOT, f);
@@ -79,7 +79,7 @@ const css = fs.readFileSync(rel('src/styles.css'), 'utf8');
 const pal = [];
 for (const m of css.matchAll(/--polity-(\d+):\s*(#[0-9a-fA-F]{6})/g)) if (pal[m[1]] == null) pal[m[1]] = m[2];
 const NP = Math.min(pal.length, MANUAL_PALETTE_SIZE);
-const SIM = Array.from({ length: NP }, (_, i) => Array.from({ length: NP }, (_, j) => i !== j && colorDiff(pal[i], pal[j]) < 10));
+const SIM = Array.from({ length: NP }, (_, i) => Array.from({ length: NP }, (_, j) => looksAlike(i, j, pal)));
 
 // ---- maps -----------------------------------------------------------------
 const km = (a, b) => { const R = 6371, r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r;

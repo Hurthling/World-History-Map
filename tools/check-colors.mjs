@@ -5,8 +5,9 @@
 // (corrections/reviewed.json → "years"). For every pair of named zones
 // (one entry per colour key: GROUP, else SUBJECTO, else NAME) it reports:
 //   - "same"    — the same palette colour closer than SAME_KM (2000 km);
-//   - "similar" — different colours that look alike (OKLab difference < MIN_DIFF,
-//                 light theme) closer than NEAR_KM.
+//   - "similar" — different colours that look alike closer than NEAR_KM: OKLab
+//                 difference < MIN_DIFF (light theme), or a pair from ALIKE_PAIRS.
+//                 One test for both scripts: looksAlike(), also used by pick-colors.mjs.
 // If the map is reviewed only in part, only zones inside the reviewed part count.
 // Colours: src/styles.css (--polity-N), index: src/colors.js (paletteIndex).
 // To fix a warning, give one of the zones another colour in corrections/colors.json.
@@ -22,6 +23,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NEAR_KM = 1500;
 const SAME_KM = 2000; // owner 27.10, item 3-188: same colour within 1500–2000 km is still easy to link by eye
 const MIN_DIFF = 10;
+// Pairs that look alike on the map although OKLab puts them further apart than MIN_DIFF
+// (С-54): 7/24 differ by 12.6, but almost all of it is chroma, which the eye hardly sees
+// on small patches. Add a pair only when the owner reports one.
+const ALIKE_PAIRS = [[7, 24]];
 
 // Light-theme palette, read from styles.css (the first definition of each --polity-N)
 function readPalette() {
@@ -45,6 +50,12 @@ function oklab(hex) {
 export function colorDiff(a, b) {
   const p = oklab(a), q = oklab(b);
   return 100 * Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+}
+
+// Do palette colours i and j look alike (different numbers only)? pal: hex colours by number
+export function looksAlike(i, j, pal) {
+  if (i === j) return false;
+  return ALIKE_PAIRS.some(([a, b]) => (a === i && b === j) || (a === j && b === i)) || colorDiff(pal[i], pal[j]) < MIN_DIFF;
 }
 
 function km(a, b) {
@@ -99,7 +110,7 @@ export function checkColors(topo, area) {
     for (let j = i + 1; j < list.length; j++) {
       const a = list[i], b = list[j];
       const diff = a.idx === b.idx ? 0 : colorDiff(pal[a.idx], pal[b.idx]);
-      if (diff >= MIN_DIFF) continue;
+      if (a.idx !== b.idx && !looksAlike(a.idx, b.idx, pal)) continue;
       const limit = a.idx === b.idx ? SAME_KM : NEAR_KM;
       let d = Infinity;
       for (const p of a.pts) { for (const q of b.pts) { const x = km(p, q); if (x < d) d = x; } if (d < 1) break; }

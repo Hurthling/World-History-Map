@@ -17339,23 +17339,8 @@
     }
   },
   {
-    "id": "m5-hassi-messaoud",
-    "why": "Map 5000, item 5000bc-541.",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "m5-hassi-messaoud",
-    "properties": {
-      "NAME": "Aïn Guettara – Hassi Mouillah facies Neolithic",
-      "AREA": "Hassi Messaoud",
-      "NOTE": "ain-guettara-5000",
-      "SOURCES": "https://www.persee.fr/doc/etaf_0768-2352_1986_mon_1_1 | https://www.persee.fr/doc/bspf_0249-7638_1974_hos_71_1_8267"
-    }
-  },
-  {
     "id": "m5-ain-guettara",
-    "why": "Map 5000, item 5000bc-541.",
+    "why": "Map 5000, item 5000bc-541. Item 5000bc-561 (a): joined with m5-hassi-messaoud, two islands, one card. Applied 31.12.2026 (stage 117).",
     "years": [
       -5000
     ],
@@ -17363,7 +17348,6 @@
     "shape": "m5-ain-guettara",
     "properties": {
       "NAME": "Aïn Guettara – Hassi Mouillah facies Neolithic",
-      "AREA": "Aïn Guettara (Tademaït)",
       "NOTE": "ain-guettara-5000",
       "SOURCES": "https://www.persee.fr/doc/etaf_0768-2352_1986_mon_1_1 | https://www.persee.fr/doc/bspf_0249-7638_1974_hos_71_1_8267"
     }
