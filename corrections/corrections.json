@@ -2326,7 +2326,7 @@
   },
   {
     "id": "m1-uninhabited-atlantic-islands",
-    "why": "Map 1, item 1-22: same outline as on map 2. Simplified (item 1-25, 22.10).",
+    "why": "Map 1, item 1-22: same outline as on map 2. Not simplified: small islands lost their shape (item 5000bc-615).",
     "years": [
       -123000
     ],
@@ -2337,8 +2337,7 @@
       "NOTE": "uninhabited-atlantic-islands",
       "SOURCES": "https://en.wikipedia.org/wiki/Guanches | https://en.wikipedia.org/wiki/Azores",
       "KIND": "uninhabited"
-    },
-    "simplify": "15%"
+    }
   },
   {
     "id": "m1-uninhabited-indian-ocean",
@@ -17839,20 +17838,6 @@
       "AREA": "Matobo Hills (Zimbabwe)",
       "NOTE": "matobo-5000",
       "SOURCES": "Vogel J. C. et al. 1986. Radiocarbon 28 — https://doi.org/10.1017/S003382220002018X"
-    }
-  },
-  {
-    "id": "m5-hora",
-    "why": "Map 5000, item 5000bc-599.",
-    "years": [
-      -5000
-    ],
-    "action": "add",
-    "shape": "hora",
-    "properties": {
-      "NAME": "Hora foragers (northern Malawi)",
-      "NOTE": "hora-5000",
-      "SOURCES": "https://doi.org/10.3389/fearc.2023.1250871 | https://pmc.ncbi.nlm.nih.gov/articles/PMC5679310/"
     }
   },
   {

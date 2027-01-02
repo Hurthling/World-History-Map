@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "source": "historical-basemaps by A. Ourednik (GPL-3.0)",
   "simplify": "8%",
   "years": [
@@ -58,15 +58,14 @@
     {
       "year": -5000,
       "file": "borders/world_-5000.json",
-      "count": 356,
+      "count": 355,
       "land": "coast/land_-5000.json",
       "vanishedLakes": "coast/lakes_-5000.json",
       "lakes": [
         "mega-chad"
       ],
       "reviewed": true,
-      "coastNote": "coast5000",
-      "draftNote": "draft5000"
+      "coastNote": "coast5000"
     },
     {
       "year": -4000,
