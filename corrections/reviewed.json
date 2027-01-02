@@ -4,7 +4,8 @@
     -10000,
     -8000,
     -6000,
-    -5000
+    -5000,
+    -4000
   ],
   "probability": [
     -123000
@@ -17,11 +18,14 @@
       "seaLevelsApprox",
       "seaInland6000"
     ],
-    "-5000": "coast5000"
+    "-5000": "coast5000",
+    "-4000": "coast5000"
   },
   "regions": {},
   "noSource": [
     -6000
   ],
-  "draftNotes": {}
+  "draftNotes": {
+    "-4000": "draft4000"
+  }
 }

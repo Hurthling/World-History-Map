@@ -590,12 +590,13 @@
   },
   {
     "id": "m2b-uninhabited-antarctica",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 8000: added 27.10 together with item 3-186 (the whole map is hatched as 'No data' now, Antarctica must not be). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 8000: added 27.10 together with item 3-186 (the whole map is hatched as 'No data' now, Antarctica must not be). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-antarctica",
@@ -608,12 +609,13 @@
   },
   {
     "id": "m2b-uninhabited-greenland",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-greenland",
@@ -626,12 +628,13 @@
   },
   {
     "id": "m2b-uninhabited-north-atlantic",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -10000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-north-atlantic",
@@ -644,30 +647,32 @@
   },
   {
     "id": "m2b-uninhabited-caribbean",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-caribbean",
     "properties": {
       "NAME": "Uninhabited — Caribbean islands",
       "NOTE": "uninhabited-caribbean",
-      "SOURCES": "https://en.wikipedia.org/wiki/Indigenous_peoples_of_the_Caribbean",
+      "SOURCES": "Napolitano et al. 2019. Reevaluating human colonization of the Caribbean. Science Advances 5(12): eaar7806 — https://doi.org/10.1126/sciadv.aar7806 | https://en.wikipedia.org/wiki/Indigenous_peoples_of_the_Caribbean",
       "KIND": "uninhabited"
     }
   },
   {
     "id": "m2b-uninhabited-remote-oceania",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 8000, item 3-116: the same zone; outline extended (Lord Howe, Kermadec, Santa Cruz, Nauru, Gilbert and Line atolls, NW Hawaii, Auckland and Snares shelf; Coral Sea banks). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Map 8000, item 3-116: the same zone; outline extended (Lord Howe, Kermadec, Santa Cruz, Nauru, Gilbert and Line atolls, NW Hawaii, Auckland and Snares shelf; Coral Sea banks). Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-remote-oceania",
@@ -680,12 +685,13 @@
   },
   {
     "id": "m2b-uninhabited-atlantic-islands",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Extended to the other empty Atlantic islands (item 77). Also map 8000, item 3-48. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Extended to the other empty Atlantic islands (item 77). Also map 8000, item 3-48. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-atlantic-islands",
@@ -698,12 +704,13 @@
   },
   {
     "id": "m2b-uninhabited-indian-ocean",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Extended by item 72: shoals above water at -60 m. Also map 8000, item 3-48. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Extended by item 72: shoals above water at -60 m. Also map 8000, item 3-48. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-indian-ocean",
@@ -716,12 +723,13 @@
   },
   {
     "id": "m2b-uninhabited-galapagos",
-    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-84. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 2, item 26: land nobody had reached yet (own colour). Also map 8000, item 3-84. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -10000,
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-galapagos",
@@ -750,10 +758,11 @@
   },
   {
     "id": "m6-uninhabited-balearics",
-    "why": "Map 6000*, item 6-405 (a), and map 5000, item 5000bc-9 (21.11.2026): the Balearic Islands, settled only c. 2300 BC; Malta is no longer uninhabited (Latnija, 6-405).",
+    "why": "Map 6000*, item 6-405 (a), and map 5000, item 5000bc-9 (21.11.2026): the Balearic Islands, settled only c. 2300 BC; Malta is no longer uninhabited (Latnija, 6-405). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "uninhabited-balearics",
@@ -2858,10 +2867,11 @@
   },
   {
     "id": "m6-termit",
-    "why": "Map 6000*, item 6-346 (a, 20.11.2026): Termit West T-28 7400 +- 110 / T-38 6340 +- 100 - a fork; early pottery 7160 ... 5000 BP (Quechon 2002); the -8000 circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-346 (a, 20.11.2026): Termit West T-28 7400 +- 110 / T-38 6340 +- 100 - a fork; early pottery 7160 ... 5000 BP (Quechon 2002); the -8000 circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-termit",
@@ -3273,10 +3283,11 @@
   },
   {
     "id": "m6-dutsen-kongba",
-    "why": "Map 6000*, item 6-378 (a, 20.11.2026): Dutsen Kongba phases A-C, I-7372 6855 +- 170 ... I-7368 4730 +- 100 (York 1978 after Lavachery 1997; p3k14c); edge of the +-250 window; 35 km circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-378 (a, 20.11.2026): Dutsen Kongba phases A-C, I-7372 6855 +- 170 ... I-7368 4730 +- 100 (York 1978 after Lavachery 1997; p3k14c); edge of the +-250 window; 35 km circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-dutsen-kongba",
@@ -3316,9 +3327,10 @@
   },
   {
     "id": "m5-bosumpra",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-bosumpra) by the zone registry — same outline, name and colour; own card bosumpra-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-bosumpra) by the zone registry — same outline, name and colour; own card bosumpra-5000 (the 6000* card speaks of 6000 BC). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "bosumpra",
@@ -3420,11 +3432,12 @@
   },
   {
     "id": "m8-uninhabited-arctic-archipelago",
-    "why": "Map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*.",
+    "why": "Map 8000, item 3-57. Map 5000, item 5000bc-9 (21.11.2026): as on 6000*. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m8-arctic-archipelago",
@@ -3725,11 +3738,12 @@
   },
   {
     "id": "m8-belize",
-    "why": "Map 8000, item 3-68. Map 6000*, item 6-22 (29.10): kept on 6000*. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 8000, item 3-68. Map 6000*, item 6-22 (29.10): kept on 6000*. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "belize-rockshelters",
@@ -4038,11 +4052,12 @@
   },
   {
     "id": "m8-abriense",
-    "why": "Map 8000, item 3-75 (a), variant (2) — with a note (queue-map8000.md; accepted 21.10, applied 22.10). Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry.",
+    "why": "Map 8000, item 3-75 (a), variant (2) — with a note (queue-map8000.md; accepted 21.10, applied 22.10). Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "bogota",
@@ -4124,9 +4139,10 @@
   },
   {
     "id": "m5-las-vegas",
-    "why": "Map 5000, item 5000bc-28 (a) (owner 23.11, applied 23.11.2026): Late Las Vegas by the fork across the \"hiatus\" (Stahl, Stothert 2020; Popov, Tabarev 2023) — core of the peninsula, outline of 10 000 and 8000 (without El Muerto).",
+    "why": "Map 5000, item 5000bc-28 (a) (owner 23.11, applied 23.11.2026): Late Las Vegas by the fork across the \"hiatus\" (Stahl, Stothert 2020; Popov, Tabarev 2023) — core of the peninsula, outline of 10 000 and 8000 (without El Muerto). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "las-vegas",
@@ -4251,9 +4267,10 @@
   },
   {
     "id": "m5-south-central-andes",
-    "why": "Map 5000, item 5000bc-40 (23.11, nothing to decide; applied 23.11.2026): the zone of 6000* (m6-south-central-andes, carried by the registry, 5000bc-8) extended to Jaquenasa cave (Beta-219700 6200 ± 80, Osorio et al. 2017) — own outline and card.",
+    "why": "Map 5000, item 5000bc-40 (23.11, nothing to decide; applied 23.11.2026): the zone of 6000* (m6-south-central-andes, carried by the registry, 5000bc-8) extended to Jaquenasa cave (Beta-219700 6200 ± 80, Osorio et al. 2017) — own outline and card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "south-central-andes-5000",
@@ -4391,9 +4408,10 @@
   },
   {
     "id": "m5-serra-talhada",
-    "why": "Map 5000, item 5000bc-63 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline — top of ST2 at Pedra Furada GIF-8108 6150 ± 60 and GIF-5863 6160 ± 130 on the date (Mota, Scheel-Ybert 2019, table 1), Toca da Janela da Barra do Antonião GIF-7374 6270 ± 140 (p3k14c).",
+    "why": "Map 5000, item 5000bc-63 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline — top of ST2 at Pedra Furada GIF-8108 6150 ± 60 and GIF-5863 6160 ± 130 on the date (Mota, Scheel-Ybert 2019, table 1), Toca da Janela da Barra do Antonião GIF-7374 6270 ± 140 (p3k14c). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "serra-talhada-6000",
@@ -4405,9 +4423,10 @@
   },
   {
     "id": "m5-toca-da-esperanca",
-    "why": "Map 5000, item 5000bc-64 (a) (owner 24.11, applied 25.11.2026): Toca da Esperança rockshelter, Central, Bahia — GIF-7556 and GIF-7578 6030 ± 80 on the date, an unbroken Holocene series (van Havre 2015, table 3; p3k14c); an exception to the \"Archaic gap\" (Araujo et al. 2005).",
+    "why": "Map 5000, item 5000bc-64 (a) (owner 24.11, applied 25.11.2026): Toca da Esperança rockshelter, Central, Bahia — GIF-7556 and GIF-7578 6030 ± 80 on the date, an unbroken Holocene series (van Havre 2015, table 3; p3k14c); an exception to the \"Archaic gap\" (Araujo et al. 2005). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "toca-da-esperanca",
@@ -4419,9 +4438,10 @@
   },
   {
     "id": "m5-pedra-do-alexandre",
-    "why": "Map 5000, item 5000bc-65 (a) (owner 24.11, applied 25.11.2026): Pedra do Alexandre burial rockshelter, Seridó — CSIC-1052 6010 ± 60 on the date (edge), then CSIC-1060 5790 ± 60, CSIC-943 4710 ± 25 (Mafra 2020, tables 1-2).",
+    "why": "Map 5000, item 5000bc-65 (a) (owner 24.11, applied 25.11.2026): Pedra do Alexandre burial rockshelter, Seridó — CSIC-1052 6010 ± 60 on the date (edge), then CSIC-1060 5790 ± 60, CSIC-943 4710 ± 25 (Mafra 2020, tables 1-2). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "pedra-do-alexandre",
@@ -4489,6 +4509,20 @@
     }
   },
   {
+    "id": "m4-santa-elina",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-santa-elina carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "santa-elina",
+    "properties": {
+      "NAME": "Foragers of Santa Elina rockshelter",
+      "NOTE": "santa-elina-4000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7 | https://doi.org/10.1016/j.yqres.2005.08.002"
+    }
+  },
+  {
     "id": "m8-umbu",
     "why": "Map 8000, item 3-83 (d) (queue-map8000.md; accepted 21.10, applied 22.10).",
     "years": [
@@ -4532,9 +4566,10 @@
   },
   {
     "id": "m5-moxos",
-    "why": "Map 5000, item 5000bc-59 (nothing to decide, 24.11; applied 25.11.2026): the edge is kept, outline as on 6000; own card moxos-5000.",
+    "why": "Map 5000, item 5000bc-59 (nothing to decide, 24.11; applied 25.11.2026): the edge is kept, outline as on 6000; own card moxos-5000. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "moxos-6000",
@@ -6206,6 +6241,22 @@
     }
   },
   {
+    "id": "m4-hoabinhian",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-hoabinhian carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "hoabinhian-5000",
+    "properties": {
+      "NAME": "Hoabinhian",
+      "AREA": "Mainland Southeast Asia",
+      "GROUP": "Hoabinhian",
+      "NOTE": "hoabinhian-4000",
+      "SOURCES": "Conrad C. 2015. Archaeozoology in Mainland Southeast Asia: Changing Methodology and Pleistocene to Holocene Forager Subsistence Patterns in Thailand and Peninsular Malaysia. Open Quaternary — https://doi.org/10.5334/oq.af | https://doi.org/10.1093/oxfordhb/9780199355358.013.15 | https://en.wikipedia.org/wiki/B%E1%BA%AFc_S%C6%A1n_culture"
+    }
+  },
+  {
     "id": "m6-padahlin",
     "why": "Map 6000*, item 6-313 (a, 19.11): area of the Hoabinhian group, 35 km circle.",
     "years": [
@@ -6239,9 +6290,10 @@
   },
   {
     "id": "m5-sumatra-ne",
-    "why": "Map 5000, item 5000bc-153 (a) (owner 04.12.2026): Pangkalan shell mound (Aceh Tamiang), spits 8-10, 6080 +- 160 -> 7315-6561 cal BP (Wiradnyana 2010) — on the date; the dispute about the lower layer (Hoabinhian or earlier) — in the card; outline as on 6000. Applied 04.12.2026 (stage 60). Item 5000bc-180 (owner 06.12.2026): Loyang Mendale merged into this area (rule m5-loyang-mendale removed); convex hull clipped to land; new AREA; own card sumatra-n-5000. Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-153 (a) (owner 04.12.2026): Pangkalan shell mound (Aceh Tamiang), spits 8-10, 6080 +- 160 -> 7315-6561 cal BP (Wiradnyana 2010) — on the date; the dispute about the lower layer (Hoabinhian or earlier) — in the card; outline as on 6000. Applied 04.12.2026 (stage 60). Item 5000bc-180 (owner 06.12.2026): Loyang Mendale merged into this area (rule m5-loyang-mendale removed); convex hull clipped to land; new AREA; own card sumatra-n-5000. Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sumatra-n-5000",
@@ -6318,11 +6370,12 @@
   },
   {
     "id": "m8-gunung-sewu",
-    "why": "Map 8000, item 3-180 (accepted 27.10): same outline as map 10 000; Gua Mandung and Seropan in the card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 8000, item 3-180 (accepted 27.10): same outline as map 10 000; Gua Mandung and Seropan in the card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "gunung-sewu",
@@ -6419,9 +6472,10 @@
   },
   {
     "id": "m5-rembang",
-    "why": "Map 5000, item 5000bc-156 (a) (owner 04.12.2026): Gua Bedug layer 2 unbroken between Beta-646485 (8777-8542 cal BP) and Beta-646483 (6012-5895 cal BP), Gua Kidang (Wibowo et al. 2024); hull of the two caves + 35 km. Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-156 (a) (owner 04.12.2026): Gua Bedug layer 2 unbroken between Beta-646485 (8777-8542 cal BP) and Beta-646483 (6012-5895 cal BP), Gua Kidang (Wibowo et al. 2024); hull of the two caves + 35 km. Applied 04.12.2026 (stage 60). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-rembang",
@@ -6433,10 +6487,11 @@
   },
   {
     "id": "m6-toalean",
-    "why": "Map 6000*, item 6-317 (a, 19.11): hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-317 (a, 19.11): hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-toalean",
@@ -6448,9 +6503,10 @@
   },
   {
     "id": "m5-batubuli",
-    "why": "Map 5000, item 5000bc-158 (a) (owner 05.12.2026): Gua Babi 6620 +- 110 7662-7274 (325 before), Gua Tengkorak (bone of a burial) 5880 +- 60 6830-6488 (120 after) - a fork (Kaharudin et al. 2020; Sugiyanto 2024, after Widianto, Handini 2003); 35 km circle around Batu Buli (-1.902056;115.635250). Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-158 (a) (owner 05.12.2026): Gua Babi 6620 +- 110 7662-7274 (325 before), Gua Tengkorak (bone of a burial) 5880 +- 60 6830-6488 (120 after) - a fork (Kaharudin et al. 2020; Sugiyanto 2024, after Widianto, Handini 2003); 35 km circle around Batu Buli (-1.902056;115.635250). Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-batubuli",
@@ -6476,9 +6532,10 @@
   },
   {
     "id": "m5-walandawe",
-    "why": "Map 5000, item 5000bc-168 (a) (owner 06.12.2026): Talimbue 6127 +- 31 7156-6799 (median 6954 - on the date), 6506 +- 38 (330 before), 5973 +- 30 (70 after) (Bulbeck 2018, tab. A8.5); 35 km circle around Mo'o hono (-3.0278;121.7203). Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-168 (a) (owner 06.12.2026): Talimbue 6127 +- 31 7156-6799 (median 6954 - on the date), 6506 +- 38 (330 before), 5973 +- 30 (70 after) (Bulbeck 2018, tab. A8.5); 35 km circle around Mo'o hono (-3.0278;121.7203). Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "walandawe",
@@ -6560,9 +6617,10 @@
   },
   {
     "id": "m5-penablanca",
-    "why": "Map 5000, item 5000bc-166 (a) (owner 06.12.2026): Dalan Serkot WK-14879 6214 +- 48 (AMS, 35 years before; layer unbroken up to the pottery) and Callao GaK-10529 5840 +- 140 (covers); outline as item 220. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with the lower Cagayan split along the perpendicular bisector of Musang - Gaerlan; own outline m5-penablanca (southern half of the overlap kept). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-166 (a) (owner 06.12.2026): Dalan Serkot WK-14879 6214 +- 48 (AMS, 35 years before; layer unbroken up to the pottery) and Callao GaK-10529 5840 +- 140 (covers); outline as item 220. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with the lower Cagayan split along the perpendicular bisector of Musang - Gaerlan; own outline m5-penablanca (southern half of the overlap kept). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-penablanca",
@@ -6574,9 +6632,10 @@
   },
   {
     "id": "m5-cagayan",
-    "why": "Map 5000, item 5000bc-161 (a) (owner 05.12.2026): Leodivico Capiña GX-24119 6085 +- 50 (median -4997 - on the date), Ulet NUTA2-7905 5830 +- 50, GX-24114 5260 +- 220 (Hung et al. 2022, tab. S1); hull of Leodivico Capiña, Miguel Supnet, Ulet and Gaerlan + 35 km. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with Penablanca split along the perpendicular bisector of Musang - Gaerlan; outline m5-cagayan redrawn (northern half of the overlap kept). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-161 (a) (owner 05.12.2026): Leodivico Capiña GX-24119 6085 +- 50 (median -4997 - on the date), Ulet NUTA2-7905 5830 +- 50, GX-24114 5260 +- 220 (Hung et al. 2022, tab. S1); hull of Leodivico Capiña, Miguel Supnet, Ulet and Gaerlan + 35 km. Applied 06.12.2026 (stage 61). Item 5000bc-181 (a) (owner 06.12.2026): overlap with Penablanca split along the perpendicular bisector of Musang - Gaerlan; outline m5-cagayan redrawn (northern half of the overlap kept). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-cagayan",
@@ -7093,10 +7152,11 @@
   },
   {
     "id": "m6-hassi-el-abiod",
-    "why": "Map 6000*, item 6-337 (a, 20.11.2026): AR 7 Gif-5495 6970 +- 130 (fish bone), MK 40 Pa-1058 6795 +- 200 (human bone) (Raimbault 1994); hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-337 (a, 20.11.2026): AR 7 Gif-5495 6970 +- 130 (fish bone), MK 40 Pa-1058 6795 +- 200 (human bone) (Raimbault 1994); hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-hassi-el-abiod",
@@ -7108,10 +7168,11 @@
   },
   {
     "id": "m6-oumm-el-assel",
-    "why": "Map 6000*, item 6-338 (a, 20.11.2026): MF 15 Pa-1147 6930 +- 200 (pottery organics), MT 25 Gif-6198 6980 +- 320 (charcoal) (Raimbault 1994); hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-338 (a, 20.11.2026): MF 15 Pa-1147 6930 +- 200 (pottery organics), MT 25 Gif-6198 6980 +- 320 (charcoal) (Raimbault 1994); hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-oumm-el-assel",
@@ -7167,9 +7228,10 @@
   },
   {
     "id": "m5-oakhurst",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-oakhurst) by the zone registry — same outline, name and colour; own card wilton-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-601: outline from sites of 5000 BC.",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-oakhurst) by the zone registry — same outline, name and colour; own card wilton-5000 (the 6000* card speaks of 6000 BC). Item 5000bc-601: outline from sites of 5000 BC. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-wilton",
@@ -7319,9 +7381,10 @@
   },
   {
     "id": "m5-la-jolla",
-    "why": "Map 5000, item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026): extended south to San Quintin Bay (PASE-13 Beta-87470 6610 +- 80). Item 5000bc-101 (a): inland part north of ~33.45N (Riverside) moved to the new Graven Knoll I zone.",
+    "why": "Map 5000, item 5000bc-91 (a) (owner 25-26.11, applied 27.11.2026): extended south to San Quintin Bay (PASE-13 Beta-87470 6610 +- 80). Item 5000bc-101 (a): inland part north of ~33.45N (Riverside) moved to the new Graven Knoll I zone. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "la-jolla-5000",
@@ -7335,9 +7398,10 @@
   },
   {
     "id": "m5-central-baja",
-    "why": "Map 5000, item 5000bc-92 (a) (owner 25-26.11, applied 27.11.2026): central Baja California by the fork (Bahia de los Angeles, Cedros, Sierra de San Francisco).",
+    "why": "Map 5000, item 5000bc-92 (a) (owner 25-26.11, applied 27.11.2026): central Baja California by the fork (Bahia de los Angeles, Cedros, Sierra de San Francisco). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "central-baja-5000",
@@ -7363,10 +7427,11 @@
   },
   {
     "id": "m6-el-gigante",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-el-gigante) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-el-gigante) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m8-el-gigante",
@@ -7392,10 +7457,11 @@
   },
   {
     "id": "m6-lindosa",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-lindosa) with a new name or note. Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-lindosa) with a new name or note. Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "lindosa",
@@ -7407,10 +7473,11 @@
   },
   {
     "id": "m6-atures",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-atures) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-atures) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "atures",
@@ -7437,9 +7504,10 @@
   },
   {
     "id": "m5-puna-junin",
-    "why": "Map 5000, item 5000bc-36 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-puna-junin) — same outline, name and colour; own card puna-junin-5000 (Salcedo 2020).",
+    "why": "Map 5000, item 5000bc-36 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-puna-junin) — same outline, name and colour; own card puna-junin-5000 (Salcedo 2020). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "puna-junin",
@@ -7466,6 +7534,20 @@
     }
   },
   {
+    "id": "m4-acha",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m6-acha carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "chinchorro-6000",
+    "properties": {
+      "NAME": "Chinchorro culture",
+      "NOTE": "chinchorro-4000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Chinchorro_culture | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m6-piuquenes",
     "why": "Map 6000* (28.10): carried from map 8000 (m8-piuquenes) with a new name or note. Item 6-50 (c) (applied 02.11): extended to the Maipo and Tagua Tagua, renamed. Item 6-77 (applied 02.11): + Paso de las Conchas (Bucalemu) as a separate part. Item 6-81 (applied 04.11): Bucalemu joined to the main part (one outline). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 5000 moved to rule m5-piuquenes (item 5000bc-18, applied 23.11.2026).",
     "years": [
@@ -7482,9 +7564,10 @@
   },
   {
     "id": "m5-piuquenes",
-    "why": "Map 5000, item 5000bc-18 (owner 22.11, applied 23.11.2026): the zone of 6000* (m6-piuquenes) extended south to the Tutuquén cemetery (Curicó; Correa, Carrasco 2017) — own outline and card.",
+    "why": "Map 5000, item 5000bc-18 (owner 22.11, applied 23.11.2026): the zone of 6000* (m6-piuquenes) extended south to the Tutuquén cemetery (Curicó; Correa, Carrasco 2017) — own outline and card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "central-chile-5000",
@@ -7497,9 +7580,10 @@
   },
   {
     "id": "m5-papudo",
-    "why": "Map 5000, item 5000bc-46 (a) (owner 23.11, applied 24.11.2026): Papudo complex on the Los Vilos coast — Agua Amarilla, Punta Chungo and Los Rieles on the date with a rough marine reservoir correction (Belmar, Jackson 1998; p3k14c).",
+    "why": "Map 5000, item 5000bc-46 (a) (owner 23.11, applied 24.11.2026): Papudo complex on the Los Vilos coast — Agua Amarilla, Punta Chungo and Los Rieles on the date with a rough marine reservoir correction (Belmar, Jackson 1998; p3k14c). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "papudo-5000",
@@ -7540,10 +7624,26 @@
     }
   },
   {
-    "id": "m5-santa-cruz-north-coast",
-    "why": "Map 5000, item 5000bc-56 (a) (owner 24.11, applied 24.11.2026): north coast of Santa Cruz — Cabo Tres Puntas 1 and Médano 1 on the date (charcoal), Alero El Oriental by the fork (Castro et al. 2007; Ambrústolo, Zubimendi 2015). An area of the group \"Hunters of Patagonia\".",
+    "id": "m4-patagonia",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-patagonia carried from map 5000, own card.",
     "years": [
-      -5000
+      -4000
+    ],
+    "action": "add",
+    "shape": "patagonia-santa-cruz-5000",
+    "properties": {
+      "NAME": "Hunters of Patagonia",
+      "AREA": "Andean foothills of Santa Cruz (Río Pinturas, Cerro Casa de Piedra, Chorrillo Malo)",
+      "NOTE": "patagonia-4000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Cueva_de_las_Manos | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-santa-cruz-north-coast",
+    "why": "Map 5000, item 5000bc-56 (a) (owner 24.11, applied 24.11.2026): north coast of Santa Cruz — Cabo Tres Puntas 1 and Médano 1 on the date (charcoal), Alero El Oriental by the fork (Castro et al. 2007; Ambrústolo, Zubimendi 2015). An area of the group \"Hunters of Patagonia\". Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
+    "years": [
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "santa-cruz-north-coast",
@@ -7570,9 +7670,10 @@
   },
   {
     "id": "m5-umbu",
-    "why": "Map 5000, item 5000bc-70 (b) (owner 24.11, applied 25.11.2026): carried and extended west to the lower Iguaçu — PR-FI-21 SI-4992 6265 ± 80 and Toninho da Recapadora ANU-192-18 6240 ± 250 on the date (Parellada 2008, table 1); inside — RS-C-61 Pilger 6180 ± 50, Itá SC-VP-38 5930 ± 140, José Vieira 6683 ± 355 (p3k14c). The Umbu / Humaitá dispute in the card.",
+    "why": "Map 5000, item 5000bc-70 (b) (owner 24.11, applied 25.11.2026): carried and extended west to the lower Iguaçu — PR-FI-21 SI-4992 6265 ± 80 and Toninho da Recapadora ANU-192-18 6240 ± 250 on the date (Parellada 2008, table 1); inside — RS-C-61 Pilger 6180 ± 50, Itá SC-VP-38 5930 ± 140, José Vieira 6683 ± 355 (p3k14c). The Umbu / Humaitá dispute in the card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "umbu-5000",
@@ -7584,9 +7685,10 @@
   },
   {
     "id": "m5-sambaqui-suruaca",
-    "why": "Map 5000, item 5000bc-68 (a) (owner 24.11, applied 25.11.2026): Suruacá 20, the oldest sambaqui of this coast — LACUFF-160268 6092 ± 26 on charcoal on the date (Villagran et al. 2018, table 3).",
+    "why": "Map 5000, item 5000bc-68 (a) (owner 24.11, applied 25.11.2026): Suruacá 20, the oldest sambaqui of this coast — LACUFF-160268 6092 ± 26 on charcoal on the date (Villagran et al. 2018, table 3). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sambaqui-suruaca",
@@ -7599,9 +7701,10 @@
   },
   {
     "id": "m5-sambaqui-paranagua",
-    "why": "Map 5000, item 5000bc-68 (a) (owner 24.11, applied 25.11.2026): Paranaguá bay by the fork — Ramal SI-1573 6540 ± 105 (≈ 220 years before) and Porto Maurício SI-509 6030 ± 130 on shell (after, with the reservoir correction) (Parellada 2008, table 1).",
+    "why": "Map 5000, item 5000bc-68 (a) (owner 24.11, applied 25.11.2026): Paranaguá bay by the fork — Ramal SI-1573 6540 ± 105 (≈ 220 years before) and Porto Maurício SI-509 6030 ± 130 on shell (after, with the reservoir correction) (Parellada 2008, table 1). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sambaqui-paranagua",
@@ -7614,9 +7717,10 @@
   },
   {
     "id": "m5-sambaqui-santa-marta",
-    "why": "Map 5000, item 5000bc-68 (owner 24.11, follow-up DeBlasis et al. 2021, applied 25.11.2026): Santa Marta lagoon by the fork — Rio Caipora Beta-234199 6590 ± 60 (7400–7325 cal BP) and Beta-270317 6290 ± 70 (6930–6575 cal BP) (DeBlasis et al. 2021, table A1).",
+    "why": "Map 5000, item 5000bc-68 (owner 24.11, follow-up DeBlasis et al. 2021, applied 25.11.2026): Santa Marta lagoon by the fork — Rio Caipora Beta-234199 6590 ± 60 (7400–7325 cal BP) and Beta-270317 6290 ± 70 (6930–6575 cal BP) (DeBlasis et al. 2021, table A1). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sambaqui-santa-marta",
@@ -7629,9 +7733,10 @@
   },
   {
     "id": "m5-ribeira-sambaqui",
-    "why": "Map 5000, item 5000bc-69 (a) (owner 24.11, applied 25.11.2026): Capelinha I Beta-184619 6090 ± 40 (bone, burial 5) on the date, Moraes KIA-15561 5895 ± 45 after (Figuti et al. 2013, table 1; p3k14c).",
+    "why": "Map 5000, item 5000bc-69 (a) (owner 24.11, applied 25.11.2026): Capelinha I Beta-184619 6090 ± 40 (bone, burial 5) on the date, Moraes KIA-15561 5895 ± 45 after (Figuti et al. 2013, table 1; p3k14c). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "ribeira-sambaqui",
@@ -7657,9 +7762,10 @@
   },
   {
     "id": "m5-north-norway",
-    "why": "Map 5000, item 5000bc-376 (a), 5000bc-375 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-376 (a), 5000bc-375 (a): own outline and card. Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "north-norway-5000",
@@ -7713,9 +7819,10 @@
   },
   {
     "id": "m5-west-norway",
-    "why": "Map 5000, item 5000bc-377 (a): own outline and card. Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-377 (a): own outline and card. Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "west-norway-5000",
@@ -7881,9 +7988,10 @@
   },
   {
     "id": "m5-britain",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-britain) by the zone registry — same outline, name and colour; own card britain-5000 (the 6000* card speaks of 6000 BC). Items 5000bc-370, 371, 372 (a): own outline — coastal sites, without Rum and Coll, with Lewis and Harris. Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-britain) by the zone registry — same outline, name and colour; own card britain-5000 (the 6000* card speaks of 6000 BC). Items 5000bc-370, 371, 372 (a): own outline — coastal sites, without Rum and Coll, with Lewis and Harris. Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "britain-5000",
@@ -7909,9 +8017,10 @@
   },
   {
     "id": "m5-ireland",
-    "why": "Map 5000, item 5000bc-374 (a): own outline and card. Applied 26.12.2026 (stage 98). Item 5000bc-392 (a): the rest of the west of Cork, Kerry, Wexford and Mayo. Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-374 (a): own outline and card. Applied 26.12.2026 (stage 98). Item 5000bc-392 (a): the rest of the west of Cork, Kerry, Wexford and Mayo. Applied 26.12.2026 (stage 100). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "ireland-5000",
@@ -8580,6 +8689,22 @@
     }
   },
   {
+    "id": "m4-se-australia",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-se-australia carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "se-australia-5000b",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "se-australia-4000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/nature18299 | https://www.nature.com/articles/s41597-022-01118-7 | https://museum.qld.gov.au/collections-and-research/memoirs/culture-1/mqm-c1-1-3-robins",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of south-eastern Australia"
+    }
+  },
+  {
     "id": "m6-kangaroo-island",
     "why": "Map 6000, item 6-426 (a) (owner 04.12.2026): Cape du Couedic Wk-1983 7270 +- 70 -> 8186-7876 cal BP, creek and lagoon site ANU 1787 7170 +- 110 -> 8177-7718 (Draper 2015, tab. 1) — on the date; the whole island, east edge through Backstairs Passage (polygon of chat 1, 04.12). Applied 04.12.2026 (stage 60).",
     "years": [
@@ -8597,9 +8722,10 @@
   },
   {
     "id": "m5-kangaroo-island",
-    "why": "Map 5000, item 5000bc-151 (a) (owner 04.12.2026): Cape du Couedic CS-610 6810 +- 80 and Wk-1982 5810 +- 130 (a fork), Rocky River CS-892 6110 +- 90 (Draper 2015, tab. 1); the whole island, east edge through Backstairs Passage (polygon of chat 1, 04.12). Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-151 (a) (owner 04.12.2026): Cape du Couedic CS-610 6810 +- 80 and Wk-1982 5810 +- 130 (a fork), Rocky River CS-892 6110 +- 90 (Draper 2015, tab. 1); the whole island, east edge through Backstairs Passage (polygon of chat 1, 04.12). Applied 04.12.2026 (stage 60). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-kangaroo-island",
@@ -8644,6 +8770,22 @@
     }
   },
   {
+    "id": "m4-einasleigh",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-einasleigh carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "einasleigh-laura-5000",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7 | https://austhrutime.com/sandy_creek_shelter.htm",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of the Einasleigh Uplands, Gulf plains and Laura (Cape York)"
+    }
+  },
+  {
     "id": "m5-nw-queensland",
     "why": "Map 5000, item 5000bc-142 (a) (owner 04.12.2026): Cuckadoo 1 near Mount Isa (Beta-38563 5990 +- 110, then Beta-28455 5430 +- 130 and dates to c. 4700 BP; Davidson et al. 1993) and Bannigalla 1 in the Gulf hinterland (OZH-614 6120 +- 60 -> 7157-6792 cal BP; Slack et al. 2005); 35 km circles; site coordinates from the database (+-10 km). Applied 04.12.2026 (stage 60).",
     "years": [
@@ -8656,6 +8798,22 @@
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of north-western Queensland (Mount Isa, Gulf hinterland)",
       "NOTE": "australia-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m4-nw-queensland",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-nw-queensland carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m5-nw-queensland",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of north-western Queensland (Mount Isa, Gulf hinterland)",
+      "NOTE": "australia-4000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
@@ -8686,6 +8844,22 @@
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of Arnhem Land, Kakadu and the Victoria River"
+    }
+  },
+  {
+    "id": "m4-arnhem",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-arnhem carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m8-arnhem-victoria",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
       "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of Arnhem Land, Kakadu and the Victoria River"
@@ -8724,6 +8898,22 @@
     }
   },
   {
+    "id": "m4-kimberley",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-kimberley carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m5-kimberley",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "kimberley-4000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of the Kimberley"
+    }
+  },
+  {
     "id": "m6-sw-australia",
     "why": "Map 6000* (28.10): carried from map 8000 (m8-sw-australia) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-sw-australia (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
     "years": [
@@ -8750,6 +8940,22 @@
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of south-west Australia"
+    }
+  },
+  {
+    "id": "m4-sw-australia",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-sw-australia carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "sw-australia",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
       "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of south-west Australia"
@@ -8788,6 +8994,22 @@
     }
   },
   {
+    "id": "m4-pilbara",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-pilbara carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "pilbara-nw-5000",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of the Pilbara and the north-west coast (Murujuga, Barrow Island, North West Cape)"
+    }
+  },
+  {
     "id": "m6-central-ranges",
     "why": "Map 6000* (28.10): carried from map 8000 (m8-central-ranges) with a new name or note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Year -5000 moved to m5-central-ranges (item 5000bc-152, own 5000 card). Applied 04.12.2026 (stage 60).",
     "years": [
@@ -8820,6 +9042,22 @@
     }
   },
   {
+    "id": "m4-central-ranges",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-central-ranges carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m8-central-ranges",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
+      "SOURCES": "https://researchonline.jcu.edu.au/28670/ | https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of the Central Australian Ranges"
+    }
+  },
+  {
     "id": "m6-nullarbor",
     "why": "Map 6000* (28.10): carried from map 8000 (m8-nullarbor) with a new name or note. 07.11, item 6-153: own card (no bracket of dates on 6000*).",
     "years": [
@@ -8837,9 +9075,10 @@
   },
   {
     "id": "m5-nullarbor",
-    "why": "Map 5000, item 5000bc-148 (a) (owner 04.12.2026): Norina rockshelter ANU-802 6150 +- 115 -> 7262-6679 cal BP (Martin 1973, tab. 1); Allen's Cave again from c. 6200 cal BP; outline as on 6000 (m8-nullarbor). Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-148 (a) (owner 04.12.2026): Norina rockshelter ANU-802 6150 +- 115 -> 7262-6679 cal BP (Martin 1973, tab. 1); Allen's Cave again from c. 6200 cal BP; outline as on 6000 (m8-nullarbor). Applied 04.12.2026 (stage 60). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m8-nullarbor",
@@ -8853,10 +9092,11 @@
   },
   {
     "id": "m6-tasmania",
-    "why": "Map 6000* (28.10): carried from map 8000 (m8-tasmania) with a new name or note. 07.11, item 6-152: own outline, extended to Cave Bay Cave (Hunter Island) and Apollo Bay (Bruny). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000* (28.10): carried from map 8000 (m8-tasmania) with a new name or note. 07.11, item 6-152: own outline, extended to Cave Bay Cave (Hunter Island) and Apollo Bay (Bruny). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tasmania",
@@ -8991,9 +9231,10 @@
   },
   {
     "id": "m5-vanimo-coast",
-    "why": "Map 5000, item 5000bc-182 (a) (owner 06.12.2026): Lachitu A/10 7155-6901, A/7 7000-6741, Watinglo OZI283 7469-6998 (on the date), Taora 6755-6551 (O'Connor et al. 2011, tab. 1, 3); 35 km circle around (-2.65;141.12). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-182 (a) (owner 06.12.2026): Lachitu A/10 7155-6901, A/7 7000-6741, Watinglo OZI283 7469-6998 (on the date), Taora 6755-6551 (O'Connor et al. 2011, tab. 1, 3); 35 km circle around (-2.65;141.12). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "vanimo-coast",
@@ -9007,9 +9248,10 @@
   },
   {
     "id": "m5-sepik-ramu-shore",
-    "why": "Map 5000, item 5000bc-183 (a) (owner 07.12.2026): Akari A ANU-7079 5980 +- 130 7157-6486 (on the date), Beri ANU-6087 6755-6379, Dongan Beta-19077 5830 +- 90, Beta-19075 5690 +- 170 (Spriggs 2003; O'Connor et al. 2011); hull of 35 km circles around Dongan (-4.18;144.65) and Akari / Beri (-4.18;144.77) (Swadling 1997, fig. 4). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-183 (a) (owner 07.12.2026): Akari A ANU-7079 5980 +- 130 7157-6486 (on the date), Beri ANU-6087 6755-6379, Dongan Beta-19077 5830 +- 90, Beta-19075 5690 +- 170 (Spriggs 2003; O'Connor et al. 2011); hull of 35 km circles around Dongan (-4.18;144.65) and Akari / Beri (-4.18;144.77) (Swadling 1997, fig. 4). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sepik-ramu-shore",
@@ -9023,9 +9265,10 @@
   },
   {
     "id": "m5-waigeo",
-    "why": "Map 5000, item 5000bc-185 (a) (owner 06.12.2026): OxA-40982 7420-7262 (312 before), OxA-39443 6487-6319 (463 after) - a fork; continuous use 14-4 ka by the authors (Gaffney et al. 2023, 2024); 35 km circle around Mololo (-0.306;130.917). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-185 (a) (owner 06.12.2026): OxA-40982 7420-7262 (312 before), OxA-39443 6487-6319 (463 after) - a fork; continuous use 14-4 ka by the authors (Gaffney et al. 2023, 2024); 35 km circle around Mololo (-0.306;130.917). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "waigeo",
@@ -9055,9 +9298,10 @@
   },
   {
     "id": "m5-ng-highlands",
-    "why": "Map 5000, item 5000bc-186 (a) (owner 06.12.2026): carried over from 6000 (m8-ng-highlands) with a new name - the zone leaves the foragers group: Waim lower layer 7350-6350 cal BP, bananas and yams cultivated at Kuk from 6800 cal BP (Shaw et al. 2020); outline ng-highlands; own colour (colour-breaks.tsv). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-186 (a) (owner 06.12.2026): carried over from 6000 (m8-ng-highlands) with a new name - the zone leaves the foragers group: Waim lower layer 7350-6350 cal BP, bananas and yams cultivated at Kuk from 6800 cal BP (Shaw et al. 2020); outline ng-highlands; own colour (colour-breaks.tsv). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "ng-highlands",
@@ -9069,9 +9313,10 @@
   },
   {
     "id": "m5-manus",
-    "why": "Map 5000, item 5000bc-187 (a) (owner 06.12.2026): carried over from 6000 (m8-manus) by the zone registry: Pamwak unit B 7.0-5.5 ka in a model of 57 dates (Roberts et al. 2022); ANU-8248 7156-6206 (Spriggs 2003); outline manus. Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-187 (a) (owner 06.12.2026): carried over from 6000 (m8-manus) by the zone registry: Pamwak unit B 7.0-5.5 ka in a model of 57 dates (Roberts et al. 2022); ANU-8248 7156-6206 (Spriggs 2003); outline manus. Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "manus",
@@ -9085,9 +9330,10 @@
   },
   {
     "id": "m5-buka",
-    "why": "Map 5000, item 5000bc-188 (a) (owner 06.12.2026): carried over from 6000 (m6-buka) by the zone registry: Kilu Beta-25617 7548-7399 / ANU-6757 5587-5285 - a fork inside the continuous layer I (Wickler 2001, tab. 3.27); outline buka (whole island, cut south of 5.44 S). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-188 (a) (owner 06.12.2026): carried over from 6000 (m6-buka) by the zone registry: Kilu Beta-25617 7548-7399 / ANU-6757 5587-5285 - a fork inside the continuous layer I (Wickler 2001, tab. 3.27); outline buka (whole island, cut south of 5.44 S). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "buka",
@@ -9101,9 +9347,10 @@
   },
   {
     "id": "m5-west-new-britain",
-    "why": "Map 5000, item 5000bc-189 (a) (owner 06.12.2026): Auwa FGT/7 NZA-1905 5972 +- 76 6972-6558, Eliva FYV/2 Beta-7600 6948-6644; occupation of Yombon and Asiu 6800-5900 cal BP up to the W-K1 tephra (Pavlides 2006; Spriggs 2003); 35 km circle around Yombon (-5.99;149.77). Applied 07.12.2026 (stage 62).",
+    "why": "Map 5000, item 5000bc-189 (a) (owner 06.12.2026): Auwa FGT/7 NZA-1905 5972 +- 76 6972-6558, Eliva FYV/2 Beta-7600 6948-6644; occupation of Yombon and Asiu 6800-5900 cal BP up to the W-K1 tephra (Pavlides 2006; Spriggs 2003); 35 km circle around Yombon (-5.99;149.77). Applied 07.12.2026 (stage 62). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "west-new-britain",
@@ -9154,6 +9401,20 @@
     "properties": {
       "NAME": "Early Timnian (herder-gatherers of the Negev)",
       "NOTE": "timnian-5000",
+      "SOURCES": "https://doi.org/10.1080/03344355.2018.1412059 | https://doi.org/10.1017/S0033822200014569 | https://www.nature.com/articles/s41597-022-01118-7 | Burton M., Levy T.E. 2001. The Chalcolithic radiocarbon record and its use in southern Levantine archaeology. Radiocarbon 43(3) — https://doi.org/10.1017/S0033822200038510"
+    }
+  },
+  {
+    "id": "m4-timnian",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-timnian carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "timnian-5000",
+    "properties": {
+      "NAME": "Early Timnian (herder-gatherers of the Negev)",
+      "NOTE": "timnian-4000",
       "SOURCES": "https://doi.org/10.1080/03344355.2018.1412059 | https://doi.org/10.1017/S0033822200014569 | https://www.nature.com/articles/s41597-022-01118-7 | Burton M., Levy T.E. 2001. The Chalcolithic radiocarbon record and its use in southern Levantine archaeology. Radiocarbon 43(3) — https://doi.org/10.1017/S0033822200038510"
     }
   },
@@ -9296,9 +9557,10 @@
   },
   {
     "id": "m5-cadir-hoyuk",
-    "why": "Map 5000, item 5000bc-211 (a) (owner 11.12.2026): a 30 km circle around Cadir Hoyuk; Beta-146707 5208-4952 BC on the date. Applied 11.12.2026 (stage 68).",
+    "why": "Map 5000, item 5000bc-211 (a) (owner 11.12.2026): a 30 km circle around Cadir Hoyuk; Beta-146707 5208-4952 BC on the date. Applied 11.12.2026 (stage 68). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "cadir-hoyuk",
@@ -9423,9 +9685,10 @@
   },
   {
     "id": "m5-arabian-bifacial",
-    "why": "Map 5000, item 5000bc-223 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "why": "Map 5000, item 5000bc-223 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "arabian-bifacial-5000",
@@ -9467,9 +9730,10 @@
   },
   {
     "id": "m5-las-bela",
-    "why": "Map 5000, items 5000bc-227 (a), 231 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "why": "Map 5000, items 5000bc-227 (a), 231 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "las-bela-5000",
@@ -9481,9 +9745,10 @@
   },
   {
     "id": "m5-bagor-i",
-    "why": "Map 5000, item 5000bc-228 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70).",
+    "why": "Map 5000, item 5000bc-228 (a) (owner 11.12.2026). Applied 13.12.2026 (stage 70). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "bagor-i-5000",
@@ -9531,9 +9796,10 @@
   },
   {
     "id": "m5-kelteminar",
-    "why": "Map 5000, item 5000bc-234 (b1) (owner 12.12.2026). Applied 13.12.2026 (stage 70).",
+    "why": "Map 5000, item 5000bc-234 (b1) (owner 12.12.2026). Applied 13.12.2026 (stage 70). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "kelteminar-5000",
@@ -9610,10 +9876,11 @@
   },
   {
     "id": "m6-ayamaru",
-    "why": "Item 6-160 (07.11, variant a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Item 6-160 (07.11, variant a). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "ayamaru",
@@ -9652,6 +9919,22 @@
     "properties": {
       "NAME": "Foragers of Australia",
       "NOTE": "australia-5000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of Shark Bay"
+    }
+  },
+  {
+    "id": "m4-nw-australia",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-nw-australia carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "shark-bay-6000",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "NOTE": "australia-4000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7",
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of Shark Bay"
@@ -9707,9 +9990,10 @@
   },
   {
     "id": "m5-nara-inlet",
-    "why": "Map 5000, item 5000bc-144 (a) (owner 04.12.2026): Nara Inlet 1 and Border Island 1 (Barker 2004, ch. 11: coast occupied without a break through the Holocene; Border Island 1 shell Beta-56976 6440 +- 90, Wk-3326 6170 +- 50); outline as on 6000. Applied 04.12.2026 (stage 60).",
+    "why": "Map 5000, item 5000bc-144 (a) (owner 04.12.2026): Nara Inlet 1 and Border Island 1 (Barker 2004, ch. 11: coast occupied without a break through the Holocene; Border Island 1 shell Beta-56976 6440 +- 90, Wk-3326 6170 +- 50); outline as on 6000. Applied 04.12.2026 (stage 60). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-nara-inlet",
@@ -9783,6 +10067,22 @@
       "GROUP": "Sahul — Australia",
       "AREA": "Foragers of the Little Sandy Desert (Karnatukul)",
       "NOTE": "karnatukul-5000",
+      "SOURCES": "https://doi.org/10.1371/journal.pone.0202511"
+    }
+  },
+  {
+    "id": "m4-karnatukul",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-karnatukul carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m5-karnatukul",
+    "properties": {
+      "NAME": "Foragers of Australia",
+      "GROUP": "Sahul — Australia",
+      "AREA": "Foragers of the Little Sandy Desert (Karnatukul)",
+      "NOTE": "karnatukul-4000",
       "SOURCES": "https://doi.org/10.1371/journal.pone.0202511"
     }
   },
@@ -10417,9 +10717,10 @@
   },
   {
     "id": "m5-tutkaul",
-    "why": "Map 5000, item 5000bc-239 (a) (owner 12.12.2026): the zone stays by the authors; the card says there are no dates about 5000 BC. Applied 13.12.2026 (stage 70).",
+    "why": "Map 5000, item 5000bc-239 (a) (owner 12.12.2026): the zone stays by the authors; the card says there are no dates about 5000 BC. Applied 13.12.2026 (stage 70). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tutkaul",
@@ -10506,10 +10807,11 @@
   },
   {
     "id": "m6-lahuradewa",
-    "why": "Map 6000*, item 6-279 (a, 18.11): 35 km circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-279 (a, 18.11): 35 km circle. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-lahuradewa",
@@ -10521,10 +10823,11 @@
   },
   {
     "id": "m6-belan",
-    "why": "Map 6000*, item 6-279 (a, 18.11): hull + 35 km; the overlap with the Middle Ganga zone is divided by the midline between the nearest finds. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-279 (a, 18.11): hull + 35 km; the overlap with the Middle Ganga zone is divided by the midline between the nearest finds. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-belan",
@@ -11220,6 +11523,20 @@
     }
   },
   {
+    "id": "m4-jomon",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-jomon carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "jomon-5000",
+    "properties": {
+      "NAME": "Jōmon",
+      "NOTE": "jomon-4000",
+      "SOURCES": "Uchiyama J. et al. 2023. Disaster, survival and recovery: the resettlement of Tanegashima Island following the Kikai-Akahoya super-eruption, 7.3ka cal BP. Antiquity — https://doi.org/10.15184/aqy.2023.31 | https://en.wikipedia.org/wiki/J%C5%8Dmon_pottery"
+    }
+  },
+  {
     "id": "m6-osanri",
     "why": "Map 6000*, item 6-309 (a, 19.11): hull + 50 km. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
     "years": [
@@ -11250,9 +11567,10 @@
   },
   {
     "id": "m5-hokkaido",
-    "why": "Map 5000, item 5000bc-279 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Item 5000bc-292 (a): border along the Tsugaru Strait. Applied 17.12.2026 (stage 81).",
+    "why": "Map 5000, item 5000bc-279 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Item 5000bc-292 (a): border along the Tsugaru Strait. Applied 17.12.2026 (stage 81). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "hokkaido-5000",
@@ -11278,9 +11596,10 @@
   },
   {
     "id": "m5-gebe",
-    "why": "Map 5000, item 5000bc-167 (a) (owner 06.12.2026): Golo phase 3 (densest middens, 8000-3000 BP), Wetef Wk 4621 6560 +- 70 (Bellwood 2019: 7239-6901 - covers), Um Kapat Papo ANU 9318 6670 +- 60 (c. 80 before) (Bellwood 2019; Shipton et al. 2023); outline gebe as on 6000. Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-167 (a) (owner 06.12.2026): Golo phase 3 (densest middens, 8000-3000 BP), Wetef Wk 4621 6560 +- 70 (Bellwood 2019: 7239-6901 - covers), Um Kapat Papo ANU 9318 6670 +- 60 (c. 80 before) (Bellwood 2019; Shipton et al. 2023); outline gebe as on 6000. Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "gebe",
@@ -11306,9 +11625,10 @@
   },
   {
     "id": "m5-timor-east",
-    "why": "Map 5000, item 5000bc-173 (b) (owner 06.12.2026): one zone for eastern Timor (rule m6-laili removed): Hatu Saur phase 2; Lene Hara F35 OZG-894 (260 before) / F30 ANU-12044 (260 after); Matja Kuru 1 phase 2 from 7479; BCU Mane Wk-19305 6033 +- 88 7157-6669 on the date (Shipton et al. 2023; Langley, O'Connor 2016); convex hull of laili, laili-mk2 and a 30 km circle around the Baucau plateau; colour as Laleia (rule 6-1). Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-173 (b) (owner 06.12.2026): one zone for eastern Timor (rule m6-laili removed): Hatu Saur phase 2; Lene Hara F35 OZG-894 (260 before) / F30 ANU-12044 (260 after); Matja Kuru 1 phase 2 from 7479; BCU Mane Wk-19305 6033 +- 88 7157-6669 on the date (Shipton et al. 2023; Langley, O'Connor 2016); convex hull of laili, laili-mk2 and a 30 km circle around the Baucau plateau; colour as Laleia (rule 6-1). Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "timor-east",
@@ -11334,9 +11654,10 @@
   },
   {
     "id": "m5-rote",
-    "why": "Map 5000, item 5000bc-174 (a) (owner 06.12.2026): Lua Manggetek ANU-10913 7050 +- 80 (shell; 216 before, in the model 7748-6890 covers), Lua Meko ANU-10911 5590 +- 110 (290 after), start of Lua Meko phase 3 6858 (Mahirta 2003, by the model of Shipton et al. 2023); the whole island. Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-174 (a) (owner 06.12.2026): Lua Manggetek ANU-10913 7050 +- 80 (shell; 216 before, in the model 7748-6890 covers), Lua Meko ANU-10911 5590 +- 110 (290 after), start of Lua Meko phase 3 6858 (Mahirta 2003, by the model of Shipton et al. 2023); the whole island. Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "rote",
@@ -11362,9 +11683,10 @@
   },
   {
     "id": "m5-liang-bua",
-    "why": "Map 5000, item 5000bc-175 (a) (owner 06.12.2026): layer 8Ab by the model (8Aa/8Ab 7174, 8Ab/8B 5019); ANUA-19207 5620 +- 130 6728-6010 (220 after); D-AMS-005952 before (Sutikna et al. 2018, by the model of Shipton et al. 2023); 35 km circle around Liang Bua (-8.5307;120.4436). Applied 06.12.2026 (stage 61).",
+    "why": "Map 5000, item 5000bc-175 (a) (owner 06.12.2026): layer 8Ab by the model (8Aa/8Ab 7174, 8Ab/8B 5019); ANUA-19207 5620 +- 130 6728-6010 (220 after); D-AMS-005952 before (Sutikna et al. 2018, by the model of Shipton et al. 2023); 35 km circle around Liang Bua (-8.5307;120.4436). Applied 06.12.2026 (stage 61). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "liang-bua",
@@ -11431,9 +11753,10 @@
   },
   {
     "id": "m5-early-archaic-east",
-    "why": "Map 5000, item 5000bc-127 (a) (owner 01-02.12.2026): Middle Archaic of the East (Harris et al. 2014: Pennsylvania Middle Archaic 6000-4000 BC; Eva, Cherry, Sanders 1, Dust Cave, Poplar Forest, Mansfield Bridge, East Bank, Beaver Lodge, Dover Downs, Conly): outline of map 6000 (m6-early-archaic-east) + east Texas (Henderson 41HE, Big Sandy Creek 41UR77, +50 km, 6-37) + south Ontario (Milton-Thomazi burial GX-5193G 5910 +- 165 and the Halstead hearth Beta-76120 6030 +- 60, +50 km and hulls) minus Florida (5000bc-128); Middle Atlantic in the same zone; item 5000bc-129 (a): lower Mississippi in the zone (Conly); item 5000bc-132 (a): Midwest (Illinois, Missouri, Indiana, Ohio, Kentucky, West Virginia, south Michigan) in the zone, outline as on 6000. New name, colour as on 6000 (rule 6-1). Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-127 (a) (owner 01-02.12.2026): Middle Archaic of the East (Harris et al. 2014: Pennsylvania Middle Archaic 6000-4000 BC; Eva, Cherry, Sanders 1, Dust Cave, Poplar Forest, Mansfield Bridge, East Bank, Beaver Lodge, Dover Downs, Conly): outline of map 6000 (m6-early-archaic-east) + east Texas (Henderson 41HE, Big Sandy Creek 41UR77, +50 km, 6-37) + south Ontario (Milton-Thomazi burial GX-5193G 5910 +- 165 and the Halstead hearth Beta-76120 6030 +- 60, +50 km and hulls) minus Florida (5000bc-128); Middle Atlantic in the same zone; item 5000bc-129 (a): lower Mississippi in the zone (Conly); item 5000bc-132 (a): Midwest (Illinois, Missouri, Indiana, Ohio, Kentucky, West Virginia, south Michigan) in the zone, outline as on 6000. New name, colour as on 6000 (rule 6-1). Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "early-archaic-east-5000",
@@ -11640,9 +11963,10 @@
   },
   {
     "id": "m5-anangula",
-    "why": "Map 5000, item 5000bc-77 (owner 25-26.11, applied 27.11.2026): late Anangula (Davis, Knecht 2010: 7000-4000 cal BP), same outline, card for 5000.",
+    "why": "Map 5000, item 5000bc-77 (owner 25-26.11, applied 27.11.2026): late Anangula (Davis, Knecht 2010: 7000-4000 cal BP), same outline, card for 5000. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-anangula",
@@ -11668,9 +11992,10 @@
   },
   {
     "id": "m5-kodiak",
-    "why": "Map 5000, item 5000bc-78 (a) (owner 25-26.11, applied 27.11.2026): Kodiak + a circle at Amalik Bay; Rice Ridge dates on the map date (Kopperl 2012); card for 5000.",
+    "why": "Map 5000, item 5000bc-78 (a) (owner 25-26.11, applied 27.11.2026): Kodiak + a circle at Amalik Bay; Rice Ridge dates on the map date (Kopperl 2012); card for 5000. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "kodiak-5000",
@@ -11712,9 +12037,10 @@
   },
   {
     "id": "m5-nesikep",
-    "why": "Map 5000, item 5000bc-86 (a) (owner 25-26.11, applied 27.11.2026): Nesikep tradition 7000-4400 BP (Copp 2006); Monte Creek SFU-38 5920 +- 130. Item 5000bc-95 (b) (owner 28.11.2026): closed the gap with Old Cordilleran (northern half of the same band).",
+    "why": "Map 5000, item 5000bc-86 (a) (owner 25-26.11, applied 27.11.2026): Nesikep tradition 7000-4400 BP (Copp 2006); Monte Creek SFU-38 5920 +- 130. Item 5000bc-95 (b) (owner 28.11.2026): closed the gap with Old Cordilleran (northern half of the same band). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "nesikep-5000",
@@ -11727,9 +12053,10 @@
   },
   {
     "id": "m5-great-basin",
-    "why": "Map 5000, item 5000bc-97 (a) (owner 28.11.2026): Early Archaic of the Great Basin (Hockett, Spidell 2022; Goebel et al. 2021), ~8300-4800 cal BP (~6350-2850 BC); item 5000bc-98 (b): + Washington County, SW Utah rectangle (Talbot, Richins 2002 and others, dates ~6080-6070 BP). Item 5000bc-137 (a) (owner 02.12.2026): overlap with Trans-Sierra split in the middle. Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-97 (a) (owner 28.11.2026): Early Archaic of the Great Basin (Hockett, Spidell 2022; Goebel et al. 2021), ~8300-4800 cal BP (~6350-2850 BC); item 5000bc-98 (b): + Washington County, SW Utah rectangle (Talbot, Richins 2002 and others, dates ~6080-6070 BP). Item 5000bc-137 (a) (owner 02.12.2026): overlap with Trans-Sierra split in the middle. Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "great-basin-5000",
@@ -11743,9 +12070,10 @@
   },
   {
     "id": "m5-mojave",
-    "why": "Map 5000, item 5000bc-99 (a) (owner 28.11.2026): Pinto complex continues to ~3000 BC (Sutton et al. 2007, table 15.3-15.4); same outline as map 6000. Item 5000bc-137 (a) (owner 02.12.2026): own outline file mojave-5000; overlap with Graven Knoll I split in the middle. Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-99 (a) (owner 28.11.2026): Pinto complex continues to ~3000 BC (Sutton et al. 2007, table 15.3-15.4); same outline as map 6000. Item 5000bc-137 (a) (owner 02.12.2026): own outline file mojave-5000; overlap with Graven Knoll I split in the middle. Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "mojave-5000",
@@ -11759,9 +12087,10 @@
   },
   {
     "id": "m5-greven-knoll",
-    "why": "Map 5000, item 5000bc-101 (a) (owner 28.11.2026): Graven Knoll I pattern of the Encinitas tradition, interior valleys north of San Diego County (Sutton, Gardner 2008): hull of Graven Knoll/Simpson, San Sevaine, Lakeview, Diamond Valley, Elsinore Lake + 15 km, clipped north of 33.45N; takes the inland part of La Jolla north of 33.45N. Item 5000bc-137 (a) (owner 02.12.2026): own outline file greven-knoll-1-5000; overlap with Mojave split in the middle. Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-101 (a) (owner 28.11.2026): Graven Knoll I pattern of the Encinitas tradition, interior valleys north of San Diego County (Sutton, Gardner 2008): hull of Graven Knoll/Simpson, San Sevaine, Lakeview, Diamond Valley, Elsinore Lake + 15 km, clipped north of 33.45N; takes the inland part of La Jolla north of 33.45N. Item 5000bc-137 (a) (owner 02.12.2026): own outline file greven-knoll-1-5000; overlap with Mojave split in the middle. Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "greven-knoll-1-5000",
@@ -11789,9 +12118,10 @@
   },
   {
     "id": "m5-oshara",
-    "why": "Map 5000, item 5000bc-102 (a) (owner 28.11.2026): the map date falls in the Bajada phase (~5650-3950 BC), not Jay (MacNeish 1993, p. 326: GX-0375 6060+-180 on the date); item 5000bc-103 (a): + rectangle 35.5..36.2 x -107.4..-106.8 (Arroyo Cuervo, upper Rio Puerco - the type area of the tradition, 20-35 km beyond the old edge).",
+    "why": "Map 5000, item 5000bc-102 (a) (owner 28.11.2026): the map date falls in the Bajada phase (~5650-3950 BC), not Jay (MacNeish 1993, p. 326: GX-0375 6060+-180 on the date); item 5000bc-103 (a): + rectangle 35.5..36.2 x -107.4..-106.8 (Arroyo Cuervo, upper Rio Puerco - the type area of the tradition, 20-35 km beyond the old edge). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "oshara-5000",
@@ -11804,9 +12134,10 @@
   },
   {
     "id": "m5-s-arizona",
-    "why": "Map 5000, item 5000bc-105 (b) (owner 28.11.2026): Phoenix shell only (AZ T:11:94 Blue Point terrace pithouses ~5210-4720 cal BC; Tempe AZ U:9:309) - Tucson dropped after the model answer rejected its only date (Beta-14541, \"rejected\" in Waters et al.).",
+    "why": "Map 5000, item 5000bc-105 (b) (owner 28.11.2026): Phoenix shell only (AZ T:11:94 Blue Point terrace pithouses ~5210-4720 cal BC; Tempe AZ U:9:309) - Tucson dropped after the model answer rejected its only date (Beta-14541, \"rejected\" in Waters et al.). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "s-arizona-early-archaic-5000",
@@ -11832,9 +12163,10 @@
   },
   {
     "id": "m5-chihuahua",
-    "why": "Map 5000, item 5000bc-106 (a) (owner 28.11.2026): Gardner Spring - Keystone phases (MacNeish 1993: ~6000+-500 - 2600+-200 BC; dense base around El Paso, Eddy and Dona Ana counties); item 5000bc-111 (a) (owner 29.11.2026) and its circle 2 (owner 29.11.2026): extended east to the Texas border (Lee County finds ICA-16C/10112 etc., Railey, Whitehead 2018; Cedar Lake LA 138517/101481).",
+    "why": "Map 5000, item 5000bc-106 (a) (owner 28.11.2026): Gardner Spring - Keystone phases (MacNeish 1993: ~6000+-500 - 2600+-200 BC; dense base around El Paso, Eddy and Dona Ana counties); item 5000bc-111 (a) (owner 29.11.2026) and its circle 2 (owner 29.11.2026): extended east to the Texas border (Lee County finds ICA-16C/10112 etc., Railey, Whitehead 2018; Cedar Lake LA 138517/101481). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "chihuahua-archaic",
@@ -11931,6 +12263,20 @@
     }
   },
   {
+    "id": "m4-nw-coast",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-nw-coast carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m6-nw-coast",
+    "properties": {
+      "NAME": "Early Northwest Coast foragers (Haida Gwaii, Southeast Alaska)",
+      "NOTE": "nw-coast-4000",
+      "SOURCES": "https://qmackie.com/tag/annotation/ | https://en.wikipedia.org/wiki/Namu,_British_Columbia | https://ojs.library.ubc.ca/index.php/bcstudies/article/view/186158 | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m6-acasta-lake",
     "why": "Map 6000, item 6-412 (a) (owner 25-26.11, applied 27.11.2026): Acasta Lake (LiPk-1), GaK-3277 6850 +- 150 and I-3957 6970 +- 360 from hearths (CARD).",
     "years": [
@@ -11992,11 +12338,28 @@
     }
   },
   {
+    "id": "m4-millingstone",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m6-millingstone carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m6-millingstone",
+    "properties": {
+      "NAME": "Millingstone Horizon",
+      "GROUP": "Millingstone Horizon",
+      "AREA": "Central and southern California coast (Topanga)",
+      "NOTE": "millingstone-4000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m6-channel-islands",
-    "why": "Map 6000*, North America package, item 6-6 (29.10): Santarosae, Busted Balls in the card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-6 (29.10): Santarosae, Busted Balls in the card. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "channel-islands",
@@ -12022,6 +12385,22 @@
       "GROUP": "Paleocoastal people",
       "AREA": "Southern Channel Islands (Eel Point)",
       "NOTE": "southern-channel-islands-6000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m4-southern-channel-islands",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m6-southern-channel-islands carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m6-southern-channel-islands",
+    "properties": {
+      "NAME": "Paleocoastal people",
+      "GROUP": "Paleocoastal people",
+      "AREA": "Southern Channel Islands (Eel Point)",
+      "NOTE": "southern-channel-islands-4000",
       "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
@@ -12058,11 +12437,28 @@
     }
   },
   {
+    "id": "m4-cape-region",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-cape-region carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "cape-region",
+    "properties": {
+      "NAME": "Paleocoastal people",
+      "GROUP": "Paleocoastal people",
+      "AREA": "Cape region (Covacha Babisuri)",
+      "NOTE": "cape-region-4000",
+      "SOURCES": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/antiquity-of-pearling-in-the-americas-pearl-modification-beginning-at-least-8500-years-ago-in-baja-california-sur-mexico/46FA49E3D37B40940EF7D790334676B1 | https://en.wikipedia.org/wiki/Harumi_Fujita_(archaeologist) | https://sandiegoarchaeology.org/baja-and-california/archaeological-radiocarbon-dates/"
+    }
+  },
+  {
     "id": "m6-clear-lake",
-    "why": "Map 6000*, North America package, item 6-8 (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-8 (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "clear-lake",
@@ -12076,10 +12472,11 @@
   },
   {
     "id": "m6-north-coast-ranges",
-    "why": "Map 6000*, North America package, item 6-30 (a) (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-30 (a) (29.10). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-north-coast-ranges",
@@ -12131,6 +12528,20 @@
     "properties": {
       "NAME": "Mountain Tradition (Southern Rocky Mountains)",
       "NOTE": "mountain-tradition-6000",
+      "SOURCES": "https://archaeologycolorado.org/sites/default/files/Black%201991%20Archaic%20Continuity%20the%20Mountian%20Tradition.pdf | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m4-mountain-tradition",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-mountain-tradition carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "mountain-tradition-5000",
+    "properties": {
+      "NAME": "Mountain Tradition (Southern Rocky Mountains)",
+      "NOTE": "mountain-tradition-4000",
       "SOURCES": "https://archaeologycolorado.org/sites/default/files/Black%201991%20Archaic%20Continuity%20the%20Mountian%20Tradition.pdf | https://www.nature.com/articles/s41597-022-01118-7"
     }
   },
@@ -12209,6 +12620,21 @@
     }
   },
   {
+    "id": "m4-belle-isle",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-belle-isle carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "m6-belle-isle",
+    "properties": {
+      "NAME": "Maritime Archaic",
+      "AREA": "Early Maritime Archaic (Strait of Belle Isle)",
+      "NOTE": "belle-isle-4000",
+      "SOURCES": "https://en.wikipedia.org/wiki/L%27Anse_Amour | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m6-naksak",
     "why": "Map 6000, item 6-424 (a) (owner 30.11.2026): early Maritime Archaic of central and northern Labrador from Groswater Bay to South Aulatsivik (Nain), without Okak: Ballybrack-10 mound 2 7065 +- 70 BP, Aillik 6870 +- 180 BP (Hood 2008); 30 km buffer round the polyline of 5000bc-124 without its last point. Applied 02.12.2026 (stage 59).",
     "years": [
@@ -12225,9 +12651,10 @@
   },
   {
     "id": "m5-naksak",
-    "why": "Map 5000, item 5000bc-124 (a) (owner 30.11.2026): Naksak and Sandy Cove complexes, central and northern Labrador (Hood 2008: Nukasusutok-5 6040-6100 BP, Karl Oom Island-3, Koliktalik-1, Black Island Cove-1; Okak by the area of the complex, +-20 km); 30 km buffer round the coast polyline Groswater Bay - Okak Bay. Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-124 (a) (owner 30.11.2026): Naksak and Sandy Cove complexes, central and northern Labrador (Hood 2008: Nukasusutok-5 6040-6100 BP, Karl Oom Island-3, Koliktalik-1, Black Island Cove-1; Okak by the area of the complex, +-20 km); 30 km buffer round the coast polyline Groswater Bay - Okak Bay. Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "naksak-5000",
@@ -12255,9 +12682,10 @@
   },
   {
     "id": "m5-coahuila",
-    "why": "Map 5000, item 5000bc-113 (a) (owner 29.11.2026): Coahuila complex of the Cuatro Cienegas basin, ~8000-5000 cal BP (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); same new outline as map 6000. 5000bc-122 (a) (owner 29.11.2026, applied): restored to the \"Archaic of Texas and northeastern Mexico\" group (name was wrongly put in NAME instead of AREA when this item was first applied); own name moved to AREA, as on map 6000.",
+    "why": "Map 5000, item 5000bc-113 (a) (owner 29.11.2026): Coahuila complex of the Cuatro Cienegas basin, ~8000-5000 cal BP (Felstead et al. 2014, Holocene-aged human footprints from the Cuatrocienegas Basin, NE Mexico (Journal of Archaeological Science)); same new outline as map 6000. 5000bc-122 (a) (owner 29.11.2026, applied): restored to the \"Archaic of Texas and northeastern Mexico\" group (name was wrongly put in NAME instead of AREA when this item was first applied); own name moved to AREA, as on map 6000. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "coahuila-cuatro-cienegas",
@@ -12285,9 +12713,10 @@
   },
   {
     "id": "m5-chantuto-a",
-    "why": "Map 5000, item 5000bc-115 (a, circle 2) (owner 29.11.2026): Chantuto A phase, known from one shell mound - Cerro de las Conchas, ~5500-3550 BC (Voorhies, Kennett, Jones, Wake 2002, A Middle Archaic Archaeological Site on the West Coast of Mexico (Latin American Antiquity 13), table 1: 20 dates, earliest on charcoal, B-23168/B-45300/B-120563 on the date); position corrected to 15.10N -92.60W by fig. 1 (~27 km from the first estimate).",
+    "why": "Map 5000, item 5000bc-115 (a, circle 2) (owner 29.11.2026): Chantuto A phase, known from one shell mound - Cerro de las Conchas, ~5500-3550 BC (Voorhies, Kennett, Jones, Wake 2002, A Middle Archaic Archaeological Site on the West Coast of Mexico (Latin American Antiquity 13), table 1: 20 dates, earliest on charcoal, B-23168/B-45300/B-120563 on the date); position corrected to 15.10N -92.60W by fig. 1 (~27 km from the first estimate). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "chantuto-a",
@@ -12299,9 +12728,10 @@
   },
   {
     "id": "m5-panama",
-    "why": "Map 5000, item 5000bc-117 (a) (owner 29.11.2026): map date falls in the late preceramic period by Cooke and Raneres periodization (Dickau et al. 2007, table 1: Cueva de los Ladrones CL-82b 6860+-90); same outline as map 6000 (m8-panama).",
+    "why": "Map 5000, item 5000bc-117 (a) (owner 29.11.2026): map date falls in the late preceramic period by Cooke and Raneres periodization (Dickau et al. 2007, table 1: Cueva de los Ladrones CL-82b 6860+-90); same outline as map 6000 (m8-panama). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "panama-paleoindian",
@@ -12313,9 +12743,10 @@
   },
   {
     "id": "m5-talamanca",
-    "why": "Map 5000, item 5000bc-118 (a) (owner 29.11.2026): Talamanca phase of Chiriqui, ~8000-5200 cal BP (Dickau et al. 2007 after Ranere); Casita de Piedra, Trapiche, Hornito (Dickau et al. 2013).",
+    "why": "Map 5000, item 5000bc-118 (a) (owner 29.11.2026): Talamanca phase of Chiriqui, ~8000-5200 cal BP (Dickau et al. 2007 after Ranere); Casita de Piedra, Trapiche, Hornito (Dickau et al. 2013). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "talamanca-chiriqui",
@@ -12341,9 +12772,10 @@
   },
   {
     "id": "m5-wyoming-basin",
-    "why": "Map 5000, item 5000bc-109 (a) (owner 29.11.2026): Early Archaic of the Wyoming Basin, Opal phase (Argonne 2007: ~6500-4300 BP = Opal, on the date); its own adaptation to the basins, not an edge of the Plains culture (Johnson, Pastor 2003; Metcalf 1987); cut out of the Plains Archaic zone.",
+    "why": "Map 5000, item 5000bc-109 (a) (owner 29.11.2026): Early Archaic of the Wyoming Basin, Opal phase (Argonne 2007: ~6500-4300 BP = Opal, on the date); its own adaptation to the basins, not an edge of the Plains culture (Johnson, Pastor 2003; Metcalf 1987); cut out of the Plains Archaic zone. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "wyoming-basin-opal",
@@ -12429,9 +12861,10 @@
   },
   {
     "id": "m5-oaxaca",
-    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-oaxaca) by the zone registry — same outline, name and colour; own card oaxaca-5000 (the 6000* card speaks of 6000 BC).",
+    "why": "Map 5000, item 5000bc-7 (21.11.2026): carried over from map 6000* (m6-oaxaca) by the zone registry — same outline, name and colour; own card oaxaca-5000 (the 6000* card speaks of 6000 BC). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m8-guila-naquitz",
@@ -12444,10 +12877,11 @@
   },
   {
     "id": "m6-basin-mexico",
-    "why": "Map 6000*, North America package, item 6-19 (29.10): by the ±250 window, with a note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, North America package, item 6-19 (29.10): by the ±250 window, with a note. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-basin-mexico",
@@ -12503,9 +12937,10 @@
   },
   {
     "id": "m5-peace-river",
-    "why": "Map 5000, item 5000bc-80 (b) (owner 25-26.11, applied 27.11.2026): carried by the fork (Saskatoon Mountain AECV-1222C 6890 and AECV-1532C 5800; Charlie Lake component 5, Driver et al. 1996); outline as on 6000.",
+    "why": "Map 5000, item 5000bc-80 (b) (owner 25-26.11, applied 27.11.2026): carried by the fork (Saskatoon Mountain AECV-1222C 6890 and AECV-1532C 5800; Charlie Lake component 5, Driver et al. 1996); outline as on 6000. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-peace-river",
@@ -12517,9 +12952,10 @@
   },
   {
     "id": "m5-shield-archaic",
-    "why": "Map 5000, item 5000bc-81 (owner 25-26.11, applied 27.11.2026): Duc / Warden's Grove (KjNb-7), S-1258 6120 +- 110 (CARD, after Gordon 1996).",
+    "why": "Map 5000, item 5000bc-81 (owner 25-26.11, applied 27.11.2026): Duc / Warden's Grove (KjNb-7), S-1258 6120 +- 110 (CARD, after Gordon 1996). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "shield-archaic-5000",
@@ -12531,9 +12967,10 @@
   },
   {
     "id": "m5-old-copper",
-    "why": "Map 5000, item 5000bc-133 (a) (owner 02.12.2026): Old Copper Complex (Pompeani et al. 2021: organic material in copper artifacts 8500-3580 cal BP, lead in lake sediments of Keweenaw and Isle Royale 9500-5000 cal BP, heyday 7000-5000 cal BP; South Fowl Lake 5940 +- 90 BP, Oconto AA-19678 6020 +- 60 BP): 50 km circles round South Fowl Lake, Isle Royale, Keweenaw, Lac Vieux Desert, Vilas, Florence and Oconto + convex hull. Applied 02.12.2026 (stage 59).",
+    "why": "Map 5000, item 5000bc-133 (a) (owner 02.12.2026): Old Copper Complex (Pompeani et al. 2021: organic material in copper artifacts 8500-3580 cal BP, lead in lake sediments of Keweenaw and Isle Royale 9500-5000 cal BP, heyday 7000-5000 cal BP; South Fowl Lake 5940 +- 90 BP, Oconto AA-19678 6020 +- 60 BP): 50 km circles round South Fowl Lake, Isle Royale, Keweenaw, Lac Vieux Desert, Vilas, Florence and Oconto + convex hull. Applied 02.12.2026 (stage 59). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "old-copper-5000",
@@ -12559,9 +12996,10 @@
   },
   {
     "id": "m5-beaver-river",
-    "why": "Map 5000, item 5000bc-82 (b) (owner 25-26.11, applied 27.11.2026): dated by typology only, said so in the card (Reeves, Blakey, Lobb 2017).",
+    "why": "Map 5000, item 5000bc-82 (b) (owner 25-26.11, applied 27.11.2026): dated by typology only, said so in the card (Reeves, Blakey, Lobb 2017). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "beaver-river-5000",
@@ -12630,9 +13068,10 @@
   },
   {
     "id": "m5-middle-cauca",
-    "why": "Map 5000, item 5000bc-26 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-middle-cauca; fork 3-86, 6-41) and extended west to La Querida (Agudelo et al. 1999).",
+    "why": "Map 5000, item 5000bc-26 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-middle-cauca; fork 3-86, 6-41) and extended west to La Querida (Agudelo et al. 1999). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "middle-cauca-5000",
@@ -12686,10 +13125,11 @@
   },
   {
     "id": "m6-banwari-trace",
-    "why": "Map 6000*, South America package, item 6-42 (d) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-42 (d) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "banwari-trace",
@@ -12701,10 +13141,11 @@
   },
   {
     "id": "m6-alaka",
-    "why": "Map 6000*, South America package, item 6-43 (a) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-43 (a) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "alaka",
@@ -12716,9 +13157,10 @@
   },
   {
     "id": "m5-plateau-des-mines",
-    "why": "Map 5000, item 5000bc-21 (owner 22.11, applied 23.11.2026): Archaic of French Guiana — Plateau des Mines (Crique Ananas), four charcoal dates 7254–6854 cal BP (p3k14c; Brancier 2016).",
+    "why": "Map 5000, item 5000bc-21 (owner 22.11, applied 23.11.2026): Archaic of French Guiana — Plateau des Mines (Crique Ananas), four charcoal dates 7254–6854 cal BP (p3k14c; Brancier 2016). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "plateau-des-mines",
@@ -12730,10 +13172,11 @@
   },
   {
     "id": "m6-zana-nanchoc",
-    "why": "Map 6000*, South America package, item 6-45 (a) (owner 01–02.11; applied 02.11). Item 6-62 (applied 02.11): one outline and one card with the Chicama coast (rule m6-chicama removed). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-45 (a) (owner 01–02.11; applied 02.11). Item 6-62 (applied 02.11): one outline and one card with the Chicama coast (rule m6-chicama removed). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "north-coast-peru-6000",
@@ -12745,11 +13188,12 @@
   },
   {
     "id": "m8-amotape-siches",
-    "why": "Map 8000 and 6000*, South America package, item 3-216, 6-45 (c) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry.",
+    "why": "Map 8000 and 6000*, South America package, item 3-216, 6-45 (c) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-8 (a) (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -8000,
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "amotape-siches",
@@ -12806,9 +13250,10 @@
   },
   {
     "id": "m5-ayacucho",
-    "why": "Map 5000, item 5000bc-37 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-ayacucho) — same outline, name and colour; own card ayacucho-5000 (Salcedo 2020).",
+    "why": "Map 5000, item 5000bc-37 (23.11, nothing to decide; applied 23.11.2026): carried from 6000* (m6-ayacucho) — same outline, name and colour; own card ayacucho-5000 (Salcedo 2020). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "ayacucho",
@@ -12835,9 +13280,10 @@
   },
   {
     "id": "m5-taltal",
-    "why": "Map 5000, item 5000bc-19 (owner 22.11, applied 23.11.2026): Archaic III of Taltal, coast from Los Bronces to Zapatero (Salazar et al. 2015) — wider than the 6000* circle (m6-morro-colorado, Archaic II).",
+    "why": "Map 5000, item 5000bc-19 (owner 22.11, applied 23.11.2026): Archaic III of Taltal, coast from Los Bronces to Zapatero (Salazar et al. 2015) — wider than the 6000* circle (m6-morro-colorado, Archaic II). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "taltal-5000",
@@ -12849,9 +13295,10 @@
   },
   {
     "id": "m5-copaca",
-    "why": "Map 5000, item 5000bc-42 (a) (owner 23.11, applied 23.11.2026): Copaca 1 shell midden, Tocopilla coast (Castro et al. 2016, Chungara 48(4)) — by the ±1000-year fork; own colour.",
+    "why": "Map 5000, item 5000bc-42 (a) (owner 23.11, applied 23.11.2026): Copaca 1 shell midden, Tocopilla coast (Castro et al. 2016, Chungara 48(4)) — by the ±1000-year fork; own colour. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "copaca",
@@ -12916,6 +13363,20 @@
     }
   },
   {
+    "id": "m4-argentine-puna",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-argentine-puna carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "argentine-puna-5000",
+    "properties": {
+      "NAME": "Middle Archaic hunters of the Argentine Puna",
+      "NOTE": "argentine-puna-4000",
+      "SOURCES": "https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m8-antofagasta",
     "why": "Map 8000, South America package, item 3-220 (owner 01–02.11; applied 02.11).",
     "years": [
@@ -12976,9 +13437,10 @@
   },
   {
     "id": "m5-south-mendoza",
-    "why": "Map 5000, item 5000bc-48 (a) (owner 23.11, applied 24.11.2026): Arroyo El Desecho 4 by the fork — AA73225 6283 ± 42 (52 years before) and AA73223 5695 ± 40 (393 years after) (Gil et al. 2008 in p3k14c); the \"hiatus\" dispute of Neme, Gil 2009 in the card; plains of 6000* not carried.",
+    "why": "Map 5000, item 5000bc-48 (a) (owner 23.11, applied 24.11.2026): Arroyo El Desecho 4 by the fork — AA73225 6283 ± 42 (52 years before) and AA73223 5695 ± 40 (393 years after) (Gil et al. 2008 in p3k14c); the \"hiatus\" dispute of Neme, Gil 2009 in the card; plains of 6000* not carried. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "south-mendoza-5000",
@@ -13007,10 +13469,11 @@
   },
   {
     "id": "m6-north-patagonia",
-    "why": "Map 6000*, South America package, item 6-53 (a) (owner 01–02.11; applied 02.11). Item 6-75 (applied 02.11): extended west to Loconaco 2. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-53 (a) (owner 01–02.11; applied 02.11). Item 6-75 (applied 02.11): extended west to Loconaco 2. Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "north-patagonia-6000",
@@ -13023,10 +13486,11 @@
   },
   {
     "id": "m6-fell",
-    "why": "Map 6000*, South America package, item 6-54 (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-54 (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "fell-6000",
@@ -13053,9 +13517,10 @@
   },
   {
     "id": "m5-canoe",
-    "why": "Map 5000, item 5000bc-54 (a) (owner 24.11, applied 24.11.2026): the zone of 6000* (m6-canoe, carried by the registry, 5000bc-7) extended to the Englefield tradition — Otway Sound, southern Riesco, SE Brunswick (San Román et al. 2016) — and to Seno Grandi on Navarino (p3k14c); own outline and card.",
+    "why": "Map 5000, item 5000bc-54 (a) (owner 24.11, applied 24.11.2026): the zone of 6000* (m6-canoe, carried by the registry, 5000bc-7) extended to the Englefield tradition — Otway Sound, southern Riesco, SE Brunswick (San Román et al. 2016) — and to Seno Grandi on Navarino (p3k14c); own outline and card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "canoe-5000",
@@ -13104,6 +13569,20 @@
     "properties": {
       "NAME": "Cuareimense foragers of the middle Uruguay River (W-52, Mandiyú)",
       "NOTE": "cuareimense-5000",
+      "SOURCES": "https://portal.amelica.org/ameli/journal/128/128817013/html/"
+    }
+  },
+  {
+    "id": "m4-cuareimense",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-cuareimense carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "cuareimense",
+    "properties": {
+      "NAME": "Cuareimense foragers of the middle Uruguay River (W-52, Mandiyú)",
+      "NOTE": "cuareimense-4000",
       "SOURCES": "https://portal.amelica.org/ameli/journal/128/128817013/html/"
     }
   },
@@ -13166,10 +13645,11 @@
   },
   {
     "id": "m6-upper-madeira",
-    "why": "Map 6000*, South America package, item 6-57 (c) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, South America package, item 6-57 (c) (owner 01–02.11; applied 02.11). Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "upper-madeira",
@@ -13223,9 +13703,10 @@
   },
   {
     "id": "m5-serranopolis",
-    "why": "Map 5000, item 5000bc-67 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline by the fork — GO-JA-01 SI-3691 6690 ± 90 (≈ 390 years before) and GO-JA-03 SI-3109 5720 ± 50 (≈ 320 after) (Oliveira, Viana 2000, table 2); the gap of Araujo et al. 2005 in the card.",
+    "why": "Map 5000, item 5000bc-67 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline by the fork — GO-JA-01 SI-3691 6690 ± 90 (≈ 390 years before) and GO-JA-03 SI-3109 5720 ± 50 (≈ 320 after) (Oliveira, Viana 2000, table 2); the gap of Araujo et al. 2005 in the card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "serranopolis",
@@ -13251,9 +13732,10 @@
   },
   {
     "id": "m5-central-minas",
-    "why": "Map 5000, item 5000bc-66 (b) (owner 24.11, applied 25.11.2026): Lagoa Santa — Chã do Caboclo (MC-1038 6225 ± 125 … MC-1028 5935 ± 135, unbroken; p3k14c), the north edge by the finds (Chã do Caboclo + 50 km, Lapa Pequena left out), and a circle at Lapa do Boquete, Peruaçu (CDTN-1022 6040 ± 120, Prous, Schlobach 1997); the \"Archaic gap\" dispute in the card.",
+    "why": "Map 5000, item 5000bc-66 (b) (owner 24.11, applied 25.11.2026): Lagoa Santa — Chã do Caboclo (MC-1038 6225 ± 125 … MC-1028 5935 ± 135, unbroken; p3k14c), the north edge by the finds (Chã do Caboclo + 50 km, Lapa Pequena left out), and a circle at Lapa do Boquete, Peruaçu (CDTN-1022 6040 ± 120, Prous, Schlobach 1997); the \"Archaic gap\" dispute in the card. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "central-minas-5000",
@@ -13335,6 +13817,20 @@
     }
   },
   {
+    "id": "m4-central-coast-peru",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m6-central-coast-peru carried from map 5000, own card.",
+    "years": [
+      -4000
+    ],
+    "action": "add",
+    "shape": "central-coast-peru-6000",
+    "properties": {
+      "NAME": "Preceramic foragers of the central coast of Peru (Paloma, Chilca)",
+      "NOTE": "central-coast-peru-4000",
+      "SOURCES": "https://en.wikipedia.org/wiki/Paloma_(archaeological_site) | https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
     "id": "m5-mongoncillo",
     "why": "Map 5000, item 5000bc-39 (a) (owner 23.11, applied 23.11.2026): Mongoncillo complex, Casma and Huarmey coast — PV35-106 GX-5081, El Calvario and Cerro Negro Gif-6772, 6773 on the date (Bonavia et al. 2001; Salcedo 2020).",
     "years": [
@@ -13393,9 +13889,10 @@
   },
   {
     "id": "m5-carajas",
-    "why": "Map 5000, item 5000bc-61 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline by the fork — N4WS-012 Beta-230212 6520 ± 70 (≈ 310 years before) and S11D-001 Beta-205575 5750 ± 40 (≈ 315 after) (Scientia 2018, tables 1-2; p3k14c); Gruta do Gavião an exception to the \"Archaic gap\" (Araujo et al. 2005).",
+    "why": "Map 5000, item 5000bc-61 (a) (owner 24.11, applied 25.11.2026): carried with the 6000 outline by the fork — N4WS-012 Beta-230212 6520 ± 70 (≈ 310 years before) and S11D-001 Beta-205575 5750 ± 40 (≈ 315 after) (Scientia 2018, tables 1-2; p3k14c); Gruta do Gavião an exception to the \"Archaic gap\" (Araujo et al. 2005). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "carajas",
@@ -13505,10 +14002,11 @@
   },
   {
     "id": "m6-los-morrillos",
-    "why": "Map 6000*, item 6-72 (a) (queue-map6000.md; owner 02.11, applied 02.11). Item 6-88 (a) (owner 02.11, applied 04.11): an area of the group \"Los Morrillos tradition\". Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry.",
+    "why": "Map 6000*, item 6-72 (a) (queue-map6000.md; owner 02.11, applied 02.11). Item 6-88 (a) (owner 02.11, applied 04.11): an area of the group \"Los Morrillos tradition\". Map 5000, item 5000bc-7 (21.11.2026): carried over by the zone registry. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
       -6000,
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "los-morrillos",
@@ -13704,9 +14202,10 @@
   },
   {
     "id": "m5-porce",
-    "why": "Map 5000, item 5000bc-33 (23.11, nothing to decide; applied 23.11.2026): middle Porce — continuous preceramic occupation c. 7000–5500 BP, fork 768 / 323 years (Castillo, Aceituno 2000).",
+    "why": "Map 5000, item 5000bc-33 (23.11, nothing to decide; applied 23.11.2026): middle Porce — continuous preceramic occupation c. 7000–5500 BP, fork 768 / 323 years (Castillo, Aceituno 2000). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "porce-middle",
@@ -14542,9 +15041,10 @@
   },
   {
     "id": "m5-xiawanggang",
-    "why": "Map 5000, item 5000bc-256 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "why": "Map 5000, item 5000bc-256 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "xiawanggang-5000",
@@ -14600,9 +15100,10 @@
   },
   {
     "id": "m5-hemudu",
-    "why": "Map 5000, item 5000bc-263 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "why": "Map 5000, item 5000bc-263 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "hemudu-5000",
@@ -14614,9 +15115,10 @@
   },
   {
     "id": "m5-majiabang",
-    "why": "Map 5000, item 5000bc-264 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "why": "Map 5000, item 5000bc-264 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "majiabang-5000",
@@ -14670,9 +15172,10 @@
   },
   {
     "id": "m5-fuguodun",
-    "why": "Map 5000, item 5000bc-270 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78).",
+    "why": "Map 5000, item 5000bc-270 (a) (owner 14-15.12.2026). Applied 16.12.2026 (stage 78). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "fuguodun-5000",
@@ -14757,9 +15260,10 @@
   },
   {
     "id": "m5-ryukyu",
-    "why": "Map 5000, item 5000bc-283 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "why": "Map 5000, item 5000bc-283 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "central-ryukyu",
@@ -14771,9 +15275,10 @@
   },
   {
     "id": "m5-dabut",
-    "why": "Map 5000, item 5000bc-285 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80).",
+    "why": "Map 5000, item 5000bc-285 (a) (owner 16-17.12.2026). Applied 17.12.2026 (stage 80). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-dabut",
@@ -14933,9 +15438,10 @@
   },
   {
     "id": "m5-middle-don",
-    "why": "Map 5000, item 5000bc-306 (a). Applied 22.12.2026 (stage 88).",
+    "why": "Map 5000, item 5000bc-306 (a). Applied 22.12.2026 (stage 88). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "middle-don-5000",
@@ -15143,9 +15649,10 @@
   },
   {
     "id": "m5-ws-konda",
-    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89). Item 5000bc-349 (a): one outline with the Satyga type. Applied 24.12.2026 (stage 93).",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89). Item 5000bc-349 (a): one outline with the Satyga type. Applied 24.12.2026 (stage 93). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "konda-satyga-5000",
@@ -15159,9 +15666,10 @@
   },
   {
     "id": "m5-ws-sosva",
-    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sosva-5000",
@@ -15175,9 +15683,10 @@
   },
   {
     "id": "m5-ws-surgut",
-    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89).",
+    "why": "Map 5000, item 5000bc-322 (a). Applied 23.12.2026 (stage 89). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "surgut-5000",
@@ -15221,9 +15730,10 @@
   },
   {
     "id": "m5-sioni",
-    "why": "Map 5000, item 5000bc-328 (a), eastern edge with Getahovit-2. Applied 23.12.2026 (stage 90).",
+    "why": "Map 5000, item 5000bc-328 (a), eastern edge with Getahovit-2. Applied 23.12.2026 (stage 90). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sioni-5000",
@@ -15321,9 +15831,10 @@
   },
   {
     "id": "m5-sayan-canyon",
-    "why": "Map 5000, item 5000bc-339. Applied 24.12.2026 (stage 91).",
+    "why": "Map 5000, item 5000bc-339. Applied 24.12.2026 (stage 91). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "sayan-canyon-5000",
@@ -15462,9 +15973,10 @@
   },
   {
     "id": "m5-kamchatka",
-    "why": "Map 5000, item 5000bc-353. Applied 24.12.2026 (stage 93).",
+    "why": "Map 5000, item 5000bc-353. Applied 24.12.2026 (stage 93). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "kamchatka-5000",
@@ -15476,9 +15988,10 @@
   },
   {
     "id": "m5-boisman",
-    "why": "Map 5000, item 5000bc-359. Applied 24.12.2026 (stage 93).",
+    "why": "Map 5000, item 5000bc-359. Applied 24.12.2026 (stage 93). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "boisman",
@@ -15547,9 +16060,10 @@
   },
   {
     "id": "m5-norway-uplands",
-    "why": "Map 5000, item 5000bc-379 (a). Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-379 (a). Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "norway-uplands-5000",
@@ -15588,10 +16102,25 @@
     }
   },
   {
-    "id": "m5-gotland",
-    "why": "Map 5000, item 5000bc-384 (a). Outline as on 6000*. Applied 26.12.2026 (stage 98).",
+    "id": "m4-ertebolle",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-ertebolle carried from map 5000, own card.",
     "years": [
-      -5000
+      -4000
+    ],
+    "action": "add",
+    "shape": "ertebolle-5000",
+    "properties": {
+      "NAME": "Ertebølle culture",
+      "NOTE": "ertebolle-4000",
+      "SOURCES": "Philippsen B., Meadows J. 2014. Inland Ertebølle Culture: the importance of aquatic resources and the freshwater reservoir effect in radiocarbon dates from pottery food crusts. Internet Archaeology 37 — https://doi.org/10.11141/ia.37.9 | Bjørnevad-Ahlqvist M. 2020. Ritualized Mesolithic Hoarding in Southern Scandinavia. Current Swedish Archaeology 28 — https://doi.org/10.37718/csa.2020.09 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-gotland",
+    "why": "Map 5000, item 5000bc-384 (a). Outline as on 6000*. Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
+    "years": [
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-gotland",
@@ -15631,9 +16160,10 @@
   },
   {
     "id": "m5-antalya-chalcolithic",
-    "why": "Map 5000, item 5000bc-369 (a). Applied 26.12.2026 (stage 98).",
+    "why": "Map 5000, item 5000bc-369 (a). Applied 26.12.2026 (stage 98). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "antalya-chalcolithic",
@@ -15701,9 +16231,10 @@
   },
   {
     "id": "m5-narva",
-    "why": "Map 5000, item 5000bc-393 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-393 (a). Applied 26.12.2026 (stage 100). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "narva-5000",
@@ -15729,9 +16260,10 @@
   },
   {
     "id": "m5-neman",
-    "why": "Map 5000, item 5000bc-395 (a). Applied 26.12.2026 (stage 100). Items 5000bc-518, 509, 513: the south and the Kyiv corner cut off. Applied 29.12.2026 (stage 109).",
+    "why": "Map 5000, item 5000bc-395 (a). Applied 26.12.2026 (stage 100). Items 5000bc-518, 509, 513: the south and the Kyiv corner cut off. Applied 29.12.2026 (stage 109). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "neman-5000",
@@ -15802,9 +16334,10 @@
   },
   {
     "id": "m5-chojnice-pienki",
-    "why": "Map 5000, item 5000bc-400 (a). Applied 26.12.2026 (stage 100).",
+    "why": "Map 5000, item 5000bc-400 (a). Applied 26.12.2026 (stage 100). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "chojnice-pienki-5000",
@@ -15829,10 +16362,25 @@
     }
   },
   {
-    "id": "m5-brandenburg",
-    "why": "Map 5000, item 5000bc-404 (a). Applied 26.12.2026 (stage 100).",
+    "id": "m4-swifterbant",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-swifterbant carried from map 5000, own card.",
     "years": [
-      -5000
+      -4000
+    ],
+    "action": "add",
+    "shape": "swifterbant-5000",
+    "properties": {
+      "NAME": "Swifterbant culture",
+      "NOTE": "swifterbant-4000",
+      "SOURCES": "Dreshaj M. et al. 2023 — https://doi.org/10.1371/journal.pone.0280619 | Teetaert D., Crombé Ph. 2021 | Stapel B. 2022 | Niekus M. 2006 | Bird D. et al. 2022. p3k14c, a synthetic global database of archaeological radiocarbon dates. Scientific Data 9 — https://www.nature.com/articles/s41597-022-01118-7"
+    }
+  },
+  {
+    "id": "m5-brandenburg",
+    "why": "Map 5000, item 5000bc-404 (a). Applied 26.12.2026 (stage 100). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
+    "years": [
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "brandenburg-5000",
@@ -16071,9 +16619,10 @@
   },
   {
     "id": "m5-vbq-liguria",
-    "why": "Map 5000, item 5000bc-429 (a). Applied 27.12.2026 (stage 101). Item 5000bc-474. Applied 27.12.2026 (stage 104).",
+    "why": "Map 5000, item 5000bc-429 (a). Applied 27.12.2026 (stage 101). Item 5000bc-474. Applied 27.12.2026 (stage 104). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "vbq-liguria-5000",
@@ -16993,9 +17542,10 @@
   },
   {
     "id": "m5-tash-air",
-    "why": "Map 5000, item 5000bc-516 (a). Applied 29.12.2026 (stage 109).",
+    "why": "Map 5000, item 5000bc-516 (a). Applied 29.12.2026 (stage 109). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "tash-air-5000",
@@ -17177,9 +17727,10 @@
   },
   {
     "id": "m5-capsian-neolithic",
-    "why": "Map 5000, item 5000bc-536.",
+    "why": "Map 5000, item 5000bc-536. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-capsian-neolithic",
@@ -17192,9 +17743,10 @@
   },
   {
     "id": "m5-saoura",
-    "why": "Map 5000, item 5000bc-542.",
+    "why": "Map 5000, item 5000bc-542. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-saoura",
@@ -17207,9 +17759,10 @@
   },
   {
     "id": "m5-gueldaman",
-    "why": "Map 5000, item 5000bc-537.",
+    "why": "Map 5000, item 5000bc-537. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-gueldaman",
@@ -17235,9 +17788,10 @@
   },
   {
     "id": "m5-haua-fteah",
-    "why": "Map 5000, item 5000bc-539.",
+    "why": "Map 5000, item 5000bc-539. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "haua-fteah",
@@ -17263,9 +17817,10 @@
   },
   {
     "id": "m5-ain-guettara",
-    "why": "Map 5000, item 5000bc-541. Item 5000bc-561 (a): joined with m5-hassi-messaoud, two islands, one card. Applied 31.12.2026 (stage 117).",
+    "why": "Map 5000, item 5000bc-541. Item 5000bc-561 (a): joined with m5-hassi-messaoud, two islands, one card. Applied 31.12.2026 (stage 117). Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-ain-guettara",
@@ -17277,9 +17832,10 @@
   },
   {
     "id": "m5-algeria-hearths",
-    "why": "Map 5000, item 5000bc-543.",
+    "why": "Map 5000, item 5000bc-543. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-algeria-hearths",
@@ -17309,9 +17865,10 @@
   },
   {
     "id": "m5-tarfaya",
-    "why": "Map 5000, item 5000bc-548.",
+    "why": "Map 5000, item 5000bc-548. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tarfaya",
@@ -17325,9 +17882,10 @@
   },
   {
     "id": "m5-in-sakane",
-    "why": "Map 5000, item 5000bc-550.",
+    "why": "Map 5000, item 5000bc-550. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-in-sakane",
@@ -17339,9 +17897,10 @@
   },
   {
     "id": "m5-acacus-tassili",
-    "why": "Map 5000, item 5000bc-551.",
+    "why": "Map 5000, item 5000bc-551. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-acacus-tassili",
@@ -17355,9 +17914,10 @@
   },
   {
     "id": "m5-hoggar",
-    "why": "Map 5000, item 5000bc-552.",
+    "why": "Map 5000, item 5000bc-552. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-hoggar",
@@ -17371,9 +17931,10 @@
   },
   {
     "id": "m5-tibesti",
-    "why": "Map 5000, item 5000bc-553.",
+    "why": "Map 5000, item 5000bc-553. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tibesti",
@@ -17403,9 +17964,10 @@
   },
   {
     "id": "m5-azawagh",
-    "why": "Map 5000, item 5000bc-555.",
+    "why": "Map 5000, item 5000bc-555. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-azawagh",
@@ -17417,9 +17979,10 @@
   },
   {
     "id": "m5-wau-en-namus",
-    "why": "Map 5000, item 5000bc-556.",
+    "why": "Map 5000, item 5000bc-556. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-wau-en-namus",
@@ -17550,9 +18113,10 @@
   },
   {
     "id": "m5-kansyore",
-    "why": "Map 5000, item 5000bc-591.",
+    "why": "Map 5000, item 5000bc-591. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-kansyore",
@@ -17577,10 +18141,25 @@
     }
   },
   {
-    "id": "m5-lukenya",
-    "why": "Map 5000, item 5000bc-592.",
+    "id": "m4-eburran",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-eburran carried from map 5000, own card.",
     "years": [
-      -5000
+      -4000
+    ],
+    "action": "add",
+    "shape": "eburran",
+    "properties": {
+      "NAME": "Eburran industry",
+      "NOTE": "eburran-4000",
+      "SOURCES": "Ambrose S. H. 1998. Journal of Archaeological Science 25: 377–392 | https://doi.org/10.1007/s10437-016-9211-5"
+    }
+  },
+  {
+    "id": "m5-lukenya",
+    "why": "Map 5000, item 5000bc-592. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
+    "years": [
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-lukenya",
@@ -17592,9 +18171,10 @@
   },
   {
     "id": "m5-panga-ya-saidi",
-    "why": "Map 5000, item 5000bc-592.",
+    "why": "Map 5000, item 5000bc-592. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "panga-ya-saidi",
@@ -17650,9 +18230,10 @@
   },
   {
     "id": "m5-shum-laka",
-    "why": "Map 5000, item 5000bc-580.",
+    "why": "Map 5000, item 5000bc-580. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-shum-laka",
@@ -17664,9 +18245,10 @@
   },
   {
     "id": "m5-simbero",
-    "why": "Map 5000, item 5000bc-580.",
+    "why": "Map 5000, item 5000bc-580. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-simbero",
@@ -17678,9 +18260,10 @@
   },
   {
     "id": "m5-tshitolian",
-    "why": "Map 5000, item 5000bc-581.",
+    "why": "Map 5000, item 5000bc-581. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tshitolian",
@@ -17694,9 +18277,10 @@
   },
   {
     "id": "m5-tshitolian-ngounie",
-    "why": "Map 5000, item 5000bc-581.",
+    "why": "Map 5000, item 5000bc-581. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-tshitolian-ngounie",
@@ -17738,9 +18322,10 @@
   },
   {
     "id": "m5-mirabib",
-    "why": "Map 5000, item 5000bc-603.",
+    "why": "Map 5000, item 5000bc-603. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-mirabib",
@@ -17810,9 +18395,10 @@
   },
   {
     "id": "m5-tshitolian-lunda",
-    "why": "Map 5000, item 5000bc-597.",
+    "why": "Map 5000, item 5000bc-597. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-lunda",
@@ -17826,9 +18412,10 @@
   },
   {
     "id": "m5-matobo",
-    "why": "Map 5000, item 5000bc-598.",
+    "why": "Map 5000, item 5000bc-598. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m8-pomongwan",
@@ -17842,9 +18429,10 @@
   },
   {
     "id": "m5-tshisiku",
-    "why": "Map 5000, item 5000bc-601.",
+    "why": "Map 5000, item 5000bc-601. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-tshisiku",
@@ -17858,9 +18446,10 @@
   },
   {
     "id": "m5-nelson-bay",
-    "why": "Map 5000, item 5000bc-601.",
+    "why": "Map 5000, item 5000bc-601. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "nelson-bay",
@@ -17905,9 +18494,10 @@
   },
   {
     "id": "m5-kunene",
-    "why": "Map 5000, item 5000bc-606.",
+    "why": "Map 5000, item 5000bc-606. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-kunene",
@@ -17933,9 +18523,10 @@
   },
   {
     "id": "m5-gabon-estuary",
-    "why": "Map 5000, item 5000bc-582.",
+    "why": "Map 5000, item 5000bc-582. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m6-gabon-estuary",
@@ -17948,9 +18539,10 @@
   },
   {
     "id": "m5-pahon",
-    "why": "Map 5000, item 5000bc-583.",
+    "why": "Map 5000, item 5000bc-583. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-pahon",
@@ -17975,10 +18567,25 @@
     }
   },
   {
-    "id": "m5-nangara-komba",
-    "why": "Map 5000, item 5000bc-584.",
+    "id": "m4-lope",
+    "why": "Map 4000, items 4000bc-7, 4000bc-8: m5-lope carried from map 5000, own card.",
     "years": [
-      -5000
+      -4000
+    ],
+    "action": "add",
+    "shape": "m6-lope",
+    "properties": {
+      "NAME": "Later Stone Age foragers of the middle Ogooué (Lopé 2)",
+      "NOTE": "lope-4000",
+      "SOURCES": "Peyrot B. et al. 2003 — https://doi.org/10.1016/S0003-5521(03)00011-6 | Oslisly R. et al. 1996 — http://www.persee.fr/doc/cras_1251-8050_1996_num_323_11_27350"
+    }
+  },
+  {
+    "id": "m5-nangara-komba",
+    "why": "Map 5000, item 5000bc-584. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
+    "years": [
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-nangara-komba",
@@ -18004,9 +18611,10 @@
   },
   {
     "id": "m5-goda-buticha",
-    "why": "Map 5000, item 5000bc-587.",
+    "why": "Map 5000, item 5000bc-587. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-goda-buticha",
@@ -18032,9 +18640,10 @@
   },
   {
     "id": "m5-merimde",
-    "why": "Map 5000, item 5000bc-571.",
+    "why": "Map 5000, item 5000bc-571. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-merimde",
@@ -18060,9 +18669,10 @@
   },
   {
     "id": "m5-abkan",
-    "why": "Map 5000, item 5000bc-574.",
+    "why": "Map 5000, item 5000bc-574. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-abkan",
@@ -18075,9 +18685,10 @@
   },
   {
     "id": "m5-upper-nubia",
-    "why": "Map 5000, item 5000bc-575.",
+    "why": "Map 5000, item 5000bc-575. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-upper-nubia",
@@ -18090,9 +18701,10 @@
   },
   {
     "id": "m5-ghaba",
-    "why": "Map 5000, item 5000bc-576.",
+    "why": "Map 5000, item 5000bc-576. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-ghaba",
@@ -18120,9 +18732,10 @@
   },
   {
     "id": "m5-nabta",
-    "why": "Map 5000, item 5000bc-563.",
+    "why": "Map 5000, item 5000bc-563. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-nabta",
@@ -18135,9 +18748,10 @@
   },
   {
     "id": "m5-western-oases",
-    "why": "Map 5000, item 5000bc-563.",
+    "why": "Map 5000, item 5000bc-563. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-western-oases",
@@ -18150,9 +18764,10 @@
   },
   {
     "id": "m5-gilf-kebir",
-    "why": "Map 5000, item 5000bc-563.",
+    "why": "Map 5000, item 5000bc-563. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-gilf-kebir",
@@ -18165,9 +18780,10 @@
   },
   {
     "id": "m5-howar-laqiya",
-    "why": "Map 5000, item 5000bc-565.",
+    "why": "Map 5000, item 5000bc-565. Map 4000, items 4000bc-7 … 4000bc-9: carried from map 5000.",
     "years": [
-      -5000
+      -5000,
+      -4000
     ],
     "action": "add",
     "shape": "m5-howar-laqiya",
@@ -18191,6 +18807,259 @@
       "NAME": "Early pottery of the Bama Ridge (Konduga)",
       "NOTE": "konduga-5000",
       "SOURCES": "https://doi.org/10.1007/BF01956304"
+    }
+  },
+  {
+    "id": "m4-remove-jomon",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Jōmon"
+    }
+  },
+  {
+    "id": "m4-remove-ainu",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Ainu"
+    }
+  },
+  {
+    "id": "m4-remove-aboriginal-tasmanians",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Aboriginal Tasmanians"
+    }
+  },
+  {
+    "id": "m4-remove-aboriginal-tribes",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Aboriginal tribes"
+    }
+  },
+  {
+    "id": "m4-remove-khoisan",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Khoisan"
+    }
+  },
+  {
+    "id": "m4-remove-bantu",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Bantu"
+    }
+  },
+  {
+    "id": "m4-remove-dravidians",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Dravidians"
+    }
+  },
+  {
+    "id": "m4-remove-semites",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Semites"
+    }
+  },
+  {
+    "id": "m4-remove-austronesians",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Austronesians"
+    }
+  },
+  {
+    "id": "m4-remove-hunters-gatherers",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Hunters-gatherers"
+    }
+  },
+  {
+    "id": "m4-remove-hurrian-kingdoms",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Hurrian Kingdoms"
+    }
+  },
+  {
+    "id": "m4-remove-elam",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Elam"
+    }
+  },
+  {
+    "id": "m4-remove-ur",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Ur"
+    }
+  },
+  {
+    "id": "m4-remove-city-states",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "city-states"
+    }
+  },
+  {
+    "id": "m4-remove-egypt",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Egypt"
+    }
+  },
+  {
+    "id": "m4-remove-kerma",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Kerma"
+    }
+  },
+  {
+    "id": "m4-remove-indus-valley-civilization",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Indus valley civilization"
+    }
+  },
+  {
+    "id": "m4-remove-minoan",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Minoan"
+    }
+  },
+  {
+    "id": "m4-remove-cycladic",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Cycladic"
+    }
+  },
+  {
+    "id": "m4-remove-norte-chico",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Norte Chico"
+    }
+  },
+  {
+    "id": "m4-remove-valdivia",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Valdivia"
+    }
+  },
+  {
+    "id": "m4-remove-dapenkeng-culture",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Dapenkeng culture"
+    }
+  },
+  {
+    "id": "m4-remove-namazga",
+    "why": "Map 4000, item 4000bc-12 (b): source zone removed (anachronism, collective name or under our zones). See the analysis of the start of map 4000.",
+    "years": [
+      -4000
+    ],
+    "action": "remove",
+    "where": {
+      "NAME": "Namazga"
     }
   }
 ]

@@ -70,7 +70,15 @@
     {
       "year": -4000,
       "file": "borders/world_-4000.json",
-      "count": 23
+      "count": 161,
+      "land": "coast/land_-4000.json",
+      "vanishedLakes": "coast/lakes_-4000.json",
+      "lakes": [
+        "mega-chad"
+      ],
+      "reviewed": true,
+      "coastNote": "coast5000",
+      "draftNote": "draft4000"
     },
     {
       "year": -3000,

@@ -8,7 +8,7 @@
 # =============================================================================
 import os, re
 
-WINDOWS = (-10000, -8000, -6000, -5000)   # map dates with an inventory window
+WINDOWS = (-10000, -8000, -6000, -5000, -4000)   # map dates with an inventory window
 HALF = 250                                # ± years
 
 COORD = re.compile(r'([−-]?\d{1,3}[.,]\d+)\s*/\s*([−-]?\d{1,3}[.,]\d+)')   # as coordsOf() in tools/c14-load.mjs
